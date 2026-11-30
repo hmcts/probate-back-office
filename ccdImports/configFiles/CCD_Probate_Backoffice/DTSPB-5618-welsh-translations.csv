@@ -177,6 +177,9 @@ Are you the Probate practitioner who will sign the statement of truth?,Ai chi yw
 Is the Probate practitioner named in the will as an executor?,A yw’r ymarferydd Profiant wedi’i enwi yn yr ewyllys fel ysgutor?,true,Ydy,Nac ydy
 Is the Probate practitioner acting as an executor?,A yw’r ymarferydd Profiant yn gweithredu fel ysgutor?,true,Ydy,Nac ydy
 Did you complete Inheritance Tax (IHT) forms to report the estate’s value?,A wnaethoch chi lenwi ffurflenni Treth Etifeddiant (IHT) i adrodd am werth yr ystad?,true,Do,Naddo
+Did you complete the IHT217 to claim 100% unused nil-rate band?,A wnaethoch chi lenwi’r IHT217 i hawlio 100% o’r band cyfradd-sero nas defnyddiwyd?,true,Do,Naddo
+Are there any duties set out in the will which could constitute a person as an executor according to the tenor?,A oes unrhyw ddyletswyddau wedi’u nodi yn yr ewyllys a allai olygu bod unigolyn yn ysgutor yn ôl tenor?,true,Oes,Nac oes
+Does the will appoint an executor according to the tenor?,A yw’r ewyllys yn penodi ysgutor yn ôl tenor?,true,Ydy,Nac ydy
 "## Wait 20 working days from when you sent the IHT400 to HMRC
 
 The letter or email from HMRC will be sent out up to 20 working days after you submit the IHT400.
