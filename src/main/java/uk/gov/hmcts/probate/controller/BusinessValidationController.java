@@ -1005,7 +1005,7 @@ public class BusinessValidationController {
             produces = APPLICATION_JSON_VALUE)
     public ResponseEntity<CallbackResponse> validateFinalWill(@RequestBody CallbackRequest request) {
         finalWillValidationRule.validate(request);
-        return ResponseEntity.ok(callbackResponseTransformer.transform(request, Optional.empty(), ""));
+        return ResponseEntity.ok(callbackResponseTransformer.transform(request, Optional.empty(), "", ""));
     }
 
     @PostMapping(path = "/supplementaryData", consumes = APPLICATION_JSON_VALUE,
