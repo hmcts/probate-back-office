@@ -16,6 +16,7 @@ import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTes
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.invalidHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.trustCorporationHandOffReason;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ATTACH_SCANNED_DOCS_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_READY_TO_ISSUE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_PRINTED_STATE;
@@ -38,25 +39,31 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
         Map<String, Object> examineTrustCorporationCasePrintedTaskAttributes = Map.of(
                 "taskId", EXAMINE_TRUST_CORPORATION_CASE_PRINTED,
                 "name", EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME,
-                "processCategories", "case progression,casePrintedHandOffs"
+                "processCategories", "case progression,handOffs"
+        );
+
+        Map<String, Object> examineTrustCorporationCasePrintedHandOffsTaskAttributes = Map.of(
+                "taskId", EXAMINE_TRUST_CORPORATION_CASE_PRINTED,
+                "name", EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME,
+                "processCategories", "case progression,handOffs,examineTrustCorporationCasePrinted"
         );
 
         Map<String, Object> examineTrustCorporationTaskAttributes = Map.of(
                 "taskId", EXAMINE_TRUST_CORPORATION,
                 "name", EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs"
         );
 
         Map<String, Object> examineTrustCorporationCaseMatchingIssueGrantTaskAttributes = Map.of(
                 "taskId", EXAMINE_TRUST_CORPORATION_CHANGE_STATE,
                 "name", EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs"
         );
 
         Map<String, Object> examineTrustCorporationReadyToIssueHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_TRUST_CORPORATION,
                 "name", EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineTrustCorporation"
         );
 
         return Stream.of(
@@ -65,8 +72,10 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true,
-                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
-                        List.of(examineTrustCorporationCasePrintedTaskAttributes)
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
+                        List.of(examineTrustCorporationCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -105,8 +114,10 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "", true,
-                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
-                        List.of(examineTrustCorporationTaskAttributes)
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
+                        List.of(examineTrustCorporationReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -337,8 +348,10 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         ATTACH_SCANNED_DOCS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true,
-                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), true),
-                        List.of(examineTrustCorporationCasePrintedTaskAttributes)
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
+                        List.of(examineTrustCorporationCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         ATTACH_SCANNED_DOCS_EVENT,
@@ -512,6 +525,14 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         CASE_PRINTED_STATE,
                         additionalDataNoHandOffList(),
                         emptyList()
+                ),
+                Arguments.of(
+                        BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "", true,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
+                        List.of(examineTrustCorporationCasePrintedHandOffsTaskAttributes)
                 )
         );
     }

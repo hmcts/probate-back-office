@@ -33,18 +33,18 @@ public class CamundaTaskWaInitiationFiatWillTestProvider implements ArgumentsPro
         Map<String,Object> examineFiatWillTaskAttributes = Map.of(
                 "taskId", EXAMINE_FIAT_WILL,
                 "name", FIAT_WILL_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs"
         );
         Map<String,Object> examineFiatWillReadyToIssueHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_FIAT_WILL,
                 "name", FIAT_WILL_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineFiatWill"
         );
 
         Map<String,Object> examineFiatWillCaseMatchingIssueGrantTaskAttributes = Map.of(
                 "taskId", EXAMINE_FIAT_WILL_CHANGE_STATE,
                 "name", FIAT_WILL_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs"
         );
 
 
@@ -53,8 +53,9 @@ public class CamundaTaskWaInitiationFiatWillTestProvider implements ArgumentsPro
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(fiatWillHandOffReason), false),
-                        List.of(examineFiatWillTaskAttributes)
+                                handOffReasonListWithHandOffReason(fiatWillHandOffReason), false,
+                                handOffReasonListWithHandOffReason(fiatWillHandOffReason)),
+                        List.of(examineFiatWillReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

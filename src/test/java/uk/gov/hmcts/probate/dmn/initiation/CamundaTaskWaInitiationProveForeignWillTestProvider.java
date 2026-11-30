@@ -34,19 +34,19 @@ public class CamundaTaskWaInitiationProveForeignWillTestProvider implements Argu
         Map<String,Object> examineProveForeignWillTaskAttributes = Map.of(
                 "taskId", EXAMINE_FOREIGN_WILL,
                 "name", EXAMINE_PROVE_FOREIGN_WILL_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs"
         );
 
         Map<String,Object> examineProveForeignWillReadyToIssueHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_FOREIGN_WILL,
                 "name", EXAMINE_PROVE_FOREIGN_WILL_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineForeignWill"
         );
 
         Map<String,Object> examineProveForeignWillCaseMatchingIssueGrantTaskAttributes = Map.of(
                 "taskId", EXAMINE_PROVE_FOREIGN_WILL_CHANGE_STATE,
                 "name", EXAMINE_PROVE_FOREIGN_WILL_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs"
         );
 
 
@@ -55,8 +55,10 @@ public class CamundaTaskWaInitiationProveForeignWillTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(proveForeignWillHandOffReason), false),
-                        List.of(examineProveForeignWillTaskAttributes)
+                                handOffReasonListWithHandOffReason(proveForeignWillHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(proveForeignWillHandOffReason)),
+                        List.of(examineProveForeignWillReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

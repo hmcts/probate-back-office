@@ -34,21 +34,21 @@ public class CamundaTaskWaInitiationIncapacityUnderRule35TestProvider implements
                 = Map.of(
                 "taskId", EXAMINE_INCAPACITY_RULE_35,
                 "name", EXAMINE_INCAPACITY_RULE_35_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs"
         );
 
         Map<String,Object> examineDigitalCaseIncapacityUnderRule35CaseMatchingIssueGrantTaskAttributes
                 = Map.of(
                 "taskId", EXAMINE_INCAPACITY_UNDER_RULE_35_CHANGE_STATE,
                 "name", EXAMINE_INCAPACITY_RULE_35_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs"
         );
 
         Map<String,Object> examineDigitalCaseIncapacityUnderRule35ReadyToIssueHandOffsTaskTaskAttributes
                 = Map.of(
                 "taskId", EXAMINE_INCAPACITY_RULE_35,
                 "name", EXAMINE_INCAPACITY_RULE_35_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineIncapacityRule35"
         );
 
         return Stream.of(
@@ -56,8 +56,9 @@ public class CamundaTaskWaInitiationIncapacityUnderRule35TestProvider implements
                     HANDLE_EVIDENCE_EVENT,
                     READY_TO_ISSUE_STATE,
                     additionalData(false, "",true,
-                            handOffReasonListWithHandOffReason(incapacityUnderRule35HandOffReason), false),
-                    List.of(examineDigitalCaseIncapacityUnderRule35TaskAttributes)
+                            handOffReasonListWithHandOffReason(incapacityUnderRule35HandOffReason), false,
+                            handOffReasonListWithHandOffReason(incapacityUnderRule35HandOffReason)),
+                    List.of(examineDigitalCaseIncapacityUnderRule35ReadyToIssueHandOffsTaskTaskAttributes)
             ),
             Arguments.of(
                     HANDLE_EVIDENCE_EVENT,

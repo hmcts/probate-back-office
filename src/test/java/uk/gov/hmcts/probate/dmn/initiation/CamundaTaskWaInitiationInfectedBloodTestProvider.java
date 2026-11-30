@@ -32,13 +32,13 @@ public class CamundaTaskWaInitiationInfectedBloodTestProvider implements Argumen
         Map<String,Object> examineInfectedBloodCompensationAuthorityTaskAttributes = Map.of(
                 "taskId", EXAMINE_IBCA,
                 "name", INFECTED_BLOOD_COMPENSATION_AUTHORITY_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs"
         );
 
         Map<String,Object> examineInfectedBloodCompensationAuthorityReadyToIssueHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_IBCA,
                 "name", INFECTED_BLOOD_COMPENSATION_AUTHORITY_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineIBCA"
         );
 
         return Stream.of(
@@ -46,8 +46,10 @@ public class CamundaTaskWaInitiationInfectedBloodTestProvider implements Argumen
                     HANDLE_EVIDENCE_EVENT,
                     READY_TO_ISSUE_STATE,
                     additionalData(false, "",true,
-                            handOffReasonListWithHandOffReason(infectedBloodCompensationAuthorityHandOffReason), false),
-                    List.of(examineInfectedBloodCompensationAuthorityTaskAttributes)
+                            handOffReasonListWithHandOffReason(infectedBloodCompensationAuthorityHandOffReason),
+                            false,
+                            handOffReasonListWithHandOffReason(infectedBloodCompensationAuthorityHandOffReason)),
+                    List.of(examineInfectedBloodCompensationAuthorityReadyToIssueHandOffsTaskAttributes)
             ),
             Arguments.of(
                     HANDLE_EVIDENCE_EVENT,
