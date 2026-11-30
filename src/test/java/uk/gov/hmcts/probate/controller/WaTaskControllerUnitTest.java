@@ -24,6 +24,7 @@ import uk.gov.hmcts.probate.model.ccd.raw.request.CaseData;
 import uk.gov.hmcts.probate.model.ccd.raw.request.CaseDetails;
 import uk.gov.hmcts.probate.model.ccd.raw.response.CallbackResponse;
 import uk.gov.hmcts.probate.model.wa.TaskData;
+import uk.gov.hmcts.probate.model.wa.UserTask;
 import uk.gov.hmcts.probate.security.SecurityUtils;
 import uk.gov.hmcts.probate.service.ccd.CcdClientApi;
 import uk.gov.hmcts.probate.service.wa.WaTaskService;
@@ -210,13 +211,11 @@ public class WaTaskControllerUnitTest {
                 any()))
                 .thenReturn(Optional.of(ENCODED_CLIENT_CONTEXT));
 
-        Optional<TaskData> examineIncapacityRule35 = Optional.of(TaskData.builder()
-                .type("ExamineIncapacityRule35")
-                .build());
-
-        doReturn(examineIncapacityRule35)
+        doReturn(Optional.of(UserTask.builder()
+                .taskData(TaskData.builder().type("ExamineIncapacityRule35").build())
+                .build()))
                 .when(taskUtils)
-                .getTaskData(clientContext);
+                .getUserTaskData(clientContext);
 
         ResponseEntity<CallbackResponse> response = waTaskContoller.updateHandOffClientContext(
                 clientContext,
@@ -259,13 +258,11 @@ public class WaTaskControllerUnitTest {
                 any()))
                 .thenReturn(Optional.of(ENCODED_CLIENT_CONTEXT));
 
-        Optional<TaskData> examineIncapacityRule35 = Optional.of(TaskData.builder()
-                .type("ExamineIncapacityRule35")
-                .build());
-
-        doReturn(examineIncapacityRule35)
+        doReturn(Optional.of(UserTask.builder()
+                .completeTask(true)
+                .build()))
                 .when(taskUtils)
-                .getTaskData(clientContext);
+                .getUserTaskData(clientContext);
 
         ResponseEntity<CallbackResponse> response = waTaskContoller.updateHandOffClientContext(
                 clientContext,
@@ -307,13 +304,12 @@ public class WaTaskControllerUnitTest {
                 any()))
                 .thenReturn(Optional.of(ENCODED_CLIENT_CONTEXT));
 
-        Optional<TaskData> examineForeignDomicile = Optional.of(TaskData.builder()
-                .type("ExamineForeignDomicile")
-                .build());
-
-        doReturn(examineForeignDomicile)
+        doReturn(Optional.of(UserTask.builder()
+                .taskData(TaskData.builder().type("ExamineForeignDomicile").build())
+                .completeTask(true)
+                .build()))
                 .when(taskUtils)
-                .getTaskData(clientContext);
+                .getUserTaskData(clientContext);
 
         ResponseEntity<CallbackResponse> response = waTaskContoller.updateHandOffClientContext(
                 clientContext,
