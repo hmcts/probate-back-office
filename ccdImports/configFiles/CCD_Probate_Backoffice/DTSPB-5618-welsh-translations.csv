@@ -163,6 +163,7 @@ Do you need a bilingual grant in English and Welsh?,Ydych chi'n dymuno cael gran
 Do you have access to a notarial or court-sealed copy of the will?,A oes gennych fynediad at gopi sydd wedi ei ardystio gan notari o'r ewyllys neu gopi wedi'i selio gan y llys?,true,Oes,Nac oes
 Is a dispense with notice required for any of the executors?,A oes angen hepgor y gofyniad i hysbysu unrhyw un o'r ysgutorion?,true,Oes,Nac oes
 Are there any other partners who are applying to act as an executor?,A oes yna unrhyw bartneriaid eraill sy'n gwneud cais i weithredu fel ysgutor?,true,Oes,Nac oes
+Is there more than one partner holding power reserved?,A oes mwy nag un partner sy’n cadw pŵer?,true,Oes,Nac oes
 Is anyone else applying to act as an executor on behalf of the trust corporation?,A oes unrhyw un arall yn gwneud cais i weithredu fel ysgutor ar ran y gorfforaeth ymddiriedolaeth?,true,Oes,Nac oes
 Are there any more executors?,A oes yna fwy o ysgutorion?,true,Oes,Nac oes
 Is this name different to how they are named in the will?,A yw'r enw hwn yn wahanol i fel y mae yn yr ewyllys?,true,Ydy,Nac ydy
