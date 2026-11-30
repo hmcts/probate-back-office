@@ -173,6 +173,10 @@ Is there a minority interest in the estate?,A oes yna fudd i blentyn yn yr ystad
 Were any codicils added to the will?,A ychwanegwyd unrhyw godisiliau i'r ewyllys?,true,Do,Naddo
 Are any beneficiaries of the estate under the age of 18 years?,A yw unrhyw fuddiolwyr o'r ystad o dan 18 oed?,true,Ydyn,Nac ydyn
 Do you require your correspondence in English and Welsh?,Ydych chi eisiau eich gohebiaeth yn Gymraeg a Saesneg?,true,Ydw,Nac ydw
+Are you the Probate practitioner who will sign the statement of truth?,Ai chi yw’r ymarferydd Profiant a fydd yn llofnodi’r datganiad gwirionedd?,true,Ydw,Nac ydw
+Is the Probate practitioner named in the will as an executor?,A yw’r ymarferydd Profiant wedi’i enwi yn yr ewyllys fel ysgutor?,true,Ydy,Nac ydy
+Is the Probate practitioner acting as an executor?,A yw’r ymarferydd Profiant yn gweithredu fel ysgutor?,true,Ydy,Nac ydy
+Did you complete Inheritance Tax (IHT) forms to report the estate’s value?,A wnaethoch chi lenwi ffurflenni Treth Etifeddiant (IHT) i adrodd am werth yr ystad?,true,Do,Naddo
 "## Wait 20 working days from when you sent the IHT400 to HMRC
 
 The letter or email from HMRC will be sent out up to 20 working days after you submit the IHT400.
