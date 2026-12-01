@@ -525,7 +525,7 @@ public class CaseData extends CaseDataParent {
     private final String boGrantReissueSendToBulkPrintRequested;
     private String deceasedDivorcedInEnglandOrWales;
     private final String deceasedDivorcedDateKnown;
-    private final String primaryApplicantAdoptedIn;
+    private String primaryApplicantAdoptedIn;
     private final String primaryApplicantAdoptionInEnglandOrWales;
     private final String primaryApplicantAdoptedOut;
     private final String primaryApplicantParentAdoptedIn;
@@ -854,6 +854,10 @@ public class CaseData extends CaseDataParent {
 
     public void clearSolsDeceasedAliasNamesList() {
         getSolsDeceasedAliasNamesList().clear();
+    }
+
+    public void clearPrimaryApplicantAdoptedIn() {
+        setPrimaryApplicantAdoptedIn(null);
     }
 
     public void clearAdditionalIntestacyExecutorList() {
