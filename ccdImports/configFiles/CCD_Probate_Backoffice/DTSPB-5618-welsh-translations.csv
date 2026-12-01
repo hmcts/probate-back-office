@@ -142,7 +142,8 @@ Actions,Camau Gweithredu
 TO BE ADDED,I'W YCHWANEGU
 Check and confirm your selection,Gwirio a chadarnhau eich detholiad
 Try again later.,Rhowch gynnig arall arni'n hwyrach ymlaen.
-has been created,wedi'i greu.
+Case #%CASEID% has been created.,Mae achos #%CASEID% wedi'i greu.
+Case #%CASEREFERENCE% has been updated with event: %NAME%,Mae achos #%CASEREFERENCE% wedi'i ddiweddaru gyda digwyddiad: %NAME%
 "If applying through a solicitor, provide the solicitor's email instead","Os ydych yn gwneud cais drwy gyfreithiwr, rhowch gyfeiriad e-bost y cyfreithiwr yn lle"
 What's the full name of the deceased?,Beth yw enw llawn yr ymadawedig?
 Use the name on the death certificate,Defnyddiwch yr enw sydd ar y dystysgrif marwolaeth
