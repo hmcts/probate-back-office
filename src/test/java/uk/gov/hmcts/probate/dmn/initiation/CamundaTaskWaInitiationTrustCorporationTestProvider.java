@@ -11,14 +11,16 @@ import java.util.stream.Stream;
 import static java.util.Collections.emptyList;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.additionalData;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.additionalDataNoHandOffList;
+import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.additionalDataEvidenceHandledBlank;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.handOffReasonListWithHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.invalidHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.trustCorporationHandOffReason;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ATTACH_SCANNED_DOCS_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_READY_TO_ISSUE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_PRINTED_STATE;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CHANGE_STATE_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CREATE_CHANGE_STATE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_TRUST_CORPORATION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_TRUST_CORPORATION_CASE_PRINTED;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME;
@@ -28,6 +30,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.RESOLVE_SME_R
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_MATCHING_ISSUE_GRANT_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_TRUST_CORPORATION_CHANGE_STATE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.SOLICITOR_PAYMENT_SUCCESS_CASE_EVENT;
 
 public class CamundaTaskWaInitiationTrustCorporationTestProvider implements ArgumentsProvider {
 
@@ -36,25 +39,31 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
         Map<String, Object> examineTrustCorporationCasePrintedTaskAttributes = Map.of(
                 "taskId", EXAMINE_TRUST_CORPORATION_CASE_PRINTED,
                 "name", EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME,
-                "processCategories", "case progression"
+                "processCategories", "case progression,handOffs"
+        );
+
+        Map<String, Object> examineTrustCorporationCasePrintedHandOffsTaskAttributes = Map.of(
+                "taskId", EXAMINE_TRUST_CORPORATION_CASE_PRINTED,
+                "name", EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME,
+                "processCategories", "case progression,handOffs,examineTrustCorporationCasePrinted"
         );
 
         Map<String, Object> examineTrustCorporationTaskAttributes = Map.of(
                 "taskId", EXAMINE_TRUST_CORPORATION,
                 "name", EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME,
-                "processCategories", "case progression"
+                "processCategories", "case progression,handOffs"
         );
 
         Map<String, Object> examineTrustCorporationCaseMatchingIssueGrantTaskAttributes = Map.of(
                 "taskId", EXAMINE_TRUST_CORPORATION_CHANGE_STATE,
                 "name", EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME,
-                "processCategories", "case progression"
+                "processCategories", "case progression,handOffs"
         );
 
         Map<String, Object> examineTrustCorporationReadyToIssueHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_TRUST_CORPORATION,
                 "name", EXAMINE_TRUST_CORPORATION_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineTrustCorporation"
         );
 
         return Stream.of(
@@ -63,8 +72,10 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true,
-                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
-                        List.of(examineTrustCorporationCasePrintedTaskAttributes)
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
+                        List.of(examineTrustCorporationCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -103,8 +114,10 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "", true,
-                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
-                        List.of(examineTrustCorporationTaskAttributes)
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
+                        List.of(examineTrustCorporationReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -264,68 +277,68 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                 ),
                 // CHANGE_STATE_EVENT - Case Printed
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true,
                                 handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
                         List.of(examineTrustCorporationCasePrintedTaskAttributes)
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", false,
                                 handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true, emptyList(), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalDataNoHandOffList(),
                         emptyList()
                 ),
                 // CHANGE_STATE_EVENT - Ready To Issue
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "", true,
                                 handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
                         List.of(examineTrustCorporationTaskAttributes)
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "", false,
                                 handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "", true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "", true, emptyList(), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalDataNoHandOffList(),
                         emptyList()
@@ -335,8 +348,10 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         ATTACH_SCANNED_DOCS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true,
-                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), true),
-                        List.of(examineTrustCorporationCasePrintedTaskAttributes)
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
+                        List.of(examineTrustCorporationCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         ATTACH_SCANNED_DOCS_EVENT,
@@ -407,39 +422,117 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         List.of(examineTrustCorporationReadyToIssueHandOffsTaskAttributes)
                 ), //change state event
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
                         List.of(examineTrustCorporationCaseMatchingIssueGrantTaskAttributes)
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                         additionalData(false, "",false,
                                 handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                         additionalData(true, "",true,
                                 handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
                         List.of(examineTrustCorporationCaseMatchingIssueGrantTaskAttributes)
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        CHANGE_STATE_EVENT,
+                        CREATE_CHANGE_STATE_EVENT,
                         BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                         additionalData(false, "",true,
                                 emptyList(), false),
                         emptyList()
+                ),
+                // SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT - HSE No/Yes/Blank
+                Arguments.of(
+                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "", true,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
+                        List.of(examineTrustCorporationCasePrintedTaskAttributes)
+                ),
+                Arguments.of(
+                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(true, "", true,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
+                        emptyList()
+                ),
+                Arguments.of(
+                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalDataEvidenceHandledBlank("", true,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
+                        emptyList()
+                ),
+                // SOLICITOR_PAYMENT_SUCCESS_CASE_EVENT - Case Printed only
+                Arguments.of(
+                        SOLICITOR_PAYMENT_SUCCESS_CASE_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "", true,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
+                        List.of(examineTrustCorporationCasePrintedTaskAttributes)
+                ),
+                Arguments.of(
+                        SOLICITOR_PAYMENT_SUCCESS_CASE_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(true, "", true,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
+                        emptyList()
+                ),
+                Arguments.of(
+                        SOLICITOR_PAYMENT_SUCCESS_CASE_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalDataEvidenceHandledBlank("", true,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
+                        emptyList()
+                ),
+                Arguments.of(
+                        SOLICITOR_PAYMENT_SUCCESS_CASE_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "", false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
+                        emptyList()
+                ),
+                Arguments.of(
+                        SOLICITOR_PAYMENT_SUCCESS_CASE_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "", true,
+                                handOffReasonListWithHandOffReason(invalidHandOffReason), false),
+                        emptyList()
+                ),
+                Arguments.of(
+                        SOLICITOR_PAYMENT_SUCCESS_CASE_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "", true, emptyList(), false),
+                        emptyList()
+                ),
+                Arguments.of(
+                        SOLICITOR_PAYMENT_SUCCESS_CASE_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalDataNoHandOffList(),
+                        emptyList()
+                ),
+                Arguments.of(
+                        BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "", true,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
+                        List.of(examineTrustCorporationCasePrintedHandOffsTaskAttributes)
                 )
         );
     }
