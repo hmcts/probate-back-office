@@ -46,9 +46,8 @@ public class CamundaTaskWaInitiationIncapacityUnderRule35CasePrintedTestProvider
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(incapacityUnderRule35HandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(incapacityUnderRule35HandOffReason)),
-                        List.of(incapacityUnderRule35HandOffsTaskAttributes)
+                                false),
+                        List.of(incapacityUnderRule35TaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

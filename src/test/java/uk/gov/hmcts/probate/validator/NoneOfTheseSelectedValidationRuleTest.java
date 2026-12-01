@@ -36,14 +36,14 @@ class NoneOfTheseSelectedValidationRuleTest {
             .solsSolicitorIsExec("No")
             .solsSolicitorIsApplying("Yes")
             .titleAndClearingType("TCTNoT")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataYesNo = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .solsSolicitorIsExec("Yes")
             .solsSolicitorIsApplying("No")
             .titleAndClearingType("TCTNoT")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataNoNo = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
@@ -51,7 +51,7 @@ class NoneOfTheseSelectedValidationRuleTest {
             .solsSolicitorIsApplying("No")
             .anyOtherApplyingPartners("No")
             .titleAndClearingType("TCTNoT")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataYesYes = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
@@ -59,14 +59,14 @@ class NoneOfTheseSelectedValidationRuleTest {
             .solsSolicitorIsApplying("Yes")
             .anyOtherApplyingPartners("No")
             .titleAndClearingType("TCTNoT")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataNoYesNoneOfTheseNotSelected = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .solsSolicitorIsExec("No")
             .solsSolicitorIsApplying("Yes")
             .titleAndClearingType("TCTPartSuccPowerRes")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
     }
 

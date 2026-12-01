@@ -69,10 +69,8 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason)),
-                        List.of(examineLiteraryEstateCasePrintedHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false),
+                        List.of(examineLiteraryEstateCasePrintedTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -203,9 +201,8 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false,
-                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason)),
-                        List.of(examineLiteraryEstateReadyToIssueHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false),
+                        List.of(examineLiteraryEstateTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

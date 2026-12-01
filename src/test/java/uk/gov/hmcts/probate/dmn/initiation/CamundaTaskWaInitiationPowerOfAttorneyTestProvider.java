@@ -69,10 +69,8 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason)),
-                        List.of(examinePowerOfAttorneyReadyToIssueHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false),
+                        List.of(examinePowerOfAttorneyTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -208,10 +206,8 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason)),
-                        List.of(examinePowerOfAttorneyCasePrintedHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false),
+                        List.of(examinePowerOfAttorneyCasePrintedTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

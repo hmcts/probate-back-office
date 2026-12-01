@@ -64,22 +64,22 @@ class AddressExecutorsApplyingValidationRuleTest {
         caseDataEmpty = CaseData.builder()
             .applicationType(ApplicationType.PERSONAL)
             .executorsApplyingNotifications(EXECEUTORS_APPLYING_NOTIFICATION_EMPTY)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataNotEmpty = CaseData.builder()
             .applicationType(ApplicationType.PERSONAL)
             .executorsApplyingNotifications(EXECEUTORS_APPLYING_NOTIFICATION)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataNull = CaseData.builder()
             .applicationType(ApplicationType.PERSONAL)
             .executorsApplyingNotifications(EXECEUTORS_APPLYING_NOTIFICATION_NULL)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataNotEmptySolicitor = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .executorsApplyingNotifications(EXECEUTORS_APPLYING_NOTIFICATION)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
     }
 
     @Test

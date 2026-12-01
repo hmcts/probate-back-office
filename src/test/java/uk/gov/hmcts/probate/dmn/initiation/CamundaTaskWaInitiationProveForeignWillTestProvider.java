@@ -55,10 +55,8 @@ public class CamundaTaskWaInitiationProveForeignWillTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(proveForeignWillHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(proveForeignWillHandOffReason)),
-                        List.of(examineProveForeignWillReadyToIssueHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(proveForeignWillHandOffReason), false),
+                        List.of(examineProveForeignWillTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

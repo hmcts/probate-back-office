@@ -67,10 +67,8 @@ public class CamundaTaskWaInitiationWindrushTestProvider implements ArgumentsPro
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(windrushSchemeHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(windrushSchemeHandOffReason)),
-                        List.of(examineWindrushSchemeReadyToIssueHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(windrushSchemeHandOffReason), false),
+                        List.of(examineWindrushSchemeTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -206,10 +204,8 @@ public class CamundaTaskWaInitiationWindrushTestProvider implements ArgumentsPro
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(windrushSchemeHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(windrushSchemeHandOffReason)),
-                        List.of(examineWindrushSchemeCasePrintedHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(windrushSchemeHandOffReason), false),
+                        List.of(examineWindrushSchemeCasePrintedTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

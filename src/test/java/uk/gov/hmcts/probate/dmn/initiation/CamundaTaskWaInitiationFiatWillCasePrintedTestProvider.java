@@ -48,9 +48,8 @@ public class CamundaTaskWaInitiationFiatWillCasePrintedTestProvider implements A
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(fiatWillCasePrintedHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(fiatWillCasePrintedHandOffReason)),
-                        List.of(fiatWillHandOffsTaskAttributes)
+                                false),
+                        List.of(fiatWillTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

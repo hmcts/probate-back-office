@@ -83,7 +83,7 @@ class ZeroApplyingExecutorsValidationRuleTest {
                 .primaryApplicantForenames("Probate")
                 .primaryApplicantSurname("Practitioner")
                 .anyOtherApplyingPartners("No")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .otherPartnersApplyingAsExecutors(emptyPartnerExecutorList)
                 .additionalExecutorsTrustCorpList(emptyTrustCorpsExecutorList)
                 .build();
@@ -116,7 +116,7 @@ class ZeroApplyingExecutorsValidationRuleTest {
                 .primaryApplicantForenames("Probate")
                 .primaryApplicantSurname("Practitioner")
                 .anyOtherApplyingPartners("No")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .otherPartnersApplyingAsExecutors(partnerExecutorList)
                 .additionalExecutorsTrustCorpList(trustCorpsExecutorList)
                 .build();

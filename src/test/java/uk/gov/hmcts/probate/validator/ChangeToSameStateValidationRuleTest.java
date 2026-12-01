@@ -36,13 +36,13 @@ class ChangeToSameStateValidationRuleTest {
             .applicationType(ApplicationType.PERSONAL)
             .paperForm(YES)
             .transferToState(CASE_PRINTED.getId())
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         transferToCaseSelectForQA = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .paperForm(NO)
             .transferToState(CASE_QA.getId())
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
     }
 
     @Test

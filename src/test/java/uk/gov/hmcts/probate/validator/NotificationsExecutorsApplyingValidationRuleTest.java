@@ -100,22 +100,22 @@ class NotificationsExecutorsApplyingValidationRuleTest {
         caseDataNotificationYesSingle = CaseData.builder()
             .applicationType(ApplicationType.PERSONAL)
             .executorsApplyingNotifications(EXECEUTORS_APPLYING_NOTIFICATION_YES_SINGLE)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataNotificationNoSingle = CaseData.builder()
             .applicationType(ApplicationType.PERSONAL)
             .executorsApplyingNotifications(EXECEUTORS_APPLYING_NOTIFICATION_NO_SINGLE)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataNotificationYesMultiple = CaseData.builder()
             .applicationType(ApplicationType.PERSONAL)
             .executorsApplyingNotifications(EXECEUTORS_APPLYING_NOTIFICATION_YES_MULTIPLE)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataNotificationNoMultiple = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .executorsApplyingNotifications(EXECEUTORS_APPLYING_NOTIFICATION_NO_MULTIPLE)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
     }
 
     @Test

@@ -28,10 +28,7 @@ public class AmendCaseDetailsForAwaitingDocumentation extends AbstractAmendCaseD
     }
 
     @Override
-    public void process(final String authToken,
-                        final CallbackRequest callbackRequest,
-                        final ResponseCaseData responseCaseData,
-                        final String clientContext) {
+    public void process(String authToken, CallbackRequest callbackRequest, ResponseCaseData responseCaseData) {
         boolean caseTypeChanged = waTaskService.getCaseTypePredicate().test(callbackRequest, null);
 
         Result result = getResult(callbackRequest,
@@ -53,6 +50,5 @@ public class AmendCaseDetailsForAwaitingDocumentation extends AbstractAmendCaseD
                 result.newHandOffPresent(),
                 responseCaseData.getWaHandoffReasonList(),
                 isInitialCaseExaminationTaskRequired);
-
     }
 }

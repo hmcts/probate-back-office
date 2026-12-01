@@ -208,17 +208,17 @@ class NotificationServiceIT {
 
     private CaseDetails personalCaseDataOxford;
     private CaseDetails solicitorCaseDataOxford;
-    private CaseDetails personalCaseDataLeeds;
-    private CaseDetails solicitorCaseDataLeeds;
-    private CaseDetails personalCaseDataLiverpool;
+    private CaseDetails personalCaseDataBirmingham;
+    private CaseDetails solicitorCaseDataBirmingham;
+    private CaseDetails personalCaseDataManchester;
     private CaseDetails personalCaseDataCtsc;
     private CaseDetails personalCaseDataCtscBilingual;
     private CaseDetails solsCaseDataCtsc;
     private CaseDetails personalCaseDataCtscRequestInformation;
     private CaseDetails personalCaseDataCtscRequestInformation1;
-    private CaseDetails personalCaseDataBrighton;
+    private CaseDetails personalCaseDataBristol;
     private CaseDetails solsCaseDataCtscRequestInformation;
-    private CaseDetails solicitorCaseDataLiverpool;
+    private CaseDetails solicitorCaseDataManchester;
     private CaseDetails personalGrantDelayedOxford;
     private CaseDetails solicitorGrantDelayedOxford;
     private CaseDetails personalGrantRaisedOxford;
@@ -232,12 +232,16 @@ class NotificationServiceIT {
     private ImmutableList.Builder<ReturnedCaseDetails> exelaCaseDataNoSubtype = new ImmutableList.Builder<>();
     private CaveatDetails personalCaveatDataOxford;
     private CaveatDetails personalCaveatDataBilingualOxford;
+    private CaveatDetails personalCaveatDataBirmingham;
+    private CaveatDetails personalCaveatDataManchester;
     private CaveatDetails personalCaveatDataLeeds;
     private CaveatDetails personalCaveatDataLiverpool;
     private CaveatDetails personalCaveatDataBrighton;
+    private CaveatDetails personalCaveatDataLondon;
     private CaveatDetails personalCaveatDataCardiff;
     private CaveatDetails personalCaveatDataNewcastle;
     private CaveatDetails personalCaveatDataWinchester;
+    private CaveatDetails personalCaveatDataBristol;
     private CaveatDetails caveatRaisedCaseData;
     private CaveatDetails caveatRaisedCaseDataBilingual;
     private CaveatDetails caveatRaisedCtscCaseData;
@@ -326,25 +330,25 @@ class NotificationServiceIT {
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .build(), LAST_MODIFIED, ID);
 
-        personalCaseDataLeeds = new CaseDetails(CaseData.builder()
+        personalCaseDataBirmingham = new CaseDetails(CaseData.builder()
             .applicationType(PERSONAL)
-            .registryLocation("Leeds")
+            .registryLocation("Birmingham")
             .primaryApplicantEmailAddress("primary@probate-test.com")
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .build(), LAST_MODIFIED, ID);
 
-        solicitorCaseDataLeeds = new CaseDetails(CaseData.builder()
+        solicitorCaseDataBirmingham = new CaseDetails(CaseData.builder()
             .applicationType(SOLICITOR)
-            .registryLocation("Leeds")
+            .registryLocation("Birmingham")
             .solsSolicitorEmail("solicitor@probate-test.com")
             .caseType("gop")
             .solsSolicitorAppReference("1234-5678-9012")
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .build(), LAST_MODIFIED, ID);
 
-        personalCaseDataLiverpool = new CaseDetails(CaseData.builder()
+        personalCaseDataManchester = new CaseDetails(CaseData.builder()
             .applicationType(PERSONAL)
-            .registryLocation("Liverpool")
+            .registryLocation("Manchester")
             .primaryApplicantEmailAddress("primary@probate-test.com")
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .build(), LAST_MODIFIED, ID);
@@ -410,17 +414,17 @@ class NotificationServiceIT {
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .build(), LAST_MODIFIED, ID);
 
-        personalCaseDataBrighton = new CaseDetails(CaseData.builder()
+        personalCaseDataBristol = new CaseDetails(CaseData.builder()
             .applicationType(PERSONAL)
-            .registryLocation("Brighton")
+            .registryLocation("Bristol")
             .primaryApplicantEmailAddress("primary@probate-test.com")
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .build(), LAST_MODIFIED, ID);
 
 
-        solicitorCaseDataLiverpool = new CaseDetails(CaseData.builder()
+        solicitorCaseDataManchester = new CaseDetails(CaseData.builder()
             .applicationType(SOLICITOR)
-            .registryLocation("Liverpool")
+            .registryLocation("Manchester")
             .solsSolicitorEmail("solicitor@probate-test.com")
             .solsSolicitorAppReference("1234-5678-9012")
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
@@ -586,6 +590,20 @@ class NotificationServiceIT {
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .build(), LAST_MODIFIED, ID);
 
+        personalCaveatDataBirmingham = new CaveatDetails(CaveatData.builder()
+            .applicationType(PERSONAL)
+            .registryLocation("Birmingham")
+            .caveatorEmailAddress("caveator@probate-test.com")
+            .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
+            .build(), LAST_MODIFIED, ID);
+
+        personalCaveatDataManchester = new CaveatDetails(CaveatData.builder()
+            .applicationType(PERSONAL)
+            .registryLocation("Manchester")
+            .caveatorEmailAddress("caveator@probate-test.com")
+            .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
+            .build(), LAST_MODIFIED, ID);
+
         personalCaveatDataLeeds = new CaveatDetails(CaveatData.builder()
             .applicationType(PERSONAL)
             .registryLocation("Leeds")
@@ -607,6 +625,13 @@ class NotificationServiceIT {
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .build(), LAST_MODIFIED, ID);
 
+        personalCaveatDataLondon = new CaveatDetails(CaveatData.builder()
+            .applicationType(PERSONAL)
+            .registryLocation("London")
+            .caveatorEmailAddress("caveator@probate-test.com")
+            .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
+            .build(), LAST_MODIFIED, ID);
+
         personalCaveatDataCardiff = new CaveatDetails(CaveatData.builder()
             .applicationType(PERSONAL)
             .registryLocation("Cardiff")
@@ -624,6 +649,13 @@ class NotificationServiceIT {
         personalCaveatDataWinchester = new CaveatDetails(CaveatData.builder()
             .applicationType(PERSONAL)
             .registryLocation("Winchester")
+            .caveatorEmailAddress("caveator@probate-test.com")
+            .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
+            .build(), LAST_MODIFIED, ID);
+
+        personalCaveatDataBristol = new CaveatDetails(CaveatData.builder()
+            .applicationType(PERSONAL)
+            .registryLocation("Bristol")
             .caveatorEmailAddress("caveator@probate-test.com")
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .build(), LAST_MODIFIED, ID);
@@ -681,10 +713,10 @@ class NotificationServiceIT {
     }
 
     @Test
-    void sendDocumentsReceivedEmailToPersonalApplicantFromLeeds()
+    void sendDocumentsReceivedEmailToPersonalApplicantFromBirmingham()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(DOCUMENTS_RECEIVED, personalCaseDataLeeds);
+        notificationService.sendEmail(DOCUMENTS_RECEIVED, personalCaseDataBirmingham);
 
         verify(notificationClient).sendEmail(
             eq("pa-document-received"),
@@ -696,10 +728,10 @@ class NotificationServiceIT {
     }
 
     @Test
-    void sendDocumentsReceivedEmailToSolicitorFromLeeds()
+    void sendDocumentsReceivedEmailToSolicitorFromBirmingham()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(DOCUMENTS_RECEIVED, solicitorCaseDataLeeds);
+        notificationService.sendEmail(DOCUMENTS_RECEIVED, solicitorCaseDataBirmingham);
 
         verify(notificationClient).sendEmail(
             eq("sol-document-received"),
@@ -711,10 +743,10 @@ class NotificationServiceIT {
     }
 
     @Test
-    void sendGrantIssuedEmailToPersonalApplicantFromLeeds()
+    void sendGrantIssuedEmailToPersonalApplicantFromBirmingham()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(GRANT_ISSUED, personalCaseDataLeeds);
+        notificationService.sendEmail(GRANT_ISSUED, personalCaseDataBirmingham);
 
         verify(notificationClient).sendEmail(
             eq("pa-grant-issued"),
@@ -726,10 +758,10 @@ class NotificationServiceIT {
     }
 
     @Test
-    void sendGrantIssuedEmailToSolicitorFromLeeds()
+    void sendGrantIssuedEmailToSolicitorFromBirmingham()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(GRANT_ISSUED, solicitorCaseDataLeeds);
+        notificationService.sendEmail(GRANT_ISSUED, solicitorCaseDataBirmingham);
 
         verify(notificationClient).sendEmail(
             eq("sol-grant-issued"),
@@ -741,10 +773,10 @@ class NotificationServiceIT {
     }
 
     @Test
-    void sendGrantReissuedEmailToPersonalApplicantFromLeeds()
+    void sendGrantReissuedEmailToPersonalApplicantFromBirmingham()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(GRANT_REISSUED, personalCaseDataLeeds);
+        notificationService.sendEmail(GRANT_REISSUED, personalCaseDataBirmingham);
 
         verify(notificationClient).sendEmail(
             eq("pa-grant-reissued"),
@@ -756,10 +788,10 @@ class NotificationServiceIT {
     }
 
     @Test
-    void sendGrantReissuedEmailToSolicitorFromLeeds()
+    void sendGrantReissuedEmailToSolicitorFromBirmingham()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(GRANT_REISSUED, solicitorCaseDataLeeds);
+        notificationService.sendEmail(GRANT_REISSUED, solicitorCaseDataBirmingham);
 
         verify(notificationClient).sendEmail(
             eq("sol-grant-reissued"),
@@ -771,33 +803,33 @@ class NotificationServiceIT {
     }
 
     @Test
-    void sendCaseStoppedEmailToPersonalApplicantFromLeeds()
+    void sendCaseStoppedEmailToPersonalApplicantFromBirmingham()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(CASE_STOPPED, personalCaseDataLeeds);
+        notificationService.sendEmail(CASE_STOPPED, personalCaseDataBirmingham);
 
         verify(notificationClient).sendEmail(
             eq("pa-case-stopped"),
             eq("primary@probate-test.com"),
             any(),
             isNull(),
-            eq("leeds-emailReplyToId"));
+            eq("birmingham-emailReplyToId"));
 
         verify(pdfManagementService).generateAndUpload(any(SentEmail.class), eq(SENT_EMAIL));
     }
 
     @Test
-    void sendCaseStoppedEmailToSolicitorFromLeeds()
+    void sendCaseStoppedEmailToSolicitorFromBirmingham()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(CASE_STOPPED, solicitorCaseDataLeeds);
+        notificationService.sendEmail(CASE_STOPPED, solicitorCaseDataBirmingham);
 
         verify(notificationClient).sendEmail(
             eq("sol-case-stopped"),
             eq("solicitor@probate-test.com"),
             any(),
             eq("1234-5678-9012"),
-            eq("leeds-emailReplyToId"));
+            eq("birmingham-emailReplyToId"));
 
         verify(pdfManagementService).generateAndUpload(any(SentEmail.class), eq(SENT_EMAIL));
     }
@@ -835,33 +867,33 @@ class NotificationServiceIT {
     }
 
     @Test
-    void sendCaseStoppedEmailToPersonalApplicantFromLiverpool()
+    void sendCaseStoppedEmailToPersonalApplicantFromManchester()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(CASE_STOPPED, personalCaseDataLiverpool);
+        notificationService.sendEmail(CASE_STOPPED, personalCaseDataManchester);
 
         verify(notificationClient).sendEmail(
             eq("pa-case-stopped"),
             eq("primary@probate-test.com"),
             any(),
             isNull(),
-            eq("liverpool-emailReplyToId"));
+            eq("manchester-emailReplyToId"));
 
         verify(pdfManagementService).generateAndUpload(any(SentEmail.class), eq(SENT_EMAIL));
     }
 
     @Test
-    void sendCaseStoppedEmailToSolicitorFromLiverpool()
+    void sendCaseStoppedEmailToSolicitorFromManchester()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(CASE_STOPPED, solicitorCaseDataLiverpool);
+        notificationService.sendEmail(CASE_STOPPED, solicitorCaseDataManchester);
 
         verify(notificationClient).sendEmail(
             eq("sol-case-stopped"),
             eq("solicitor@probate-test.com"),
             any(),
             eq("1234-5678-9012"),
-            eq("liverpool-emailReplyToId"));
+            eq("manchester-emailReplyToId"));
 
         verify(pdfManagementService).generateAndUpload(any(SentEmail.class), eq(SENT_EMAIL));
     }
@@ -883,17 +915,17 @@ class NotificationServiceIT {
     }
 
     @Test
-    void sendCaseStoppedEmailToPersonalApplicantFromBrighton()
+    void sendCaseStoppedEmailToPersonalApplicantFromBristol()
         throws NotificationClientException, BadRequestException {
 
-        notificationService.sendEmail(CASE_STOPPED, personalCaseDataBrighton);
+        notificationService.sendEmail(CASE_STOPPED, personalCaseDataBristol);
 
         verify(notificationClient).sendEmail(
             eq("pa-case-stopped"),
             eq("primary@probate-test.com"),
             any(),
             isNull(),
-            eq("brighton-emailReplyToId"));
+            eq("bristol-emailReplyToId"));
 
         verify(pdfManagementService).generateAndUpload(any(SentEmail.class), eq(SENT_EMAIL));
     }
@@ -1020,6 +1052,36 @@ class NotificationServiceIT {
     }
 
     @Test
+    void sendGeneralCaveatEmailToPersonalApplicantFromBirmingham()
+        throws NotificationClientException, BadRequestException {
+
+        notificationService.sendCaveatEmail(GENERAL_CAVEAT_MESSAGE, personalCaveatDataBirmingham);
+
+        verify(notificationClient).sendEmail(
+            eq("pa-general-caveat-message"),
+            eq("caveator@probate-test.com"),
+            any(),
+            anyString());
+
+        verify(pdfManagementService).generateAndUpload(any(SentEmail.class), eq(SENT_EMAIL));
+    }
+
+    @Test
+    void sendGeneralCaveatEmailToPersonalApplicantFromManchester()
+        throws NotificationClientException, BadRequestException {
+
+        notificationService.sendCaveatEmail(GENERAL_CAVEAT_MESSAGE, personalCaveatDataManchester);
+
+        verify(notificationClient).sendEmail(
+            eq("pa-general-caveat-message"),
+            eq("caveator@probate-test.com"),
+            any(),
+            anyString());
+
+        verify(pdfManagementService).generateAndUpload(any(SentEmail.class), eq(SENT_EMAIL));
+    }
+
+    @Test
     void sendGeneralCaveatEmailToPersonalApplicantFromLeeds()
         throws NotificationClientException, BadRequestException {
 
@@ -1054,6 +1116,36 @@ class NotificationServiceIT {
         throws NotificationClientException, BadRequestException {
 
         notificationService.sendCaveatEmail(GENERAL_CAVEAT_MESSAGE, personalCaveatDataBrighton);
+
+        verify(notificationClient).sendEmail(
+            eq("pa-general-caveat-message"),
+            eq("caveator@probate-test.com"),
+            any(),
+            anyString());
+
+        verify(pdfManagementService).generateAndUpload(any(SentEmail.class), eq(SENT_EMAIL));
+    }
+
+    @Test
+    void sendGeneralCaveatEmailToPersonalApplicantFromBristol()
+        throws NotificationClientException, BadRequestException {
+
+        notificationService.sendCaveatEmail(GENERAL_CAVEAT_MESSAGE, personalCaveatDataBristol);
+
+        verify(notificationClient).sendEmail(
+            eq("pa-general-caveat-message"),
+            eq("caveator@probate-test.com"),
+            any(),
+            anyString());
+
+        verify(pdfManagementService).generateAndUpload(any(SentEmail.class), eq(SENT_EMAIL));
+    }
+
+    @Test
+    void sendGeneralCaveatEmailToPersonalApplicantFromLondon()
+        throws NotificationClientException, BadRequestException {
+
+        notificationService.sendCaveatEmail(GENERAL_CAVEAT_MESSAGE, personalCaveatDataLondon);
 
         verify(notificationClient).sendEmail(
             eq("pa-general-caveat-message"),
@@ -1457,7 +1549,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(ApplicationType.PERSONAL)
                 .primaryApplicantEmailAddress("primary@probate-test.com")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .build(),
                 LAST_MODIFIED, CASE_ID);
         callbackRequest = new CallbackRequest(caseDetails);
@@ -1478,7 +1570,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(ApplicationType.PERSONAL)
                 .primaryApplicantEmailAddress("")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .build(),
                 LAST_MODIFIED, CASE_ID);
         callbackRequest = new CallbackRequest(caseDetails);
@@ -1502,7 +1594,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(SOLICITOR)
                 .primaryApplicantEmailAddress("")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .build(),
                 LAST_MODIFIED, CASE_ID);
         callbackRequest = new CallbackRequest(caseDetails);
@@ -1847,7 +1939,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(SOLICITOR)
                 .primaryApplicantEmailAddress("")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .evidenceHandled(NO)
                 .build(),
                 LAST_MODIFIED, CASE_ID);
@@ -1864,7 +1956,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(SOLICITOR)
                 .primaryApplicantEmailAddress("")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .build(),
                 LAST_MODIFIED, CASE_ID);
 
@@ -1880,7 +1972,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(SOLICITOR)
                 .primaryApplicantEmailAddress("")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .evidenceHandled(YES)
                 .build(),
                 LAST_MODIFIED, CASE_ID);
@@ -1897,7 +1989,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(SOLICITOR)
                 .primaryApplicantEmailAddress("")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .evidenceHandled(NO)
                 .grantDelayedNotificationDate(LocalDate.of(2020, 12, 31))
                 .build(),
@@ -1914,7 +2006,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(SOLICITOR)
                 .primaryApplicantEmailAddress("")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .evidenceHandled(NO)
                 .build(),
                 LAST_MODIFIED, CASE_ID);
@@ -1932,7 +2024,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(SOLICITOR)
                 .primaryApplicantEmailAddress("")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .evidenceHandled(NO)
                 .scannedDocuments(new ArrayList())
                 .build(),
@@ -1953,7 +2045,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(SOLICITOR)
                 .primaryApplicantEmailAddress("")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .evidenceHandled(NO)
                 .scannedDocuments(Arrays.asList(collectionMember))
                 .build(),
@@ -1971,7 +2063,7 @@ class NotificationServiceIT {
                 .caseType("gop")
                 .applicationType(SOLICITOR)
                 .primaryApplicantEmailAddress("")
-                .registryLocation("Brighton")
+                .registryLocation("Bristol")
                 .evidenceHandled(NO)
                 .grantAwaitingDocumentationNotificationDate(LocalDate.now())
                 .build(),
@@ -1991,9 +2083,9 @@ class NotificationServiceIT {
         Registry registryWelsh = notificationService.getRegistry(null, LanguagePreference.WELSH);
         assertEquals("Probate Registry of Wales", registryWelsh.getName());
 
-        Registry registryPassedIn = notificationService.getRegistry(RegistryLocation.OXFORD.getName(),
+        Registry registryPassedIn = notificationService.getRegistry(RegistryLocation.MANCHESTER.getName(),
             LanguagePreference.WELSH);
-        assertEquals("Oxford Probate Registry", registryPassedIn.getName());
+        assertEquals("Manchester Probate Registry", registryPassedIn.getName());
 
     }
 
@@ -2003,7 +2095,7 @@ class NotificationServiceIT {
 
         CaseDetails caseDetails = new CaseDetails(CaseData.builder()
                 .applicationType(SOLICITOR)
-                .registryLocation("Oxford")
+                .registryLocation("Manchester")
                 .solsSolicitorEmail("solicitor@probate-test.com")
                 .solsSolicitorAppReference("1234-5678-9012")
                 .solsSolicitorIsExec("Yes")
@@ -2029,7 +2121,7 @@ class NotificationServiceIT {
                 .put(PERSONALISATION_SOLICITOR_SOT_SURNAME, caseDetails.getData().getSolsSOTSurname());
         personalisation.put(PERSONALISATION_SOLICITOR_REFERENCE,
                 caseDetails.getData().getSolsSolicitorAppReference());
-        personalisation.put(PERSONALISATION_REGISTRY_NAME, "Oxford Probate Registry");
+        personalisation.put(PERSONALISATION_REGISTRY_NAME, "Manchester Probate Registry");
         personalisation.put(PERSONALISATION_REGISTRY_PHONE, "0300 303 0648");
         personalisation.put(PERSONALISATION_CASE_STOP_DETAILS_DEC,
                 caseDetails.getData().getBoStopDetailsDeclarationParagraph());
@@ -2084,7 +2176,7 @@ class NotificationServiceIT {
 
         CaseDetails caseDetails = new CaseDetails(CaseData.builder()
                 .applicationType(SOLICITOR)
-                .registryLocation("Liverpool")
+                .registryLocation("Manchester")
                 .solsSolicitorEmail("solicitor@probate-test.com")
                 .solsSolicitorAppReference("1234-5678-9012")
                 .languagePreferenceWelsh("No")
@@ -2119,7 +2211,7 @@ class NotificationServiceIT {
 
         CaveatDetails caveatDetails = new CaveatDetails(CaveatData.builder()
                 .applicationType(SOLICITOR)
-                .registryLocation("Liverpool")
+                .registryLocation("Manchester")
                 .solsSolicitorAppReference("1234-5678-9012")
                 .languagePreferenceWelsh("No")
                 .deceasedForenames("Deceased")
@@ -2203,7 +2295,7 @@ class NotificationServiceIT {
         CaseDetails caseDetails = new CaseDetails(CaseData.builder()
                 .applicationType(SOLICITOR)
                 .solsSolicitorEmail("solicitor@probate-test.com")
-                .registryLocation("Liverpool")
+                .registryLocation("Manchester")
                 .languagePreferenceWelsh("No")
                 .deceasedForenames("Deceased")
                 .deceasedSurname("DeceasedL")

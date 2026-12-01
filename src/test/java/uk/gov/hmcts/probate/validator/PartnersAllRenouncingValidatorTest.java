@@ -37,42 +37,42 @@ class PartnersAllRenouncingValidatorTest {
             .solsSolicitorIsExec("No")
             .solsSolicitorIsApplying("Yes")
             .titleAndClearingType("TCTPartSuccAllRenouncing")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataFirmAllRenouncing = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .solsSolicitorIsExec("No")
             .solsSolicitorIsApplying("Yes")
             .titleAndClearingType("TCTPartAllRenouncing")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataNotAllRenouncing = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .solsSolicitorIsExec("No")
             .solsSolicitorIsApplying("Yes")
             .titleAndClearingType("TCTTrustCorpResWithApp")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataNoNoAllRenouncing = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .solsSolicitorIsExec("No")
             .solsSolicitorIsApplying("No")
             .titleAndClearingType("TCTPartAllRenouncing")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataYesYesAllRenouncing = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .solsSolicitorIsExec("Yes")
             .solsSolicitorIsApplying("Yes")
             .titleAndClearingType("TCTPartAllRenouncing")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataYesNoAllRenouncing = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .solsSolicitorIsExec("Yes")
             .solsSolicitorIsApplying("No")
             .titleAndClearingType("TCTPartAllRenouncing")
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
     }
 

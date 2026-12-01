@@ -36,13 +36,13 @@ class RedeclarationSoTValidationRuleTest {
             .applicationType(ApplicationType.PERSONAL)
             .paperForm(YES)
             .channelChoice(CHANNEL_CHOICE_PAPERFORM)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caseDataDigital = CaseData.builder()
             .applicationType(ApplicationType.SOLICITOR)
             .paperForm(NO)
             .channelChoice(CHANNEL_CHOICE_DIGITAL)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
     }
 
     @Test

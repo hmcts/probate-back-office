@@ -135,7 +135,7 @@ public class WaTaskControllerIT {
     }
 
     @Test
-    void shouldTriggerCloseReadyToIssueTasksWhenProbateWaIsEnabled() throws Exception {
+    void shouldTriggerCloseReadyToIssueHandOffsWhenProbateWaIsEnabled() throws Exception {
         String payload = testUtils.getStringFromFile("waTaskCaseType.json");
         when(workAllocationToggleService.isProbateWAEnabled())
                 .thenReturn(true);
