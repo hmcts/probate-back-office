@@ -167,7 +167,7 @@ def archiveCoreCaseDataDefinitions(targetEnv, branch_name) {
       shutterOption = "false"
     } else if("prod" == targetEnv){
       //WARNING, CHANGING THIS WILL SHUTTER PROD - Unshutter
-      shutterOption = "false"
+      shutterOption = "true"
     } else {
       shutterOption = "false"
     }
