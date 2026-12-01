@@ -23,8 +23,6 @@ class DeathRecordVerifiedTest {
     @Mock
     private CaseDetails caseDetails;
     @Mock
-    private CaseData caseData;
-    @Mock
     private WaTaskService waTaskService;
     @InjectMocks
     private DeathRecordVerified processor;
@@ -39,8 +37,7 @@ class DeathRecordVerifiedTest {
         when(callbackRequest.getCaseDetails()).thenReturn(caseDetails);
         when(caseDetails.getId()).thenReturn(123456789L);
         when(caseDetails.getState()).thenReturn("CasePrinted");
-        when(caseDetails.getData()).thenReturn(caseData);
-        when(caseData.getCaseType()).thenReturn("intestacy");
+        when(caseDetails.getData()).thenReturn(CaseData.builder().caseType("intestacy").build());
 
         ResponseCaseData responseCaseData = ResponseCaseData.builder().build();
 

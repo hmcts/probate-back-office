@@ -23,8 +23,6 @@ class DeathRecordVerificationFailedTest {
     @Mock
     private CaseDetails caseDetails;
     @Mock
-    private CaseData caseData;
-    @Mock
     private WaTaskService waTaskService;
     @InjectMocks
     private DeathRecordVerificationFailed processor;
@@ -37,7 +35,7 @@ class DeathRecordVerificationFailedTest {
     @Test
     void shouldDelegateToWaTaskService() {
         when(callbackRequest.getCaseDetails()).thenReturn(caseDetails);
-        when(caseDetails.getData()).thenReturn(caseData);
+        when(caseDetails.getData()).thenReturn(CaseData.builder().build());
         ResponseCaseData responseCaseData = ResponseCaseData.builder().build();
 
         processor.process("auth-token", callbackRequest, responseCaseData, null);
