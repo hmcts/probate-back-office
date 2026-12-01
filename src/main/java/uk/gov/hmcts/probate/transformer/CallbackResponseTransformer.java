@@ -886,7 +886,7 @@ public class CallbackResponseTransformer {
     }
 
     public CallbackResponse transform(CallbackRequest callbackRequest, Optional<UserInfo> caseworkerInfo,
-                                      String authToken, String clientContext) {
+                                      String authToken) {
         ResponseCaseData responseCaseData = getResponseCaseData(
                 callbackRequest.getCaseDetails(),
                 callbackRequest.getEventId(),
@@ -894,32 +894,23 @@ public class CallbackResponseTransformer {
                 false
         ).build();
 
-        setTaskCreation(authToken, callbackRequest, responseCaseData, clientContext);
+        //Setting task creation flag as mid event doesnt persist
+        setTaskCreation(authToken, callbackRequest, responseCaseData);
 
         return transformResponse(responseCaseData);
     }
 
-    private void setTaskCreation(String authToken, CallbackRequest callbackRequest, ResponseCaseData responseCaseData,
-                                 String clientContext) {
+    private void setTaskCreation(String authToken, CallbackRequest callbackRequest, ResponseCaseData responseCaseData) {
         if (workAllocationToggleService.isProbateWAEnabled()) {
             responseCaseData.setCreateTask(Constants.NO);
             createTaskProcessorFactory.get(callbackRequest.getEventId())
-                    .ifPresent(processor ->
-                            processor.process(authToken, callbackRequest, responseCaseData, clientContext));
+                    .ifPresent(processor -> processor.process(authToken, callbackRequest, responseCaseData));
         }
     }
 
-    public CallbackResponse transformCase(CallbackRequest callbackRequest,
-                                          Optional<UserInfo> caseworkerInfo) {
-        return transformCase(callbackRequest, caseworkerInfo, null);
-    }
-
-    public CallbackResponse transformCase(CallbackRequest callbackRequest,
-                                          Optional<UserInfo> caseworkerInfo,
-                                          String clientContext) {
+    public CallbackResponse transformCase(CallbackRequest callbackRequest, Optional<UserInfo> caseworkerInfo) {
 
         boolean transform = doTransform(callbackRequest);
-
 
         ResponseCaseData responseCaseData = getResponseCaseData(
             callbackRequest.getCaseDetails(),
@@ -928,7 +919,6 @@ public class CallbackResponseTransformer {
             transform
         ).build();
 
-        setTaskCreation(null, callbackRequest, responseCaseData, clientContext);
         return transformResponse(responseCaseData);
     }
 
@@ -957,8 +947,7 @@ public class CallbackResponseTransformer {
                 callbackRequest.getCaseDetails().getData().getProbateNotificationsGenerated());
 
         ResponseCaseData responseCaseData = responseCaseDataBuilder.build();
-
-        setTaskCreation(null, callbackRequest, responseCaseData, null);
+        setTaskCreation(null, callbackRequest, responseCaseData);
 
         return transformResponse(responseCaseData);
     }
@@ -1191,7 +1180,6 @@ public class CallbackResponseTransformer {
 
         final String ccdVersion = getSchemaVersion(callbackRequest.getCaseDetails().getData());
 
-        setTaskCreation(null, callbackRequest, responseCaseDataBuilder.build(), null);
         return transformResponse(responseCaseDataBuilder
                 .schemaVersion(ccdVersion)
                 .build()

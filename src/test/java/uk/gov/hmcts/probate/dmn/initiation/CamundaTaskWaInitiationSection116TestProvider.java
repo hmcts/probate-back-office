@@ -71,10 +71,8 @@ public class CamundaTaskWaInitiationSection116TestProvider implements ArgumentsP
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(section116HandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(section116HandOffReason)),
-                        List.of(examineSection116ReadyToIssueHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(section116HandOffReason), false),
+                        List.of(examineSection116TaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -210,10 +208,8 @@ public class CamundaTaskWaInitiationSection116TestProvider implements ArgumentsP
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(section116HandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(section116HandOffReason)),
-                        List.of(examineSection116CasePrintedHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(section116HandOffReason), false),
+                        List.of(examineSection116CasePrintedTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

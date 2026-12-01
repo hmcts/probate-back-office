@@ -71,10 +71,8 @@ public class CamundaTaskWaInitiationRectifyWillOrCodicilTestProvider implements 
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(rectifyWillOrCodicilHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(rectifyWillOrCodicilHandOffReason)),
-                        List.of(examineRectifyWillOrCodicilReadyToIssueHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(rectifyWillOrCodicilHandOffReason), false),
+                        List.of(examineRectifyWillOrCodicilTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -210,10 +208,8 @@ public class CamundaTaskWaInitiationRectifyWillOrCodicilTestProvider implements 
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(rectifyWillOrCodicilHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(rectifyWillOrCodicilHandOffReason)),
-                        List.of(examineRectifyWillOrCodicilCasePrintedHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(rectifyWillOrCodicilHandOffReason), false),
+                        List.of(examineRectifyWillOrCodicilCasePrintedTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

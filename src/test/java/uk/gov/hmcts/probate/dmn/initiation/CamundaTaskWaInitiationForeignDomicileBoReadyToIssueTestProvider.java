@@ -55,9 +55,8 @@ public class CamundaTaskWaInitiationForeignDomicileBoReadyToIssueTestProvider im
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(foreignDomicileCasePrintedHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(foreignDomicileCasePrintedHandOffReason)),
-                        List.of(foreignDomicileReadyToIssueHandOffsTaskAttributes)
+                                false),
+                        List.of(foreignDomicileTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

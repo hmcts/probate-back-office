@@ -48,9 +48,8 @@ public class CamundaTaskWaInitiationProveForeignWillPrintedTestProvider implemen
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(examineProveForeignWill),
-                                false,
-                                handOffReasonListWithHandOffReason(examineProveForeignWill)),
-                        List.of(proveForeignWillHandOffsTaskAttributes)
+                                false),
+                        List.of(proveForeignWillTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -91,9 +90,8 @@ public class CamundaTaskWaInitiationProveForeignWillPrintedTestProvider implemen
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(examineProveForeignWill),
-                                false,
-                                handOffReasonListWithHandOffReason(examineProveForeignWill)),
-                        List.of(proveForeignWillHandOffsTaskAttributes)
+                                true),
+                        List.of(proveForeignWillTaskAttributes)
                 ),
                 Arguments.of(
                         BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,

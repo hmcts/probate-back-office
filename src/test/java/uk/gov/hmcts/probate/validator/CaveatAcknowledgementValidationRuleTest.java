@@ -32,11 +32,11 @@ class CaveatAcknowledgementValidationRuleTest {
         caveatDataNoException = CaveatData.builder()
             .applicationType(ApplicationType.PERSONAL)
             .paymentConfirmCheckbox(List.of("paymentAcknowledgement"))
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caveatDataWithException = CaveatData.builder()
                 .applicationType(ApplicationType.PERSONAL)
-                .registryLocation("Brighton").build();
+                .registryLocation("Bristol").build();
     }
 
     @Test

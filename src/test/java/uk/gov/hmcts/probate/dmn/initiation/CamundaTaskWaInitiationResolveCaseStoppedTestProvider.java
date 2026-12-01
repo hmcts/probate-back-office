@@ -43,25 +43,14 @@ public class CamundaTaskWaInitiationResolveCaseStoppedTestProvider implements Ar
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
                         BO_CASE_STOPPED_STATE,
-                        additionalData(false, "", false, Collections.emptyList(), true),
-                        List.of(resolveStoppedCaseTaskAttributes)
-                ),Arguments.of(
-                        HANDLE_EVIDENCE_EVENT,
-                        BO_CASE_STOPPED_STATE,
                         additionalData(false, "", false, Collections.emptyList(), false),
-                        Collections.emptyList()
+                        List.of(resolveStoppedCaseTaskAttributes)
                 ),
                 Arguments.of(
                         ATTACH_SCANNED_DOCS_EVENT,
                         BO_CASE_STOPPED_STATE,
                         additionalData(false, "", false, Collections.emptyList(), true),
                         List.of(resolveStoppedCaseTaskAttributes)
-                ),
-                Arguments.of(
-                        ATTACH_SCANNED_DOCS_EVENT,
-                        BO_CASE_STOPPED_STATE,
-                        additionalData(false, "", false, Collections.emptyList(), false),
-                        Collections.emptyList()
                 ),
                 Arguments.of(
                         CITIZEN_HUB_RESPONSE,
@@ -126,50 +115,26 @@ public class CamundaTaskWaInitiationResolveCaseStoppedTestProvider implements Ar
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
                         BO_CASE_STOPPED_STATE,
-                        additionalData(false, GOP_CASE_TYPE, false, Collections.emptyList(), true),
-                        List.of(resolveStoppedCaseTaskAttributes)
-                ),
-                Arguments.of(
-                        HANDLE_EVIDENCE_EVENT,
-                        BO_CASE_STOPPED_STATE,
                         additionalData(false, GOP_CASE_TYPE, false, Collections.emptyList(), false),
-                        Collections.emptyList()
-                ),
-                Arguments.of(
-                        HANDLE_EVIDENCE_EVENT,
-                        BO_CASE_STOPPED_STATE,
-                        additionalData(false, ADMON_WILL_CASE_TYPE, false, Collections.emptyList(), true),
                         List.of(resolveStoppedCaseTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
                         BO_CASE_STOPPED_STATE,
                         additionalData(false, ADMON_WILL_CASE_TYPE, false, Collections.emptyList(), false),
-                        Collections.emptyList()
-                ),
-                Arguments.of(
-                        HANDLE_EVIDENCE_EVENT,
-                        BO_CASE_STOPPED_STATE,
-                        additionalData(false, INTESTACY_CASE_TYPE, false, Collections.emptyList(), true),
                         List.of(resolveStoppedCaseTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
                         BO_CASE_STOPPED_STATE,
                         additionalData(false, INTESTACY_CASE_TYPE, false, Collections.emptyList(), false),
-                        Collections.emptyList()
-                ),
-                Arguments.of(
-                        HANDLE_EVIDENCE_EVENT,
-                        BO_CASE_STOPPED_STATE,
-                        additionalData(false, AD_COLLIGENDA_BONA_CASE_TYPE, false, Collections.emptyList(), true),
                         List.of(resolveStoppedCaseTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
                         BO_CASE_STOPPED_STATE,
                         additionalData(false, AD_COLLIGENDA_BONA_CASE_TYPE, false, Collections.emptyList(), false),
-                        Collections.emptyList()
+                        List.of(resolveStoppedCaseTaskAttributes)
                 ),
                 Arguments.of(
                         ATTACH_SCANNED_DOCS_EVENT,
@@ -180,20 +145,8 @@ public class CamundaTaskWaInitiationResolveCaseStoppedTestProvider implements Ar
                 Arguments.of(
                         ATTACH_SCANNED_DOCS_EVENT,
                         BO_CASE_STOPPED_STATE,
-                        additionalData(false, GOP_CASE_TYPE, false, Collections.emptyList(), false),
-                        Collections.emptyList()
-                ),
-                Arguments.of(
-                        ATTACH_SCANNED_DOCS_EVENT,
-                        BO_CASE_STOPPED_STATE,
                         additionalData(false, ADMON_WILL_CASE_TYPE, false, Collections.emptyList(), true),
                         List.of(resolveStoppedCaseTaskAttributes)
-                ),
-                Arguments.of(
-                        ATTACH_SCANNED_DOCS_EVENT,
-                        BO_CASE_STOPPED_STATE,
-                        additionalData(false, ADMON_WILL_CASE_TYPE, false, Collections.emptyList(), false),
-                        Collections.emptyList()
                 ),
                 Arguments.of(
                         ATTACH_SCANNED_DOCS_EVENT,
@@ -204,20 +157,8 @@ public class CamundaTaskWaInitiationResolveCaseStoppedTestProvider implements Ar
                 Arguments.of(
                         ATTACH_SCANNED_DOCS_EVENT,
                         BO_CASE_STOPPED_STATE,
-                        additionalData(false, INTESTACY_CASE_TYPE, false, Collections.emptyList(), false),
-                        Collections.emptyList()
-                ),
-                Arguments.of(
-                        ATTACH_SCANNED_DOCS_EVENT,
-                        BO_CASE_STOPPED_STATE,
                         additionalData(false, AD_COLLIGENDA_BONA_CASE_TYPE, false, Collections.emptyList(), true),
                         List.of(resolveStoppedCaseTaskAttributes)
-                ),
-                Arguments.of(
-                        ATTACH_SCANNED_DOCS_EVENT,
-                        BO_CASE_STOPPED_STATE,
-                        additionalData(false, AD_COLLIGENDA_BONA_CASE_TYPE, false, Collections.emptyList(), false),
-                        Collections.emptyList()
                 ),
                 Arguments.of(
                         CITIZEN_HUB_RESPONSE,

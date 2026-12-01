@@ -26,7 +26,6 @@ import uk.gov.hmcts.probate.model.ccd.raw.response.CallbackResponse;
 import uk.gov.hmcts.probate.model.wa.TaskData;
 import uk.gov.hmcts.probate.security.SecurityUtils;
 import uk.gov.hmcts.probate.service.ccd.CcdClientApi;
-import uk.gov.hmcts.probate.service.wa.WaClientApi;
 import uk.gov.hmcts.probate.service.wa.WaTaskService;
 import uk.gov.hmcts.probate.service.wa.WorkAllocationToggleService;
 import uk.gov.hmcts.probate.utils.TaskUtils;
@@ -92,8 +91,6 @@ public class WaTaskControllerUnitTest {
     private uk.gov.hmcts.reform.ccd.client.model.CaseDetails caseDetailsModel;
     @Mock
     private WaTaskService waTaskService;
-    @Mock
-    private WaClientApi waClientApi;
 
     private WaTaskContoller waTaskContoller;
 
@@ -104,7 +101,7 @@ public class WaTaskControllerUnitTest {
 
     @BeforeEach
     void setUp() {
-        waTaskService = spy(new WaTaskService(securityUtils, taskUtils, ccdClientApi, waClientApi));
+        waTaskService = spy(new WaTaskService(securityUtils, taskUtils, ccdClientApi));
         waTaskContoller = new WaTaskContoller(taskUtils, objectMapper, workAllocationToggleService, waTaskService);
     }
 
@@ -357,7 +354,7 @@ public class WaTaskControllerUnitTest {
     }
 
     @Test
-    void shouldByPassCloseReadyToIssueTasks() {
+    void shouldByPassCloseReadyToIssueHandOffs() {
         when(workAllocationToggleService.isProbateWAEnabled()).thenReturn(false);
         waTaskContoller.closeReadyToIssueTasks(
                 clientContext,
@@ -369,7 +366,7 @@ public class WaTaskControllerUnitTest {
     }
 
     @Test
-    void shouldInvokeCloseReadyToIssueTasks() {
+    void shouldInvokeCloseReadyToIssueHandOffs() {
         when(workAllocationToggleService.isProbateWAEnabled()).thenReturn(true);
         when(caseDetails.getId()).thenReturn(12345L);
         when(callbackRequest.getCaseDetails()).thenReturn(caseDetails);
@@ -636,7 +633,7 @@ public class WaTaskControllerUnitTest {
     }
 
     @Test
-    void shouldThrowBadRequestExceptionWhenBindingResultHasErrorsOnCloseReadyToIssueTasks() {
+    void shouldThrowBadRequestExceptionWhenBindingResultHasErrorsOnCloseReadyToIssueHandOffs() {
         when(caseDetails.getId()).thenReturn(12345L);
         when(callbackRequest.getCaseDetails()).thenReturn(caseDetails);
         when(bindingResult.hasErrors()).thenReturn(true);
@@ -692,24 +689,5 @@ public class WaTaskControllerUnitTest {
                 .isInstanceOf(BadRequestException.class);
 
         verifyNoInteractions(coreCaseDataApi);
-    }
-
-    @Test
-    void shouldThrowBadRequestExceptionWhenBindingResultHasErrorsOnCloseAwaitingDocumentationTasks() {
-        when(caseDetails.getId()).thenReturn(12345L);
-        when(callbackRequest.getCaseDetails()).thenReturn(caseDetails);
-        when(bindingResult.hasErrors()).thenReturn(true);
-        when(workAllocationToggleService.isProbateWAEnabled()).thenReturn(true);
-
-        assertThatThrownBy(() ->
-                waTaskContoller.closeAwaitingDocumentationTasks(
-                        clientContext,
-                        callbackRequest,
-                        bindingResult,
-                        httpServletRequest
-                )
-        ).isInstanceOf(BadRequestException.class);
-
-        verifyNoInteractions(waTaskService);
     }
 }

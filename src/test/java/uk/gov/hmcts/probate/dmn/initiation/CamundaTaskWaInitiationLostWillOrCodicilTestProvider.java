@@ -70,9 +70,8 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason)),
-                        List.of(lostWillOrCodicilHandOffsTaskAttributes)
+                                false),
+                        List.of(lostWillOrCodicilTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -214,10 +213,8 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason)),
-                        List.of(examineLostWillOrCodicilReadyToIssueHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason), false),
+                        List.of(examineLostWillOrCodicilTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

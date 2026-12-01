@@ -53,9 +53,8 @@ public class CamundaTaskWaInitiationFiatWillTestProvider implements ArgumentsPro
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(fiatWillHandOffReason), false,
-                                handOffReasonListWithHandOffReason(fiatWillHandOffReason)),
-                        List.of(examineFiatWillReadyToIssueHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(fiatWillHandOffReason), false),
+                        List.of(examineFiatWillTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

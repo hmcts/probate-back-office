@@ -40,17 +40,17 @@ class CaveatDodValidationRuleTest {
         caveatDataNoException = CaveatData.builder()
             .applicationType(ApplicationType.PERSONAL)
             .deceasedDateOfDeath(DATE_01_JAN_1971)
-            .registryLocation("Brighton").build();
+            .registryLocation("Bristol").build();
 
         caveatDataTodayNoException = CaveatData.builder()
                 .applicationType(ApplicationType.PERSONAL)
                 .deceasedDateOfDeath(TODAY)
-                .registryLocation("Brighton").build();
+                .registryLocation("Bristol").build();
 
         caveatDataWithDodException = CaveatData.builder()
                 .applicationType(ApplicationType.PERSONAL)
                 .deceasedDateOfDeath(DATE_02_JAN_2099)
-                .registryLocation("Brighton").build();
+                .registryLocation("Bristol").build();
     }
 
     @Test

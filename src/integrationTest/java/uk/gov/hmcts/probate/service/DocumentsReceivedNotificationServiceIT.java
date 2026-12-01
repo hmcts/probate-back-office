@@ -57,10 +57,10 @@ class DocumentsReceivedNotificationServiceIT {
     private CallbackResponse callbackResponse;
     private CallbackResponse callbackResponseWithData;
     private CallbackResponse callbackResponseWithDataNoDocuments;
-    private CaseDetails personalCaseDataLeeds;
-    private CaseDetails solicitorCaseDataLeeds;
-    private CaseDetails personalCaseDataLeedsFromBulkScan;
-    private CaseDetails solicitorCaseDataLeedsFromBulkScan;
+    private CaseDetails personalCaseDataBirmingham;
+    private CaseDetails solicitorCaseDataBirmingham;
+    private CaseDetails personalCaseDataBirminghamFromBulkScan;
+    private CaseDetails solicitorCaseDataBirminghamFromBulkScan;
     private Map<String, Object> expectedMap;
     private List<String> errors = new ArrayList<String>();
     private List<Document> expectedOneDocument = new ArrayList<Document>();
@@ -89,34 +89,34 @@ class DocumentsReceivedNotificationServiceIT {
 
     @BeforeEach
     public void setup() throws IOException, NotificationClientException {
-        personalCaseDataLeeds = new CaseDetails(CaseData.builder()
+        personalCaseDataBirmingham = new CaseDetails(CaseData.builder()
             .applicationType(PERSONAL)
-            .registryLocation("Leeds")
+            .registryLocation("Birmingham")
             .primaryApplicantEmailAddress("primary@probate-test.com")
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .bulkScanCaseReference("")
             .build(), LAST_MODIFIED, CASE_ID);
 
-        solicitorCaseDataLeeds = new CaseDetails(CaseData.builder()
+        solicitorCaseDataBirmingham = new CaseDetails(CaseData.builder()
             .applicationType(SOLICITOR)
-            .registryLocation("Leeds")
+            .registryLocation("Birmingham")
             .solsSolicitorEmail("solicitor@probate-test.com")
             .solsSolicitorAppReference("1234-5678-9012")
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .bulkScanCaseReference(null)
             .build(), LAST_MODIFIED, CASE_ID);
 
-        personalCaseDataLeedsFromBulkScan = new CaseDetails(CaseData.builder()
+        personalCaseDataBirminghamFromBulkScan = new CaseDetails(CaseData.builder()
             .applicationType(PERSONAL)
-            .registryLocation("Leeds")
+            .registryLocation("Birmingham")
             .primaryApplicantEmailAddress("primary@probate-test.com")
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
             .bulkScanCaseReference(BULK_SCAN_CASE_REFERENCE)
             .build(), LAST_MODIFIED, CASE_ID);
 
-        solicitorCaseDataLeedsFromBulkScan = new CaseDetails(CaseData.builder()
+        solicitorCaseDataBirminghamFromBulkScan = new CaseDetails(CaseData.builder()
             .applicationType(SOLICITOR)
-            .registryLocation("Leeds")
+            .registryLocation("Birmingham")
             .solsSolicitorEmail("solicitor@probate-test.com")
             .solsSolicitorAppReference("1234-5678-9012")
             .deceasedDateOfDeath(LocalDate.of(2000, 12, 12))
@@ -141,7 +141,7 @@ class DocumentsReceivedNotificationServiceIT {
 
     @Test
     void handleDocumentReceivedPersonalNotificationToggleOn() throws NotificationClientException {
-        callbackRequest = new CallbackRequest(personalCaseDataLeeds);
+        callbackRequest = new CallbackRequest(personalCaseDataBirmingham);
         doReturn(callbackResponse).when(eventValidationService)
             .validateEmailRequest(callbackRequest, emailAddressNotifyValidationRules);
         doReturn(emailDocument).when(notificationService).sendEmail(eq(DOCUMENTS_RECEIVED), any());
@@ -158,7 +158,7 @@ class DocumentsReceivedNotificationServiceIT {
 
     @Test
     void handleDocumentReceivedPersonalNotificationDefaultOff() throws NotificationClientException {
-        callbackRequest = new CallbackRequest(personalCaseDataLeeds);
+        callbackRequest = new CallbackRequest(personalCaseDataBirmingham);
         doReturn(callbackResponse).when(eventValidationService)
             .validateEmailRequest(callbackRequest, emailAddressNotifyValidationRules);
         doReturn(emailDocument).when(notificationService).sendEmail(eq(DOCUMENTS_RECEIVED), any());
@@ -175,7 +175,7 @@ class DocumentsReceivedNotificationServiceIT {
 
     @Test
     void handleDocumentReceivedSolicitorNotification() throws NotificationClientException {
-        callbackRequest = new CallbackRequest(solicitorCaseDataLeeds);
+        callbackRequest = new CallbackRequest(solicitorCaseDataBirmingham);
         doReturn(callbackResponse).when(eventValidationService)
             .validateEmailRequest(callbackRequest, emailAddressNotifyValidationRules);
         doReturn(emailDocument).when(notificationService).sendEmail(eq(DOCUMENTS_RECEIVED), any());
@@ -193,7 +193,7 @@ class DocumentsReceivedNotificationServiceIT {
 
     @Test
     void handleDisableDocumentReceivedPersonalNotificationFromBulkScan() throws NotificationClientException {
-        callbackRequest = new CallbackRequest(personalCaseDataLeedsFromBulkScan);
+        callbackRequest = new CallbackRequest(personalCaseDataBirminghamFromBulkScan);
         doReturn(callbackResponse).when(eventValidationService)
             .validateEmailRequest(callbackRequest, emailAddressNotifyValidationRules);
         doReturn(callbackResponseWithDataNoDocuments).when(callbackResponseTransformer)
@@ -208,7 +208,7 @@ class DocumentsReceivedNotificationServiceIT {
 
     @Test
     void handleDisableDocumentReceivedSolicitorNotificationFromBulkScan() throws NotificationClientException {
-        callbackRequest = new CallbackRequest(solicitorCaseDataLeedsFromBulkScan);
+        callbackRequest = new CallbackRequest(solicitorCaseDataBirminghamFromBulkScan);
         doReturn(callbackResponse).when(eventValidationService)
             .validateEmailRequest(callbackRequest, emailAddressNotifyValidationRules);
         doReturn(callbackResponseWithDataNoDocuments).when(callbackResponseTransformer)

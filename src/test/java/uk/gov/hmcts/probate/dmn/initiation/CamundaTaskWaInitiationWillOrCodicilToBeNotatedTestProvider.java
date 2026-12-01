@@ -69,10 +69,8 @@ public class CamundaTaskWaInitiationWillOrCodicilToBeNotatedTestProvider impleme
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true,
-                                handOffReasonListWithHandOffReason(willOrCodicilToBeNotatedHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(willOrCodicilToBeNotatedHandOffReason)),
-                        List.of(examineWillOrCodicilToBeNotatedHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(willOrCodicilToBeNotatedHandOffReason), false),
+                        List.of(examineWillOrCodicilToBeNotatedCasePrintedTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -208,10 +206,8 @@ public class CamundaTaskWaInitiationWillOrCodicilToBeNotatedTestProvider impleme
                         "handleEvidence",
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(willOrCodicilToBeNotatedHandOffReason),
-                                false,
-                                handOffReasonListWithHandOffReason(willOrCodicilToBeNotatedHandOffReason)),
-                        List.of(examineWillOrCodicilToBeNotatedReadyToIssueHandOffsTaskAttributes)
+                                handOffReasonListWithHandOffReason(willOrCodicilToBeNotatedHandOffReason), false),
+                        List.of(examineWillOrCodicilToBeNotatedTaskAttributes)
                 ),
                 Arguments.of(
                         "handleEvidence",
