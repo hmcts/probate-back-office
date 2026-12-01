@@ -71,6 +71,7 @@ import uk.gov.hmcts.probate.validator.SolicitorPostcodeValidationRule;
 import uk.gov.hmcts.probate.validator.StopReasonValidationRule;
 import uk.gov.hmcts.probate.validator.TitleAndClearingPageValidationRule;
 import uk.gov.hmcts.probate.validator.UniqueCodeValidationRule;
+import uk.gov.hmcts.probate.validator.UnsubmittedSolsDigitalCaseValidator;
 import uk.gov.hmcts.probate.validator.ValidationRule;
 import uk.gov.hmcts.probate.validator.ZeroApplyingExecutorsValidationRule;
 import uk.gov.hmcts.reform.probate.model.idam.UserInfo;
@@ -164,6 +165,7 @@ public class BusinessValidationController {
     private final DocumentTransformer documentTransformer;
     private final AttorneyAppointedExecutorValidationRule attorneyAppointedExecutorValidationRule;
     private final CcdSupplementaryDataService ccdSupplementaryDataService;
+    private final UnsubmittedSolsDigitalCaseValidator unsubmittedSolsDigitalCaseValidator;
 
     @PostMapping(path = "/default-iht-estate", produces = {APPLICATION_JSON_VALUE})
     public ResponseEntity<CallbackResponse> defaultIhtEstateFromDateOfDeath(@RequestBody CallbackRequest request) {
@@ -912,6 +914,9 @@ public class BusinessValidationController {
             produces = {APPLICATION_JSON_VALUE})
     public ResponseEntity<CallbackResponse> setCaseSubmissionDateForSolicitorCases(
             @RequestBody CallbackRequest callbackRequest) throws NotificationClientException {
+
+        unsubmittedSolsDigitalCaseValidator.validate(callbackRequest);
+
         Document sentEmail;
         if (!NO.equals(callbackRequest.getCaseDetails().getData().getEvidenceHandled())) {
             notificationService.startAwaitingDocumentationNotificationPeriod(callbackRequest.getCaseDetails());
