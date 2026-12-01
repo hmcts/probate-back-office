@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import uk.gov.hmcts.probate.exception.BadRequestException;
+import uk.gov.hmcts.probate.exception.BusinessValidationException;
 import uk.gov.hmcts.probate.exception.model.FieldErrorResponse;
 import uk.gov.hmcts.probate.model.ApplicationType;
 import uk.gov.hmcts.probate.model.CaseOrigin;
@@ -68,6 +69,7 @@ import uk.gov.hmcts.probate.validator.SolicitorPostcodeValidationRule;
 import uk.gov.hmcts.probate.validator.StopReasonValidationRule;
 import uk.gov.hmcts.probate.validator.TitleAndClearingPageValidationRule;
 import uk.gov.hmcts.probate.validator.UniqueCodeValidationRule;
+import uk.gov.hmcts.probate.validator.UnsubmittedSolsDigitalCaseValidator;
 import uk.gov.hmcts.probate.validator.ValidationRule;
 import uk.gov.hmcts.probate.validator.ZeroApplyingExecutorsValidationRule;
 import uk.gov.hmcts.reform.probate.model.idam.UserInfo;
@@ -87,6 +89,7 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
+import static org.hamcrest.Matchers.sameInstance;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -239,7 +242,8 @@ class BusinessValidationUnitTest {
     private CaseEscalatedService caseEscalatedService;
     @Mock
     private CcdSupplementaryDataService ccdSupplementaryDataService;
-
+    @Mock
+    UnsubmittedSolsDigitalCaseValidator unsubmittedSolsDigitalCaseValidator;
 
     private BusinessValidationController underTest;
 
@@ -286,7 +290,8 @@ class BusinessValidationUnitTest {
             userInfoServiceMock,
             documentTransformerMock,
             attorneyAppointedExecutorValidationRule,
-            ccdSupplementaryDataService);
+            ccdSupplementaryDataService,
+            unsubmittedSolsDigitalCaseValidator);
 
         when(httpServletRequest.getRequestURI()).thenReturn("/test-uri");
         doReturn(CASEWORKER_USERINFO).when(userInfoServiceMock).getCaseworkerInfo();
@@ -1453,6 +1458,23 @@ class BusinessValidationUnitTest {
         assertThat(response.getStatusCode(), is(HttpStatus.OK));
         verify(notificationService, times(1))
                 .sendEmail(APPLICATION_RECEIVED_NO_DOCS, caseDetailsMock);
+    }
+
+    @Test
+    void shouldThrowIfApplicationSubmittedDateValidationFails() throws NotificationClientException {
+        final CallbackRequest requestMock = mock();
+        final BusinessValidationException businessValidationException = mock();
+
+        when(unsubmittedSolsDigitalCaseValidator.validate(requestMock))
+                .thenThrow(businessValidationException);
+
+        final BusinessValidationException actual = assertThrows(
+                BusinessValidationException.class,
+                () -> underTest.setCaseSubmissionDateForSolicitorCases(requestMock));
+
+        assertAll(
+                () -> assertThat(actual, sameInstance(businessValidationException)),
+                () -> verify(notificationService, never()).sendEmail(any(), any()));
     }
 
     @Test
