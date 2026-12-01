@@ -150,6 +150,39 @@ What's the full name of the deceased?,Beth yw enw llawn yr ymadawedig?
 Use the name on the death certificate,Defnyddiwch yr enw sydd ar y dystysgrif marwolaeth
 Enter a payment reference,Rhowch gyfeirnod talu
 This should be your own unique reference to identify the case. It will appear on your statements if you pay by PBA.,Dylai hwn fod yn gyfeirnod unigryw er mwyn ichi allu cyfeirio at yr achos. Bydd yn ymddangos ar eich cyfriflenni os ydych yn talu trwy PBA.
+"### You don't have a registered PBA
+
+### This case will not be saved
+
+## Register an existing PBA with MyHMCTS 
+
+If you want to pay with a different PBA, you or your organisation administrator will need to email MyHMCTSsupport@justice.gov.uk to ask for your PBA to be registered with your MyHMCTS account. You should include your organisation name and PBA number. 
+
+It can then take up to 3 days for your account to be updated. You’ll need to start your case again to pay the fee. 
+
+## Apply to get a new PBA 
+
+You’ll need to provide details for you and your organisation, including the required credit limit for your account. 
+
+Once your account has been registered, you’ll be able to proceed with your case and pay the applicable fee. 
+
+Read more information on <a href=""https://www.gov.uk/guidance/hmcts-payment-by-account-for-online-services "">registering for PBA</a>.","### Nid oes gennych PBA cofrestredig
+
+### Ni chaiff yr achos hwn ei gadw
+
+## Cofrestru PBA presennol gyda MyHMCTS 
+
+Os ydych am dalu gyda PBA gwahanol, bydd angen i chi neu weinyddwr eich sefydliad anfon e-bost at MyHMCTSsupport@justice.gov.uk i ofyn i'ch PBA gael ei gofrestru gyda'ch cyfrif MyHMCTS. Dylech gynnwys enw eich sefydliad a rhif y PBA. 
+
+Gall gymryd hyd at 3 diwrnod i'ch cyfrif gael ei ddiweddaru. Bydd angen i chi ddechrau eich achos eto i dalu'r ffi. 
+
+## Gwneud cais am PBA newydd 
+
+Bydd angen i chi ddarparu manylion amdanoch chi a'ch sefydliad, gan gynnwys y terfyn credyd sydd ei angen ar gyfer eich cyfrif. 
+
+Unwaith y bydd eich cyfrif wedi’i gofrestru, byddwch yn gallu parhau gyda’ch achos a thalu’r ffi berthnasol. 
+
+Darllenwch ragor o wybodaeth am <a href=""https://www.gov.uk/guidance/hmcts-payment-by-account-for-online-services "">gofrestru ar gyfer PBA</a>."
 "### You must complete payment after submitting your application.","### Rhaid i chi gwblhau'r taliad ar ôl cyflwyno'ch cais."
 I understand that this caveat will not be raised until I have completed payment,Deallaf na fydd y caveat hwn yn cael ei godi nes bod fi wedi talu.
 Was the deceased domiciled in England or Wales at the time of their death?,A oedd domisil yr ymadawedig yng Nghymru a Lloegr adeg eu marwolaeth?,true,Oedd,Nac oedd
