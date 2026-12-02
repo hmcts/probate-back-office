@@ -601,7 +601,8 @@ class BusinessValidationUnitTest {
 
         when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
 
-        when(callbackResponseTransformerMock.transform(callbackRequestMock, Optional.empty(), AUTH_TOKEN, ""))
+        when(callbackResponseTransformerMock.transformAmendDetails(
+                callbackRequestMock, Optional.empty(), AUTH_TOKEN, ""))
             .thenReturn(callbackResponseMock);
 
         ResponseEntity<CallbackResponse> response = underTest.validateCaseDetails(AUTH_TOKEN, "",

@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.function.Executable;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentMatcher;
@@ -155,14 +156,17 @@ import static uk.gov.hmcts.probate.model.Constants.CTSC;
 import static uk.gov.hmcts.probate.model.Constants.GRAND_CHILD;
 import static uk.gov.hmcts.probate.model.Constants.PARENT;
 import static uk.gov.hmcts.probate.model.Constants.SIBLING;
+import static uk.gov.hmcts.probate.model.Constants.SOLICITOR_CHILD;
+import static uk.gov.hmcts.probate.model.Constants.SOLICITOR_GRANDCHILD;
+import static uk.gov.hmcts.probate.model.Constants.SOLICITOR_PARENT;
+import static uk.gov.hmcts.probate.model.Constants.SOLICITOR_SIBLING;
 import static uk.gov.hmcts.probate.model.Constants.HALF_SIBLING;
 import static uk.gov.hmcts.probate.model.Constants.WHOLE_SIBLING;
+import static uk.gov.hmcts.probate.model.Constants.GRANT_TYPE_INTESTACY;
 import static uk.gov.hmcts.probate.model.DocumentType.AD_COLLIGENDA_BONA_GRANT;
 import static uk.gov.hmcts.probate.model.DocumentType.AD_COLLIGENDA_BONA_GRANT_REISSUE;
 import static uk.gov.hmcts.probate.model.DocumentType.ADMON_WILL_GRANT;
 import static uk.gov.hmcts.probate.model.DocumentType.ADMON_WILL_GRANT_REISSUE;
-import static uk.gov.hmcts.probate.model.DocumentType.AD_COLLIGENDA_BONA_GRANT;
-import static uk.gov.hmcts.probate.model.DocumentType.AD_COLLIGENDA_BONA_GRANT_REISSUE;
 import static uk.gov.hmcts.probate.model.DocumentType.CAVEAT_STOPPED;
 import static uk.gov.hmcts.probate.model.DocumentType.DIGITAL_GRANT;
 import static uk.gov.hmcts.probate.model.DocumentType.DIGITAL_GRANT_DRAFT;
@@ -5186,8 +5190,9 @@ class CallbackResponseTransformerTest {
         assertNull(callbackResponse.getData().getCreateTask());
     }
 
-    @Test
-    void shouldSetTaskCreationFlagToYes() {
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void shouldSetTaskCreationFlagToYes(boolean amendDetails) {
         caseDataBuilder.applicationType(ApplicationType.PERSONAL);
         when(callbackRequestMock.getEventId()).thenReturn("boAmendCaseDetailsForAwaitingDocumentation");
         when(caseDataMock.getCaseType()).thenReturn(GRANT_OF_PROBATE_NAME);
@@ -5207,13 +5212,15 @@ class CallbackResponseTransformerTest {
         }).when(amendCaseDetailsForAwaitingDocumentation)
                 .process(anyString(), any(CallbackRequest.class), any(ResponseCaseData.class), anyString());
 
-        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, CASEWORKER_USERINFO,
-                AUTH_TOKEN, CLIENT_CONTEXT);
+        CallbackResponse callbackResponse = amendDetails
+                ? underTest.transformAmendDetails(callbackRequestMock, CASEWORKER_USERINFO, AUTH_TOKEN, CLIENT_CONTEXT)
+                : underTest.transform(callbackRequestMock, CASEWORKER_USERINFO, AUTH_TOKEN, CLIENT_CONTEXT);
         assertEquals(YES, callbackResponse.getData().getCreateTask());
     }
 
-    @Test
-    void shouldSetTaskCreationFlagToNo() {
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void shouldSetTaskCreationFlagToNo(boolean amendDetails) {
         caseDataBuilder.applicationType(ApplicationType.PERSONAL);
         when(callbackRequestMock.getEventId()).thenReturn("boAmendCaseDetailsForAwaitingDocumentation");
         when(caseDataMock.getCaseType()).thenReturn(GRANT_OF_PROBATE_NAME);
@@ -5226,13 +5233,15 @@ class CallbackResponseTransformerTest {
         when(workAllocationToggleService.isProbateWAEnabled()).thenReturn(true);
         when(createTaskProcessorFactory.get("boAmendCaseDetailsForAwaitingDocumentation"))
                 .thenReturn(Optional.empty());
-        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, CASEWORKER_USERINFO,
-                AUTH_TOKEN, CLIENT_CONTEXT);
+        CallbackResponse callbackResponse = amendDetails
+                ? underTest.transformAmendDetails(callbackRequestMock, CASEWORKER_USERINFO, AUTH_TOKEN, CLIENT_CONTEXT)
+                : underTest.transform(callbackRequestMock, CASEWORKER_USERINFO, AUTH_TOKEN, CLIENT_CONTEXT);
         assertEquals(NO, callbackResponse.getData().getCreateTask());
     }
 
-    @Test
-    void shouldNotSetCreationFlagWhenWaDisabled() {
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void shouldNotSetCreationFlagWhenWaDisabled(boolean amendDetails) {
         caseDataBuilder.applicationType(ApplicationType.PERSONAL);
         when(callbackRequestMock.getEventId()).thenReturn("boAmendCaseDetailsForAwaitingDocumentation");
         when(caseDataMock.getCaseType()).thenReturn(GRANT_OF_PROBATE_NAME);
@@ -5243,8 +5252,9 @@ class CallbackResponseTransformerTest {
         when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
         when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
         when(workAllocationToggleService.isProbateWAEnabled()).thenReturn(false);
-        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, CASEWORKER_USERINFO,
-                AUTH_TOKEN, CLIENT_CONTEXT);
+        CallbackResponse callbackResponse = amendDetails
+                ? underTest.transformAmendDetails(callbackRequestMock, CASEWORKER_USERINFO, AUTH_TOKEN, CLIENT_CONTEXT)
+                : underTest.transform(callbackRequestMock, CASEWORKER_USERINFO, AUTH_TOKEN, CLIENT_CONTEXT);
         assertNull(callbackResponse.getData().getCreateTask());
     }
 
@@ -5682,6 +5692,529 @@ class CallbackResponseTransformerTest {
 
         assertNotNull(callbackResponse.getData().getOtherHalfBloodSiblings());
         assertNotNull(callbackResponse.getData().getHalfBloodSiblingsDiedBeforeDeceased());
+    }
+
+    @Test
+    void shouldClearPPGrandchildFieldsWhenRelationshipChangedFromGrandchild() {
+        caseDataBuilder.channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_CHILD)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .primaryApplicantAdoptedIn(YES)
+                .primaryApplicantAdoptionInEnglandOrWales(YES)
+                .primaryApplicantParentAdoptedIn(YES)
+                .primaryApplicantParentAdoptionInEnglandOrWales(YES);
+
+        caseDataBuilderBefore.applicationType(SOLICITOR).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_GRANDCHILD);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getPrimaryApplicantParentAdoptedIn());
+        assertNull(callbackResponse.getData().getPrimaryApplicantParentAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldClearPPChildFieldsWhenRelationshipChangedFromChild() {
+        caseDataBuilder.channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_PARENT)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .primaryApplicantAdoptedIn(YES)
+                .primaryApplicantAdoptionInEnglandOrWales(YES);
+
+        caseDataBuilderBefore.applicationType(SOLICITOR).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_CHILD);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getPrimaryApplicantAdoptedIn());
+        assertNull(callbackResponse.getData().getPrimaryApplicantAdoptionInEnglandOrWales());
+    }
+
+
+    @Test
+    void shouldClearFewPPSiblingFieldsWhenRelationshipChangedFromSibling() {
+        caseDataBuilder.channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_PARENT)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .deceasedAnyLivingDescendants(NO)
+                .deceasedAdoptedIn(YES)
+                .deceasedAdoptionInEnglandOrWales(YES)
+                .applicantSameParentsAsDeceased(HALF_SIBLING)
+                .deceasedAnyLivingParents(NO)
+                .primaryApplicantAdoptedIn(YES)
+                .primaryApplicantAdoptionInEnglandOrWales(YES)
+                .anyLivingWholeBloodSiblings(NO);
+
+        caseDataBuilderBefore.applicationType(SOLICITOR).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_SIBLING);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getApplicantSameParentsAsDeceased());
+        assertNull(callbackResponse.getData().getPrimaryApplicantAdoptionInEnglandOrWales());
+        assertNull(callbackResponse.getData().getDeceasedAnyLivingParents());
+        assertNotNull(callbackResponse.getData().getDeceasedAnyLivingDescendants());
+        assertNull(callbackResponse.getData().getDeceasedAdoptedIn());
+    }
+
+    @Test
+    void shouldClearAllPPSiblingFieldsWhenRelationshipChangedFromSibling() {
+        caseDataBuilder.channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_CHILD)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .deceasedAnyLivingDescendants(NO)
+                .deceasedAdoptedIn(YES)
+                .deceasedAdoptionInEnglandOrWales(YES)
+                .applicantSameParentsAsDeceased(HALF_SIBLING)
+                .deceasedAnyLivingParents(NO)
+                .anyLivingWholeBloodSiblings(NO);
+
+        caseDataBuilderBefore.applicationType(SOLICITOR).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_SIBLING);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getApplicantSameParentsAsDeceased());
+        assertNull(callbackResponse.getData().getDeceasedAnyLivingParents());
+        assertNull(callbackResponse.getData().getDeceasedAnyLivingDescendants());
+        assertNull(callbackResponse.getData().getDeceasedAdoptedIn());
+    }
+
+    @Test
+    void shouldClearAllPPParentFieldsWhenRelationshipChangedFromParent() {
+        caseDataBuilder.channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_CHILD)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .deceasedAnyLivingDescendants(NO)
+                .deceasedAdoptedIn(YES)
+                .deceasedAdoptionInEnglandOrWales(YES);
+
+        caseDataBuilderBefore.applicationType(SOLICITOR).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_PARENT);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getDeceasedAnyLivingDescendants());
+        assertNull(callbackResponse.getData().getDeceasedAdoptedIn());
+        assertNull(callbackResponse.getData().getDeceasedAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldClearAnyWholeSiblingFieldsWhenRelationshipChangedFromHalfSibling() {
+        caseDataBuilder.applicantSameParentsAsDeceased(WHOLE_SIBLING)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .anyLivingWholeBloodSiblings(NO);
+
+        caseDataBuilderBefore.applicantSameParentsAsDeceased(HALF_SIBLING);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getAnyLivingWholeBloodSiblings());
+    }
+
+    @Test
+    void shouldClearApplicantAdoptionInEnglandOrWalesFieldWhenApplicantAdoptedInChangedFromYesToNo() {
+        caseDataBuilder.primaryApplicantAdoptedIn(NO)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .primaryApplicantAdoptionInEnglandOrWales(YES)
+                .primaryApplicantAdoptedOut(NO);
+
+        caseDataBuilderBefore.primaryApplicantAdoptedIn(YES);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getPrimaryApplicantAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldClearApplicantAdoptedOutFieldWhenChangedApplicantAdoptedInChangedFromNoToYes() {
+        caseDataBuilder.primaryApplicantAdoptedIn(YES)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .primaryApplicantAdoptionInEnglandOrWales(YES)
+                .primaryApplicantAdoptedOut(NO);
+
+        caseDataBuilderBefore.primaryApplicantAdoptedIn(NO);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getPrimaryApplicantAdoptedOut());
+        assertNotNull(callbackResponse.getData().getPrimaryApplicantAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldClearApplicantAdoptionInEnglandOrWalesFieldWhenApplicantAdoptedInChangedFromYesToNoInAmendDetails() {
+        caseDataBuilder.primaryApplicantAdoptedIn(NO)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .primaryApplicantAdoptionInEnglandOrWales(YES)
+                .primaryApplicantAdoptedOut(NO);
+
+        caseDataBuilderBefore.primaryApplicantAdoptedIn(YES);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        CallbackResponse callbackResponse = underTest.transformAmendDetails(
+                callbackRequestMock, Optional.empty(), AUTH_TOKEN, CLIENT_CONTEXT);
+
+        assertNull(callbackResponse.getData().getPrimaryApplicantAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldClearApplicantAdoptedOutFieldWhenChangedApplicantAdoptedInChangedFromNoToYesInAmendDetails() {
+        caseDataBuilder.primaryApplicantAdoptedIn(YES)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .primaryApplicantAdoptionInEnglandOrWales(YES)
+                .primaryApplicantAdoptedOut(NO);
+
+        caseDataBuilderBefore.primaryApplicantAdoptedIn(NO);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        CallbackResponse callbackResponse = underTest.transformAmendDetails(
+                callbackRequestMock, Optional.empty(), AUTH_TOKEN, CLIENT_CONTEXT);
+
+        assertNull(callbackResponse.getData().getPrimaryApplicantAdoptedOut());
+        assertNotNull(callbackResponse.getData().getPrimaryApplicantAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldClearApplicantParentAdoptionInEnglandOrWalesFieldWhenApplicantParentAdoptedInChangedFromYesToNo() {
+        caseDataBuilder.primaryApplicantParentAdoptedIn(NO)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .primaryApplicantParentAdoptionInEnglandOrWales(YES)
+                .primaryApplicantParentAdoptedOut(NO);
+
+        caseDataBuilderBefore.primaryApplicantParentAdoptedIn(YES);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getPrimaryApplicantParentAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldClearApplicantParentAdoptedOutFieldWhenChangedApplicantParentAdoptedInChangedFromNoToYes() {
+        caseDataBuilder.primaryApplicantParentAdoptedIn(YES)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .primaryApplicantParentAdoptionInEnglandOrWales(YES)
+                .primaryApplicantParentAdoptedOut(NO);
+
+        caseDataBuilderBefore.primaryApplicantParentAdoptedIn(NO);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getPrimaryApplicantParentAdoptedOut());
+        assertNotNull(callbackResponse.getData().getPrimaryApplicantParentAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldClearDeceasedAdoptionInEnglandOrWalesFieldWhenDeceasedAdoptedInChangedFromYesToNo() {
+        caseDataBuilder.deceasedAdoptedIn(NO)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .deceasedAdoptionInEnglandOrWales(YES)
+                .deceasedAdoptedOut(NO);
+
+        caseDataBuilderBefore.deceasedAdoptedIn(YES);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getDeceasedAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldClearDeceasedAdoptedOutFieldWhenChangedDeceasedAdoptedInChangedFromNoToYes() {
+        caseDataBuilder.deceasedAdoptedIn(YES)
+                .solsWillType(GRANT_TYPE_INTESTACY)
+                .deceasedAdoptionInEnglandOrWales(YES)
+                .deceasedAdoptedOut(NO);
+
+        caseDataBuilderBefore.deceasedAdoptedIn(NO);
+
+        when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+
+        Document document = Document.builder()
+                .documentLink(documentLinkMock)
+                .documentType(LEGAL_STATEMENT_INTESTACY)
+                .build();
+
+        CallbackResponse callbackResponse = underTest.transform(callbackRequestMock, document, "intestacy");
+
+        assertNull(callbackResponse.getData().getDeceasedAdoptedOut());
+        assertNotNull(callbackResponse.getData().getDeceasedAdoptionInEnglandOrWales());
+    }
+
+    @ParameterizedTest
+    @MethodSource("amendAdoptionRelationshipChanges")
+    void shouldClearObsoleteAdoptionFieldsOnAmend(ApplicationType applicationType, String channel,
+                                                  String before, String after) {
+        boolean digitalSolicitor = SOLICITOR.equals(applicationType) && CHANNEL_CHOICE_DIGITAL.equals(channel);
+        caseDataBuilderBefore.applicationType(applicationType).channelChoice(channel)
+                .primaryApplicantRelationshipToDeceased(digitalSolicitor ? null : before)
+                .solsApplicantRelationshipToDeceased(digitalSolicitor ? before : null);
+        caseDataBuilder.applicationType(applicationType).channelChoice(channel)
+                .caseType(CASE_TYPE_INTESTACY).solsWillType(GRANT_TYPE_INTESTACY)
+                .primaryApplicantRelationshipToDeceased(digitalSolicitor ? null : after)
+                .solsApplicantRelationshipToDeceased(digitalSolicitor ? after : null)
+                .primaryApplicantAdoptedIn(YES).primaryApplicantAdoptionInEnglandOrWales(YES)
+                .primaryApplicantAdoptedOut(NO);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        ResponseCaseData data = underTest.transformAmendDetails(callbackRequestMock, Optional.empty(),
+                AUTH_TOKEN, CLIENT_CONTEXT).getData();
+
+        assertNull(data.getPrimaryApplicantAdoptedIn());
+        assertNull(data.getPrimaryApplicantAdoptionInEnglandOrWales());
+        assertNull(data.getPrimaryApplicantAdoptedOut());
+        assertEquals(APPLICANT_FORENAME, data.getPrimaryApplicantForenames());
+    }
+
+    private static Stream<Arguments> amendAdoptionRelationshipChanges() {
+        return Stream.of(
+                Arguments.of(PERSONAL, CHANNEL_CHOICE_DIGITAL, CHILD, "partner"),
+                Arguments.of(PERSONAL, CHANNEL_CHOICE_PAPERFORM, CHILD, PARENT),
+                Arguments.of(SOLICITOR, CHANNEL_CHOICE_PAPERFORM, CHILD, PARENT),
+                Arguments.of(SOLICITOR, CHANNEL_CHOICE_BULKSCAN, SIBLING, PARENT),
+                Arguments.of(SOLICITOR, CHANNEL_CHOICE_DIGITAL,
+                        SOLICITOR_GRANDCHILD, SOLICITOR_PARENT));
+    }
+
+    @Test
+    void shouldClearApplicantAdoptedDeceasedFieldsWhenParentChangesToSiblingOnAmend() {
+        caseDataBuilderBefore.applicationType(PERSONAL).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .primaryApplicantRelationshipToDeceased(PARENT);
+        caseDataBuilder.applicationType(PERSONAL).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .caseType(CASE_TYPE_INTESTACY).primaryApplicantRelationshipToDeceased(SIBLING)
+                .applicantAdoptedDeceasedIn(YES).applicantAdoptionDeceasedInEnglandOrWales(YES)
+                .applicantAdoptedDeceasedOut(NO).primaryApplicantAdoptedIn(YES);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        ResponseCaseData data = underTest.transformAmendDetails(callbackRequestMock, Optional.empty(),
+                AUTH_TOKEN, CLIENT_CONTEXT).getData();
+        assertNull(data.getApplicantAdoptedDeceasedIn());
+        assertNull(data.getApplicantAdoptionDeceasedInEnglandOrWales());
+        assertNull(data.getApplicantAdoptedDeceasedOut());
+        assertEquals(YES, data.getPrimaryApplicantAdoptedIn());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {YES, NO})
+    void shouldClearObsoleteApplicantAdoptedDeceasedAnswerOnAmend(String before) {
+        String after = YES.equals(before) ? NO : YES;
+        caseDataBuilderBefore.applicantAdoptedDeceasedIn(before);
+        caseDataBuilder.caseType(CASE_TYPE_INTESTACY).applicantAdoptedDeceasedIn(after)
+                .applicantAdoptionDeceasedInEnglandOrWales(YES).applicantAdoptedDeceasedOut(NO);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        ResponseCaseData data = underTest.transformAmendDetails(callbackRequestMock, Optional.empty(),
+                AUTH_TOKEN, CLIENT_CONTEXT).getData();
+        assertEquals(after, data.getApplicantAdoptedDeceasedIn());
+        assertEquals(YES.equals(before) ? null : YES, data.getApplicantAdoptionDeceasedInEnglandOrWales());
+        assertEquals(YES.equals(before) ? NO : null, data.getApplicantAdoptedDeceasedOut());
+    }
+
+    @Test
+    void shouldRetainAdoptionAnswersOnAmendWhenRelationshipUnchanged() {
+        caseDataBuilderBefore.applicationType(PERSONAL).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .primaryApplicantRelationshipToDeceased(CHILD).primaryApplicantAdoptedIn(YES);
+        caseDataBuilder.applicationType(PERSONAL).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .caseType(CASE_TYPE_INTESTACY).primaryApplicantRelationshipToDeceased(CHILD)
+                .primaryApplicantAdoptedIn(YES).primaryApplicantAdoptionInEnglandOrWales(NO);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        ResponseCaseData data = underTest.transformAmendDetails(callbackRequestMock, Optional.empty(),
+                AUTH_TOKEN, CLIENT_CONTEXT).getData();
+        assertEquals(YES, data.getPrimaryApplicantAdoptedIn());
+        assertEquals(NO, data.getPrimaryApplicantAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldRetainAdoptionAnswersOnAmendWithoutPreviousDetails() {
+        caseDataBuilder.caseType(CASE_TYPE_INTESTACY).primaryApplicantAdoptedIn(YES);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(null);
+
+        ResponseCaseData data = underTest.transformAmendDetails(callbackRequestMock, Optional.empty(),
+                AUTH_TOKEN, CLIENT_CONTEXT).getData();
+        assertEquals(YES, data.getPrimaryApplicantAdoptedIn());
+    }
+
+    @Test
+    void shouldNotClearAdoptionAnswersOnNonIntestacyAmend() {
+        caseDataBuilderBefore.primaryApplicantAdoptedIn(YES);
+        caseDataBuilder.caseType(CASE_TYPE_GRANT_OF_PROBATE).solsWillType(WILL_TYPE_PROBATE)
+                .primaryApplicantAdoptedIn(NO).primaryApplicantAdoptionInEnglandOrWales(YES);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        ResponseCaseData data = underTest.transformAmendDetails(callbackRequestMock, Optional.empty(),
+                AUTH_TOKEN, CLIENT_CONTEXT).getData();
+        assertEquals(YES, data.getPrimaryApplicantAdoptionInEnglandOrWales());
+    }
+
+    @Test
+    void shouldRetainApplicantAdoptionAnswersWhenChildChangesToGrandchildOnAmend() {
+        caseDataBuilderBefore.applicationType(SOLICITOR).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_CHILD).primaryApplicantAdoptedIn(YES);
+        caseDataBuilder.applicationType(SOLICITOR).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .caseType(CASE_TYPE_INTESTACY).solsApplicantRelationshipToDeceased(SOLICITOR_GRANDCHILD)
+                .primaryApplicantAdoptedIn(YES).primaryApplicantAdoptionInEnglandOrWales(NO)
+                .primaryApplicantParentAdoptedIn(YES);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        ResponseCaseData data = underTest.transformAmendDetails(callbackRequestMock, Optional.empty(),
+                AUTH_TOKEN, CLIENT_CONTEXT).getData();
+        assertEquals(YES, data.getPrimaryApplicantAdoptedIn());
+        assertEquals(NO, data.getPrimaryApplicantAdoptionInEnglandOrWales());
+        assertEquals(YES, data.getPrimaryApplicantParentAdoptedIn());
+    }
+
+    @Test
+    void shouldClearSiblingAdoptionFieldsWhenDigitalSolicitorSiblingChangesToParentOnAmend() {
+        caseDataBuilderBefore.applicationType(SOLICITOR).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .solsApplicantRelationshipToDeceased(SOLICITOR_SIBLING);
+        caseDataBuilder.applicationType(SOLICITOR).channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .caseType(CASE_TYPE_INTESTACY).solsApplicantRelationshipToDeceased(SOLICITOR_PARENT)
+                .deceasedAdoptedIn(YES).deceasedAdoptionInEnglandOrWales(YES).deceasedAdoptedOut(NO)
+                .deceasedAnyLivingDescendants(NO).applicantAdoptedDeceasedIn(YES);
+        when(callbackRequestMock.getCaseDetailsBefore()).thenReturn(caseDetailsBeforeMock);
+        when(caseDetailsBeforeMock.getData()).thenReturn(caseDataBuilderBefore.build());
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        ResponseCaseData data = underTest.transformAmendDetails(callbackRequestMock, Optional.empty(),
+                AUTH_TOKEN, CLIENT_CONTEXT).getData();
+        assertNull(data.getDeceasedAdoptedIn());
+        assertNull(data.getDeceasedAdoptionInEnglandOrWales());
+        assertNull(data.getDeceasedAdoptedOut());
+        assertEquals(NO, data.getDeceasedAnyLivingDescendants());
+        assertEquals(YES, data.getApplicantAdoptedDeceasedIn());
     }
 
     @Test

@@ -69,9 +69,12 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -905,17 +908,36 @@ public class CallbackResponseTransformer {
             responseCaseDataBuilder.solsLegalStatementDocument(document.getDocumentLink());
             responseCaseDataBuilder.caseType(caseType);
         }
+        if (GRANT_TYPE_INTESTACY.equalsIgnoreCase(callbackRequest.getCaseDetails().getData().getSolsWillType())) {
+            clearPPOrPAFieldsBasedOnRelationships(responseCaseDataBuilder, callbackRequest);
+        }
         return transformResponse(responseCaseDataBuilder.build());
     }
 
-    public CallbackResponse transform(CallbackRequest callbackRequest, Optional<UserInfo> caseworkerInfo,
-                                      String authToken, String clientContext) {
-        ResponseCaseData responseCaseData = getResponseCaseData(
+    public CallbackResponse transform(CallbackRequest callbackRequest,
+                                      Optional<UserInfo> caseworkerInfo,
+                                      String authToken,
+                                      String clientContext) {
+        return transform(callbackRequest, caseworkerInfo, authToken, clientContext, false);
+    }
+
+    private CallbackResponse transform(CallbackRequest callbackRequest,
+                                       Optional<UserInfo> caseworkerInfo,
+                                       String authToken,
+                                       String clientContext,
+                                       boolean amendDetails) {
+        ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder = getResponseCaseData(
                 callbackRequest.getCaseDetails(),
                 callbackRequest.getEventId(),
                 callbackRequest.isStateChanged() ? caseworkerInfo : Optional.empty(),
                 false
-        ).build();
+        );
+
+        if (amendDetails && isIntestacy(callbackRequest.getCaseDetails().getData())) {
+            clearPPOrPAFieldsBasedOnRelationships(responseCaseDataBuilder, callbackRequest);
+        }
+
+        ResponseCaseData responseCaseData = responseCaseDataBuilder.build();
 
         setTaskCreation(authToken, callbackRequest, responseCaseData, clientContext);
 
@@ -963,6 +985,13 @@ public class CallbackResponseTransformer {
                 .build();
 
         return transformResponse(responseCaseData);
+    }
+
+    public CallbackResponse transformAmendDetails(CallbackRequest callbackRequest,
+                                                  Optional<UserInfo> caseworkerInfo,
+                                                  String authToken,
+                                                  String clientContext) {
+        return transform(callbackRequest, caseworkerInfo, authToken, clientContext, true);
     }
 
     public CallbackResponse clearFieldsBasedOnRelationships(CallbackRequest callbackRequest) {
@@ -1057,6 +1086,136 @@ public class CallbackResponseTransformer {
         responseCaseDataBuilder.halfBloodNiecesAndNephewsSurvived(null);
         responseCaseDataBuilder.halfBloodSiblingsOverEighteen(null);
         responseCaseDataBuilder.halfBloodNiecesAndNephewsOverEighteen(null);
+    }
+
+    private static final Map<String, BiConsumer<ResponseCaseDataBuilder<?, ?>, String>> CLEAR_RELATIONSHIP = Map.of(
+            GRAND_CHILD, CallbackResponseTransformer::clearPPOrPAGrandchildRelatedFields,
+            PARENT, CallbackResponseTransformer::clearPPOrPAParentRelatedFields,
+            SIBLING, CallbackResponseTransformer::clearPPOrPASiblingRelatedFields
+    );
+
+    private void clearPPOrPAFieldsBasedOnRelationships(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder,
+                                                              CallbackRequest callbackRequest) {
+        if (callbackRequest.getCaseDetailsBefore() == null
+                || callbackRequest.getCaseDetailsBefore().getData() == null) {
+            return;
+        }
+        var caseDataBefore = callbackRequest.getCaseDetailsBefore().getData();
+        var caseDataAfter = callbackRequest.getCaseDetails().getData();
+        String relationshipBefore = getApplicantRelationship(caseDataBefore);
+        String relationshipAfter = getApplicantRelationship(caseDataAfter);
+
+        if (notEqual(relationshipBefore, relationshipAfter)) {
+            CLEAR_RELATIONSHIP.getOrDefault(relationshipBefore,
+                            (builder, relationship) -> { })
+                    .accept(responseCaseDataBuilder, relationshipAfter);
+            if (!isApplicantAdoptionRelationship(relationshipAfter, caseDataAfter)) {
+                responseCaseDataBuilder.primaryApplicantAdoptedIn(null)
+                        .primaryApplicantAdoptedOut(null)
+                        .primaryApplicantAdoptionInEnglandOrWales(null);
+            }
+            if (PARENT.equalsIgnoreCase(relationshipBefore)) {
+                responseCaseDataBuilder.applicantAdoptedDeceasedIn(null)
+                        .applicantAdoptionDeceasedInEnglandOrWales(null)
+                        .applicantAdoptedDeceasedOut(null);
+            }
+            if (SIBLING.equalsIgnoreCase(relationshipBefore)
+                    && isDigitalSolicitor(caseDataAfter)) {
+                responseCaseDataBuilder.deceasedAdoptedIn(null)
+                        .deceasedAdoptionInEnglandOrWales(null)
+                        .deceasedAdoptedOut(null);
+            }
+        }
+        if (notEqual(caseDataBefore.getApplicantSameParentsAsDeceased(),
+                caseDataAfter.getApplicantSameParentsAsDeceased())) {
+            if (HALF_SIBLING.equalsIgnoreCase(caseDataBefore.getApplicantSameParentsAsDeceased())) {
+                responseCaseDataBuilder.anyLivingWholeBloodSiblings(null);
+            }
+        }
+        if (notEqual(caseDataBefore.getPrimaryApplicantAdoptedIn(), caseDataAfter.getPrimaryApplicantAdoptedIn())) {
+            if (YES.equalsIgnoreCase(caseDataBefore.getPrimaryApplicantAdoptedIn())) {
+                responseCaseDataBuilder.primaryApplicantAdoptionInEnglandOrWales(null);
+            } else {
+                responseCaseDataBuilder.primaryApplicantAdoptedOut(null);
+            }
+        }
+
+        if (notEqual(caseDataBefore.getPrimaryApplicantParentAdoptedIn(),
+                caseDataAfter.getPrimaryApplicantParentAdoptedIn())) {
+            if (YES.equalsIgnoreCase(caseDataBefore.getPrimaryApplicantParentAdoptedIn())) {
+                responseCaseDataBuilder.primaryApplicantParentAdoptionInEnglandOrWales(null);
+            } else {
+                responseCaseDataBuilder.primaryApplicantParentAdoptedOut(null);
+            }
+        }
+
+        if (notEqual(caseDataBefore.getDeceasedAdoptedIn(), caseDataAfter.getDeceasedAdoptedIn())) {
+            if (YES.equalsIgnoreCase(caseDataBefore.getDeceasedAdoptedIn())) {
+                responseCaseDataBuilder.deceasedAdoptionInEnglandOrWales(null);
+            } else {
+                responseCaseDataBuilder.deceasedAdoptedOut(null);
+            }
+        }
+        if (notEqual(caseDataBefore.getApplicantAdoptedDeceasedIn(), caseDataAfter.getApplicantAdoptedDeceasedIn())) {
+            if (YES.equalsIgnoreCase(caseDataBefore.getApplicantAdoptedDeceasedIn())) {
+                responseCaseDataBuilder.applicantAdoptionDeceasedInEnglandOrWales(null);
+            } else {
+                responseCaseDataBuilder.applicantAdoptedDeceasedOut(null);
+            }
+        }
+    }
+
+    private static boolean isDigitalSolicitor(CaseData caseData) {
+        return SOLICITOR.equals(caseData.getApplicationType())
+                && CHANNEL_CHOICE_DIGITAL.equalsIgnoreCase(caseData.getChannelChoice());
+    }
+
+    private static String getApplicantRelationship(CaseData caseData) {
+        String relationship = isDigitalSolicitor(caseData)
+                ? caseData.getSolsApplicantRelationshipToDeceased()
+                : caseData.getPrimaryApplicantRelationshipToDeceased();
+        return StringUtils.lowerCase(relationship, Locale.ROOT);
+    }
+
+    private static boolean isApplicantAdoptionRelationship(String relationship, CaseData caseData) {
+        return CHILD.equalsIgnoreCase(relationship) || GRAND_CHILD.equalsIgnoreCase(relationship)
+                || SIBLING.equalsIgnoreCase(relationship)
+                || (!isDigitalSolicitor(caseData) && OTHER.equalsIgnoreCase(relationship));
+    }
+
+    private static boolean notEqual(String before, String after) {
+        return null != before && !before.equalsIgnoreCase(after);
+    }
+
+    private static void clearPPOrPAParentRelatedFields(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder,
+                                                   String relationshipAfter) {
+        if (!SIBLING.equalsIgnoreCase(relationshipAfter)) {
+            responseCaseDataBuilder.deceasedAnyLivingDescendants(null)
+                    .deceasedAdoptedIn(null)
+                    .deceasedAdoptionInEnglandOrWales(null)
+                    .deceasedAdoptedOut(null);
+        }
+    }
+
+    private static void clearPPOrPASiblingRelatedFields(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder,
+                                                    String relationshipAfter) {
+        if (!PARENT.equalsIgnoreCase(relationshipAfter)) {
+            responseCaseDataBuilder.deceasedAnyLivingDescendants(null)
+                    .deceasedAdoptedIn(null)
+                    .deceasedAdoptionInEnglandOrWales(null)
+                    .deceasedAdoptedOut(null);
+        }
+        responseCaseDataBuilder.deceasedAnyLivingParents(null);
+        responseCaseDataBuilder.applicantSameParentsAsDeceased(null);
+        responseCaseDataBuilder.anyLivingWholeBloodSiblings(null);
+    }
+
+    private static void clearPPOrPAGrandchildRelatedFields(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder,
+                                                       String relationshipAfter) {
+        responseCaseDataBuilder.isApplicantParentDeceasedChild(null)
+                .primaryApplicantParentAdoptedIn(null)
+                .primaryApplicantParentAdoptedOut(null)
+                .primaryApplicantParentAdoptionInEnglandOrWales(null);
     }
 
     public CallbackResponse transformCaseForAttachScannedDocs(CallbackRequest callbackRequest, Document document,
