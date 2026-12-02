@@ -69,6 +69,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.HashSet;
 import java.util.Set;
@@ -107,10 +108,6 @@ import static uk.gov.hmcts.probate.model.Constants.WHOLE_BLOOD_NIECE_OR_NEPHEW;
 import static uk.gov.hmcts.probate.model.Constants.WHOLE_BLOOD_NIECE_OR_NEPHEW_LABEL;
 import static uk.gov.hmcts.probate.model.Constants.WHOLE_BLOOD_SIBLING;
 import static uk.gov.hmcts.probate.model.Constants.WHOLE_BLOOD_SIBLING_LABEL;
-import static uk.gov.hmcts.probate.model.Constants.SOLICITOR_GRANDCHILD;
-import static uk.gov.hmcts.probate.model.Constants.SOLICITOR_PARENT;
-import static uk.gov.hmcts.probate.model.Constants.SOLICITOR_SIBLING;
-import static uk.gov.hmcts.probate.model.Constants.SOLICITOR_CHILD;
 import static uk.gov.hmcts.probate.model.DocumentType.AD_COLLIGENDA_BONA_GRANT;
 import static uk.gov.hmcts.probate.model.DocumentType.AD_COLLIGENDA_BONA_GRANT_REISSUE;
 import static uk.gov.hmcts.probate.model.DocumentType.ADMON_WILL_GRANT;
@@ -917,14 +914,30 @@ public class CallbackResponseTransformer {
         return transformResponse(responseCaseDataBuilder.build());
     }
 
-    public CallbackResponse transform(CallbackRequest callbackRequest, Optional<UserInfo> caseworkerInfo,
-                                      String authToken, String clientContext) {
-        ResponseCaseData responseCaseData = getResponseCaseData(
+    public CallbackResponse transform(CallbackRequest callbackRequest,
+                                      Optional<UserInfo> caseworkerInfo,
+                                      String authToken,
+                                      String clientContext) {
+        return transform(callbackRequest, caseworkerInfo, authToken, clientContext, false);
+    }
+
+    private CallbackResponse transform(CallbackRequest callbackRequest,
+                                       Optional<UserInfo> caseworkerInfo,
+                                       String authToken,
+                                       String clientContext,
+                                       boolean amendDetails) {
+        ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder = getResponseCaseData(
                 callbackRequest.getCaseDetails(),
                 callbackRequest.getEventId(),
                 callbackRequest.isStateChanged() ? caseworkerInfo : Optional.empty(),
                 false
-        ).build();
+        );
+
+        if (amendDetails && isIntestacy(callbackRequest.getCaseDetails().getData())) {
+            clearPPOrPAFieldsBasedOnRelationships(responseCaseDataBuilder, callbackRequest);
+        }
+
+        ResponseCaseData responseCaseData = responseCaseDataBuilder.build();
 
         setTaskCreation(authToken, callbackRequest, responseCaseData, clientContext);
 
@@ -974,14 +987,11 @@ public class CallbackResponseTransformer {
         return transformResponse(responseCaseData);
     }
 
-    public CallbackResponse transformAmendDetails(CallbackRequest callbackRequest) {
-        ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder =
-                getResponseCaseData(callbackRequest.getCaseDetails(), callbackRequest.getEventId(),
-                        Optional.empty(),false);
-
-        clearPPOrPAFieldsBasedOnRelationships(responseCaseDataBuilder, callbackRequest);
-
-        return transformResponse(responseCaseDataBuilder.build());
+    public CallbackResponse transformAmendDetails(CallbackRequest callbackRequest,
+                                                  Optional<UserInfo> caseworkerInfo,
+                                                  String authToken,
+                                                  String clientContext) {
+        return transform(callbackRequest, caseworkerInfo, authToken, clientContext, true);
     }
 
     public CallbackResponse clearFieldsBasedOnRelationships(CallbackRequest callbackRequest) {
@@ -1079,32 +1089,42 @@ public class CallbackResponseTransformer {
     }
 
     private static final Map<String, BiConsumer<ResponseCaseDataBuilder<?, ?>, String>> CLEAR_RELATIONSHIP = Map.of(
-            SOLICITOR_GRANDCHILD, CallbackResponseTransformer::clearPPOrPAGrandchildRelatedFields,
-            SOLICITOR_PARENT, CallbackResponseTransformer::clearPPOrPAParentRelatedFields,
-            SOLICITOR_SIBLING, CallbackResponseTransformer::clearPPOrPASiblingRelatedFields,
-            SOLICITOR_CHILD, CallbackResponseTransformer::clearPPOrPAChildRelatedFields,
             GRAND_CHILD, CallbackResponseTransformer::clearPPOrPAGrandchildRelatedFields,
             PARENT, CallbackResponseTransformer::clearPPOrPAParentRelatedFields,
-            SIBLING, CallbackResponseTransformer::clearPPOrPASiblingRelatedFields,
-            CHILD, CallbackResponseTransformer::clearPPOrPAChildRelatedFields
+            SIBLING, CallbackResponseTransformer::clearPPOrPASiblingRelatedFields
     );
 
     private void clearPPOrPAFieldsBasedOnRelationships(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder,
                                                               CallbackRequest callbackRequest) {
+        if (callbackRequest.getCaseDetailsBefore() == null
+                || callbackRequest.getCaseDetailsBefore().getData() == null) {
+            return;
+        }
         var caseDataBefore = callbackRequest.getCaseDetailsBefore().getData();
         var caseDataAfter = callbackRequest.getCaseDetails().getData();
-        ApplicationType applicationType = caseDataAfter.getApplicationType();
-        String relationshipBefore = SOLICITOR.equals(applicationType)
-                ? caseDataBefore.getSolsApplicantRelationshipToDeceased()
-                : caseDataBefore.getPrimaryApplicantRelationshipToDeceased();
-        String relationshipAfter = SOLICITOR.equals(applicationType)
-                ? caseDataAfter.getSolsApplicantRelationshipToDeceased()
-                : caseDataAfter.getPrimaryApplicantRelationshipToDeceased();
+        String relationshipBefore = getApplicantRelationship(caseDataBefore);
+        String relationshipAfter = getApplicantRelationship(caseDataAfter);
 
         if (notEqual(relationshipBefore, relationshipAfter)) {
             CLEAR_RELATIONSHIP.getOrDefault(relationshipBefore,
-                            (b,a) -> { })
+                            (builder, relationship) -> { })
                     .accept(responseCaseDataBuilder, relationshipAfter);
+            if (!isApplicantAdoptionRelationship(relationshipAfter, caseDataAfter)) {
+                responseCaseDataBuilder.primaryApplicantAdoptedIn(null)
+                        .primaryApplicantAdoptedOut(null)
+                        .primaryApplicantAdoptionInEnglandOrWales(null);
+            }
+            if (PARENT.equalsIgnoreCase(relationshipBefore)) {
+                responseCaseDataBuilder.applicantAdoptedDeceasedIn(null)
+                        .applicantAdoptionDeceasedInEnglandOrWales(null)
+                        .applicantAdoptedDeceasedOut(null);
+            }
+            if (SIBLING.equalsIgnoreCase(relationshipBefore)
+                    && isDigitalSolicitor(caseDataAfter)) {
+                responseCaseDataBuilder.deceasedAdoptedIn(null)
+                        .deceasedAdoptionInEnglandOrWales(null)
+                        .deceasedAdoptedOut(null);
+            }
         }
         if (notEqual(caseDataBefore.getApplicantSameParentsAsDeceased(),
                 caseDataAfter.getApplicantSameParentsAsDeceased())) {
@@ -1136,24 +1156,40 @@ public class CallbackResponseTransformer {
                 responseCaseDataBuilder.deceasedAdoptedOut(null);
             }
         }
+        if (notEqual(caseDataBefore.getApplicantAdoptedDeceasedIn(), caseDataAfter.getApplicantAdoptedDeceasedIn())) {
+            if (YES.equalsIgnoreCase(caseDataBefore.getApplicantAdoptedDeceasedIn())) {
+                responseCaseDataBuilder.applicantAdoptionDeceasedInEnglandOrWales(null);
+            } else {
+                responseCaseDataBuilder.applicantAdoptedDeceasedOut(null);
+            }
+        }
+    }
+
+    private static boolean isDigitalSolicitor(CaseData caseData) {
+        return SOLICITOR.equals(caseData.getApplicationType())
+                && CHANNEL_CHOICE_DIGITAL.equalsIgnoreCase(caseData.getChannelChoice());
+    }
+
+    private static String getApplicantRelationship(CaseData caseData) {
+        String relationship = isDigitalSolicitor(caseData)
+                ? caseData.getSolsApplicantRelationshipToDeceased()
+                : caseData.getPrimaryApplicantRelationshipToDeceased();
+        return StringUtils.lowerCase(relationship, Locale.ROOT);
+    }
+
+    private static boolean isApplicantAdoptionRelationship(String relationship, CaseData caseData) {
+        return CHILD.equalsIgnoreCase(relationship) || GRAND_CHILD.equalsIgnoreCase(relationship)
+                || SIBLING.equalsIgnoreCase(relationship)
+                || (!isDigitalSolicitor(caseData) && OTHER.equalsIgnoreCase(relationship));
     }
 
     private static boolean notEqual(String before, String after) {
         return null != before && !before.equalsIgnoreCase(after);
     }
 
-    private static void clearPPOrPAChildRelatedFields(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder,
-                                                  String relationshipAfter) {
-        if (SOLICITOR_PARENT.equalsIgnoreCase(relationshipAfter)) {
-            responseCaseDataBuilder.primaryApplicantAdoptedIn(null)
-                    .primaryApplicantAdoptedOut(null)
-                    .primaryApplicantAdoptionInEnglandOrWales(null);
-        }
-    }
-
     private static void clearPPOrPAParentRelatedFields(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder,
                                                    String relationshipAfter) {
-        if (!SOLICITOR_SIBLING.equalsIgnoreCase(relationshipAfter)) {
+        if (!SIBLING.equalsIgnoreCase(relationshipAfter)) {
             responseCaseDataBuilder.deceasedAnyLivingDescendants(null)
                     .deceasedAdoptedIn(null)
                     .deceasedAdoptionInEnglandOrWales(null)
@@ -1163,15 +1199,11 @@ public class CallbackResponseTransformer {
 
     private static void clearPPOrPASiblingRelatedFields(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder,
                                                     String relationshipAfter) {
-        if (!SOLICITOR_PARENT.equalsIgnoreCase(relationshipAfter)) {
+        if (!PARENT.equalsIgnoreCase(relationshipAfter)) {
             responseCaseDataBuilder.deceasedAnyLivingDescendants(null)
                     .deceasedAdoptedIn(null)
                     .deceasedAdoptionInEnglandOrWales(null)
                     .deceasedAdoptedOut(null);
-        } else {
-            responseCaseDataBuilder.primaryApplicantAdoptedIn(null)
-                    .primaryApplicantAdoptedOut(null)
-                    .primaryApplicantAdoptionInEnglandOrWales(null);
         }
         responseCaseDataBuilder.deceasedAnyLivingParents(null);
         responseCaseDataBuilder.applicantSameParentsAsDeceased(null);
@@ -1180,11 +1212,6 @@ public class CallbackResponseTransformer {
 
     private static void clearPPOrPAGrandchildRelatedFields(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder,
                                                        String relationshipAfter) {
-        if (SOLICITOR_PARENT.equalsIgnoreCase(relationshipAfter)) {
-            responseCaseDataBuilder.primaryApplicantAdoptedIn(null)
-                    .primaryApplicantAdoptedOut(null)
-                    .primaryApplicantAdoptionInEnglandOrWales(null);
-        }
         responseCaseDataBuilder.isApplicantParentDeceasedChild(null)
                 .primaryApplicantParentAdoptedIn(null)
                 .primaryApplicantParentAdoptedOut(null)
