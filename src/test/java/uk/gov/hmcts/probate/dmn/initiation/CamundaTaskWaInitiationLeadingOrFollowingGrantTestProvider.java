@@ -14,9 +14,10 @@ import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTes
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.handOffReasonListWithHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.invalidHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.leadingFollowingGrantsHandOffReason;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_READY_TO_ISSUE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CHANGE_STATE_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CREATE_CHANGE_STATE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_LEADING_FOLLOWING_GRANTS;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_LEADING_OR_FOLLOWING_GRANTS_TASK_TYPE_NAME;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.HANDLE_EVIDENCE_EVENT;
@@ -37,28 +38,35 @@ public class CamundaTaskWaInitiationLeadingOrFollowingGrantTestProvider implemen
                 = Map.of(
                 "taskId", EXAMINE_LEADING_FOLLOWING_GRANTS,
                 "name", EXAMINE_LEADING_OR_FOLLOWING_GRANTS_TASK_TYPE_NAME,
-                "processCategories", "case progression"
+                "processCategories", "case progression,handOffs"
         );
 
         Map<String,Object> examineDigitalCaseLeadingOrFollowingGrantsReadyToIssueHandOffsTaskAttributes
                 = Map.of(
                 "taskId", EXAMINE_LEADING_FOLLOWING_GRANTS,
                 "name", EXAMINE_LEADING_OR_FOLLOWING_GRANTS_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineLeadingFollowingGrants"
         );
 
         Map<String,Object> examineDigitalCaseLeadingOrFollowingGrantsCasePrintedTaskAttributes
                 = Map.of(
                 "taskId", EXAMINE_LEADING_FOLLOWING_GRANTS_CASE_PRINTED,
                 "name", EXAMINE_LEADING_OR_FOLLOWING_GRANTS_TASK_TYPE_NAME,
-                "processCategories", "case progression"
+                "processCategories", "case progression,handOffs"
         );
 
         Map<String,Object> examineDigitalCaseLeadingOrFollowingGrantsCaseMatchingIssueGrantTaskAttributes
                 = Map.of(
                 "taskId", EXAMINE_LEADING_OR_FOLLOWING_GRANTS_CHANGE_STATE,
                 "name", EXAMINE_LEADING_OR_FOLLOWING_GRANTS_TASK_TYPE_NAME,
-                "processCategories", "case progression"
+                "processCategories", "case progression,handOffs"
+        );
+
+        Map<String,Object> examineDigitalCaseLeadingOrFollowingGrantsCasePrintedHandOffsTaskAttributes
+                = Map.of(
+                "taskId", EXAMINE_LEADING_FOLLOWING_GRANTS_CASE_PRINTED,
+                "name", EXAMINE_LEADING_OR_FOLLOWING_GRANTS_TASK_TYPE_NAME,
+                "processCategories", "case progression,handOffs,examineLeadingFollowingGrantsCasePrinted"
         );
 
         return Stream.of(
@@ -66,8 +74,10 @@ public class CamundaTaskWaInitiationLeadingOrFollowingGrantTestProvider implemen
                     HANDLE_EVIDENCE_EVENT,
                     READY_TO_ISSUE_STATE,
                     additionalData(false, "",true,
-                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
-                    List.of(examineDigitalCaseLeadingOrFollowingGrantsTaskAttributes)
+                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason),
+                            false,
+                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason)),
+                    List.of(examineDigitalCaseLeadingOrFollowingGrantsReadyToIssueHandOffsTaskAttributes)
             ),
             Arguments.of(
                     BO_AMEND_CASE_DETAILS_FOR_READY_TO_ISSUE_EVENT,
@@ -99,28 +109,28 @@ public class CamundaTaskWaInitiationLeadingOrFollowingGrantTestProvider implemen
                     emptyList()
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     READY_TO_ISSUE_STATE,
                     additionalData(false, "",true,
                             handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
                     List.of(examineDigitalCaseLeadingOrFollowingGrantsTaskAttributes)
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     READY_TO_ISSUE_STATE,
                     additionalData(false, "",false,
                             handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
                     emptyList()
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     READY_TO_ISSUE_STATE,
                     additionalData(false, "",true,
                             handOffReasonListWithHandOffReason(invalidHandOffReason), false),
                     emptyList()
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     READY_TO_ISSUE_STATE,
                     additionalData(false, "",true, 
                             emptyList(), false),
@@ -198,8 +208,10 @@ public class CamundaTaskWaInitiationLeadingOrFollowingGrantTestProvider implemen
                     HANDLE_EVIDENCE_EVENT,
                     CASE_PRINTED_STATE,
                     additionalData(false, "",true,
-                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
-                    List.of(examineDigitalCaseLeadingOrFollowingGrantsCasePrintedTaskAttributes)
+                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason),
+                            false,
+                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason)),
+                    List.of(examineDigitalCaseLeadingOrFollowingGrantsCasePrintedHandOffsTaskAttributes)
             ),
             Arguments.of(
                     HANDLE_EVIDENCE_EVENT,
@@ -294,34 +306,34 @@ public class CamundaTaskWaInitiationLeadingOrFollowingGrantTestProvider implemen
                     emptyList()
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     CASE_PRINTED_STATE,
                     additionalData(false, "",true,
                             handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
                     List.of(examineDigitalCaseLeadingOrFollowingGrantsCasePrintedTaskAttributes)
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     CASE_PRINTED_STATE,
                     additionalData(false, "",false,
                             handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
                     emptyList()
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     CASE_PRINTED_STATE,
                     additionalData(false, "",true,
                             handOffReasonListWithHandOffReason(invalidHandOffReason), false),
                     emptyList()
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     CASE_PRINTED_STATE,
                     additionalData(false, "",true, emptyList(), false),
                     emptyList()
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     CASE_PRINTED_STATE,
                     additionalDataNoHandOffList(),
                     emptyList()
@@ -343,39 +355,47 @@ public class CamundaTaskWaInitiationLeadingOrFollowingGrantTestProvider implemen
                     List.of(examineDigitalCaseLeadingOrFollowingGrantsReadyToIssueHandOffsTaskAttributes)
             ), //change state event
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                     additionalData(false, "",true,
                             handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
                     List.of(examineDigitalCaseLeadingOrFollowingGrantsCaseMatchingIssueGrantTaskAttributes)
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                     additionalData(false, "",false,
                             handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
                     emptyList()
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                     additionalData(true, "",true,
                             handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
                     List.of(examineDigitalCaseLeadingOrFollowingGrantsCaseMatchingIssueGrantTaskAttributes)
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                     additionalData(false, "",true,
                             handOffReasonListWithHandOffReason(invalidHandOffReason), false),
                     emptyList()
             ),
             Arguments.of(
-                    CHANGE_STATE_EVENT,
+                    CREATE_CHANGE_STATE_EVENT,
                     BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                     additionalData(false, "",true,
                             emptyList(), false),
                     emptyList()
+            ),
+            Arguments.of(
+                    BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "",true,
+                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false,
+                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason)),
+                    List.of(examineDigitalCaseLeadingOrFollowingGrantsCasePrintedHandOffsTaskAttributes)
             )
         );
     }

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
+import org.mockito.MockMakers;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.springframework.http.HttpStatus;
@@ -102,6 +103,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.doReturn;
 
 
+import static org.mockito.Mockito.withSettings;
 import static uk.gov.hmcts.probate.model.Constants.NO;
 import static uk.gov.hmcts.probate.model.Constants.YES;
 import static uk.gov.hmcts.probate.model.DocumentType.LEGAL_STATEMENT_ADMON;
@@ -119,6 +121,7 @@ class BusinessValidationUnitTest {
     private static final Optional<String> STATE_GRANT_TYPE_PROBATE = Optional.of("SolProbateCreated");
     private static final String PAPERFORM = "PaperForm";
     private static final String AUTH_TOKEN = "AuthToken";
+    private static final String CLIENT_CONTEXT = "CLIENT_CONTEXT";
     private static final Optional<UserInfo> CASEWORKER_USERINFO = Optional.ofNullable(UserInfo.builder()
             .familyName("familyName")
             .givenName("givenname")
@@ -139,7 +142,7 @@ class BusinessValidationUnitTest {
     private HttpServletRequest httpServletRequest;
     @Mock
     private CaseDetails caseDetailsMock;
-    @Mock
+    @Mock(mockMaker = MockMakers.SUBCLASS)
     private CaseData caseDataMock;
     @Mock
     private Document documentMock;
@@ -570,10 +573,10 @@ class BusinessValidationUnitTest {
 
         when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
 
-        when(callbackResponseTransformerMock.transform(callbackRequestMock, Optional.empty(), AUTH_TOKEN))
+        when(callbackResponseTransformerMock.transform(callbackRequestMock, Optional.empty(), AUTH_TOKEN, ""))
             .thenReturn(callbackResponseMock);
 
-        ResponseEntity<CallbackResponse> response = underTest.validateCaseDetails(AUTH_TOKEN,
+        ResponseEntity<CallbackResponse> response = underTest.validateCaseDetails(AUTH_TOKEN, "",
                 callbackRequestMock, bindingResultMock, httpServletRequest);
 
         assertThat(response.getStatusCode(), is(HttpStatus.OK));
@@ -588,7 +591,7 @@ class BusinessValidationUnitTest {
             when(bindingResultMock.getFieldErrors()).thenReturn(Collections.singletonList(fieldErrorMock));
             when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
 
-            ResponseEntity<CallbackResponse> response = underTest.validateCaseDetails(AUTH_TOKEN,
+            ResponseEntity<CallbackResponse> response = underTest.validateCaseDetails(AUTH_TOKEN, "",
                     callbackRequestMock, bindingResultMock, httpServletRequest);
 
             assertThat(response.getStatusCode(), is(HttpStatus.OK));
@@ -606,7 +609,7 @@ class BusinessValidationUnitTest {
             .thenReturn((businessErrors.stream().map(FieldErrorResponse::getMessage).collect(Collectors.toList())));
         when(callbackRequestMock.getCaseDetails()).thenReturn(caseDetailsMock);
 
-        ResponseEntity<CallbackResponse> response = underTest.validateCaseDetails(AUTH_TOKEN,
+        ResponseEntity<CallbackResponse> response = underTest.validateCaseDetails(AUTH_TOKEN, "",
                 callbackRequestMock, bindingResultMock, httpServletRequest);
 
         assertThat(response.getStatusCode(), is(HttpStatus.OK));
@@ -819,9 +822,9 @@ class BusinessValidationUnitTest {
 
     @Test
     void shouldValidateIHT400Date() {
-        ResponseEntity<CallbackResponse> response = underTest.solsValidateIHT400Date(callbackRequestMock);
+        ResponseEntity<CallbackResponse> response = underTest.solsValidateIHT400Date("", callbackRequestMock);
         assertThat(response.getStatusCode(), is(HttpStatus.OK));
-        verify(callbackResponseTransformerMock).transform(any(), eq(Optional.empty()), any());
+        verify(callbackResponseTransformerMock).transform(any(), eq(Optional.empty()), any(), any());
     }
 
     @Test
@@ -895,9 +898,9 @@ class BusinessValidationUnitTest {
     @Test
     void shouldValidateSolPostCode() {
         when(eventValidationServiceMock.validateRequest(any(), any())).thenReturn(callbackResponseMock);
-        ResponseEntity<CallbackResponse> response =  underTest.validateSolsCreate(callbackRequestMock);
+        ResponseEntity<CallbackResponse> response =  underTest.validateSolsCreate("", callbackRequestMock);
         verify(callbackResponseTransformerMock).transform(callbackRequestMock,
-                Optional.empty(), "");
+                Optional.empty(), "", "");
         assertThat(response.getStatusCode(), is(HttpStatus.OK));
     }
 
@@ -916,9 +919,9 @@ class BusinessValidationUnitTest {
         errors.add("some error");
         when(callbackResponseMock.getErrors()).thenReturn(errors);
         when(eventValidationServiceMock.validateRequest(any(), any())).thenReturn(callbackResponseMock);
-        ResponseEntity<CallbackResponse> response =  underTest.validateSolsCreate(callbackRequestMock);
+        ResponseEntity<CallbackResponse> response =  underTest.validateSolsCreate(null,callbackRequestMock);
         verify(callbackResponseTransformerMock, times(0))
-                .transform(callbackRequestMock, CASEWORKER_USERINFO, AUTH_TOKEN);
+                .transform(callbackRequestMock, CASEWORKER_USERINFO, AUTH_TOKEN, CLIENT_CONTEXT);
         assertThat(response.getStatusCode(), is(HttpStatus.OK));
     }
 
@@ -1029,7 +1032,7 @@ class BusinessValidationUnitTest {
         when(caseDetailsMock.getData()).thenReturn(caseDataMock);
 
         ResponseEntity<CallbackResponse> response =
-                underTest.caseworkerEscalated(callbackRequestMock, bindingResultMock, httpServletRequest);
+                underTest.caseworkerEscalated(null, callbackRequestMock, bindingResultMock, httpServletRequest);
         verify(caseEscalatedServiceMock, times(1)).setCaseWorkerEscalatedDate(caseDetailsMock);
         assertThat(response.getStatusCode(), is(HttpStatus.OK));
     }
@@ -1302,14 +1305,14 @@ class BusinessValidationUnitTest {
                 .thenReturn(notificationsGenerated);
 
         final ResponseEntity<CallbackResponse> response = underTest
-                .caseEscalated(callbackRequestMock, bindingResultMock, httpServletRequest);
+                .caseEscalated(null, callbackRequestMock, bindingResultMock, httpServletRequest);
 
         verify(notificationService, times(1))
                 .sendRegistrarEscalationNotification(any());
         verify(notificationService, never())
                 .sendRegistrarEscalationNotificationFailed(any(), any());
         verify(callbackResponseTransformerMock, times(1))
-                .transformCase(callbackRequestMock, CASEWORKER_USERINFO);
+                .transformCase(callbackRequestMock, CASEWORKER_USERINFO, null);
 
         assertAll(
                 () -> assertThat(response.getStatusCode(), is(HttpStatus.OK)),
@@ -1362,14 +1365,14 @@ class BusinessValidationUnitTest {
                 .thenReturn(notificationsGenerated);
 
         final ResponseEntity<CallbackResponse> response = underTest
-                .caseEscalated(callbackRequestMock, bindingResultMock, httpServletRequest);
+                .caseEscalated(null, callbackRequestMock, bindingResultMock, httpServletRequest);
 
         verify(notificationService, times(1))
                 .sendRegistrarEscalationNotification(any());
         verify(notificationService, times(1))
                 .sendRegistrarEscalationNotificationFailed(any(), any());
         verify(callbackResponseTransformerMock, times(1))
-                .transformCase(callbackRequestMock, CASEWORKER_USERINFO);
+                .transformCase(callbackRequestMock, CASEWORKER_USERINFO, null);
 
         assertAll(
                 () -> assertThat(response.getStatusCode(), is(HttpStatus.OK)),
@@ -1396,14 +1399,14 @@ class BusinessValidationUnitTest {
                 .thenReturn(notificationsGenerated);
 
         final ResponseEntity<CallbackResponse> response = underTest
-                .caseEscalated(callbackRequestMock, bindingResultMock, httpServletRequest);
+                .caseEscalated(null, callbackRequestMock, bindingResultMock, httpServletRequest);
 
         verify(notificationService, times(1))
                 .sendRegistrarEscalationNotification(any());
         verify(notificationService, never())
                 .sendRegistrarEscalationNotificationFailed(any(), any());
         verify(callbackResponseTransformerMock, times(1))
-                .transformCase(callbackRequestMock, CASEWORKER_USERINFO);
+                .transformCase(callbackRequestMock, CASEWORKER_USERINFO, null);
 
         assertAll(
                 () -> assertThat(response.getStatusCode(), is(HttpStatus.OK)),
@@ -1487,7 +1490,7 @@ class BusinessValidationUnitTest {
     void testSolsCreationReportsErrorsSepDate() {
         final CallbackRequest callbackRequest = mock();
         final CaseDetails caseDetails = mock();
-        final CaseData caseData = mock();
+        final CaseData caseData = mock(CaseData.class, withSettings().mockMaker(MockMakers.SUBCLASS));
         final HttpServletRequest httpServletRequest = mock();
 
         when(callbackRequest.getCaseDetails())
@@ -1522,7 +1525,7 @@ class BusinessValidationUnitTest {
     void testSolsCreationReportsErrorsSepOutsideEngWales() {
         final CallbackRequest callbackRequest = mock();
         final CaseDetails caseDetails = mock();
-        final CaseData caseData = mock();
+        final CaseData caseData = mock(CaseData.class, withSettings().mockMaker(MockMakers.SUBCLASS));
         final HttpServletRequest httpServletRequest = mock();
 
         when(callbackRequest.getCaseDetails())
@@ -1558,7 +1561,7 @@ class BusinessValidationUnitTest {
     void testSolsCreationReportsErrorsBoth() {
         final CallbackRequest callbackRequest = mock();
         final CaseDetails caseDetails = mock();
-        final CaseData caseData = mock();
+        final CaseData caseData = mock(CaseData.class, withSettings().mockMaker(MockMakers.SUBCLASS));
         final HttpServletRequest httpServletRequest = mock();
 
         when(callbackRequest.getCaseDetails())
@@ -1598,7 +1601,7 @@ class BusinessValidationUnitTest {
     void testSolsCreationReportsNoErrors() {
         final CallbackRequest callbackRequest = mock();
         final CaseDetails caseDetails = mock();
-        final CaseData caseData = mock();
+        final CaseData caseData = mock(CaseData.class, withSettings().mockMaker(MockMakers.SUBCLASS));
         final HttpServletRequest httpServletRequest = mock();
 
         final CallbackResponse callbackResponse = mock();
