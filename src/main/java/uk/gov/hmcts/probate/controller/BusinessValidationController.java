@@ -463,7 +463,7 @@ public class BusinessValidationController {
         CallbackResponse response =
             eventValidationService.validateRequest(callbackRequest, allCaseworkerAmendAndCreateValidationRules);
         if (response.getErrors().isEmpty()) {
-            response = callbackResponseTransformer.transform(callbackRequest,
+            response = callbackResponseTransformer.transformAmendDetails(callbackRequest,
                     Optional.empty(), authToken, clientContext);
         }
 
