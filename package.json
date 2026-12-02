@@ -142,6 +142,7 @@
     "playwright-core": "1.64.1"
   },
   "resolutions": {
+    "cross-spawn": "^7.1.0",
     "diff": "^9.0.0",
     "flatted": "^3.4.2",
     "get-uri": "^6.0.5",
