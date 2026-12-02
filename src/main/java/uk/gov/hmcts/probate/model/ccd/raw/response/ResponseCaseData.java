@@ -60,6 +60,7 @@ import java.util.List;
 public class ResponseCaseData extends ResponseCaseDataParent {
 
     private final String state;
+    private final String waCaseState;
     private final ApplicationType applicationType;
     private final String registryLocation;
 
@@ -166,6 +167,8 @@ public class ResponseCaseData extends ResponseCaseDataParent {
     private final LegalStatement legalStatement;
     private final Declaration declaration;
     private final String deceasedMarriedAfterWillOrCodicilDate;
+    private final String deceasedMarriedAfterWillOrCodicilDateYN;
+    private final String deceasedSpouseName;
     private final String primaryApplicantPhoneNumber;
 
     private final String boExaminationChecklistQ2;
@@ -313,6 +316,7 @@ public class ResponseCaseData extends ResponseCaseDataParent {
     private final String latestGrantReissueDate;
 
     private final String deceasedDivorcedInEnglandOrWales;
+    private final String deceasedDivorcedDateKnown;
     private final String primaryApplicantAdoptionInEnglandOrWales;
     private final String deceasedSpouseNotApplyingReason;
     private final String deceasedOtherChildren;
@@ -425,4 +429,13 @@ public class ResponseCaseData extends ResponseCaseDataParent {
     private final List<CollectionMember<UploadDocument>> cwDocumentUploadedList;
     private String createTask;
     private String selectForQAUserIdamId;
+    private String moveToCWEscalationUserIdamId;
+    private String escalateToRegistrarUserIdamId;
+    private String redeclarationUserIdamId;
+    private String resolveStoppedCaseUserIdamId;
+    private String resolveRedeclarationUserIdamId;
+    private List<CollectionMember<HandoffReason>> waHandoffReasonList;
+    private String taskLocationEpimmsId;
+    private String taskLocationName;
+    private String taskRegion;
 }

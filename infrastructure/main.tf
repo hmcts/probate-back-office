@@ -27,7 +27,7 @@ module "postgresql" {
     azurerm.postgres_network = azurerm.cft_vnet
   }
 
-  source = "git@github.com:hmcts/terraform-module-postgresql-flexible?ref=DTSPO-30107-additional-postgres-admins"
+  source = "git@github.com:hmcts/terraform-module-postgresql-flexible?ref=master"
   env    = var.env
 
   product       = var.product
@@ -39,7 +39,7 @@ module "postgresql" {
   common_tags = var.common_tags
   name        = "${var.database_name}-postgres-flexible-db"
 
-  subnet_suffix = "expanded"
+  subnet_suffix = var.subnet_suffix
 
   pgsql_databases = [
     {

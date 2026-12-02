@@ -37,10 +37,12 @@ import uk.gov.hmcts.probate.security.SecurityDTO;
 import uk.gov.hmcts.probate.security.SecurityUtils;
 import uk.gov.hmcts.probate.service.ExceptedEstateDateOfDeathChecker;
 import uk.gov.hmcts.probate.service.ExecutorsApplyingNotificationService;
+import uk.gov.hmcts.probate.service.RegistryDetailsService;
 import uk.gov.hmcts.probate.service.ccd.AuditEventService;
 import uk.gov.hmcts.probate.service.organisations.OrganisationsRetrievalService;
 import uk.gov.hmcts.probate.service.solicitorexecutor.FormattingService;
 import uk.gov.hmcts.probate.service.tasklist.TaskListUpdateService;
+import uk.gov.hmcts.probate.service.wa.CreateTaskProcessorFactory;
 import uk.gov.hmcts.probate.service.wa.WorkAllocationToggleService;
 import uk.gov.hmcts.probate.transformer.assembly.AssembleLetterTransformer;
 import uk.gov.hmcts.probate.transformer.reset.ResetResponseCaseDataTransformer;
@@ -52,6 +54,7 @@ import uk.gov.hmcts.reform.probate.model.cases.HandoffReason;
 import uk.gov.hmcts.reform.probate.model.idam.UserInfo;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -162,6 +165,9 @@ public class CallbackResponseTransformer {
     private final HasValidMatchesDefaulter hasValidMatchesDefaulter;
     private final WorkAllocationToggleService workAllocationToggleService;
     private static final Set<String> EVENT_CREATE_TASK_SET = Set.of("boAmendCaseDetailsForAwaitingDocumentation");
+    private final Clock clock;
+    private final CreateTaskProcessorFactory createTaskProcessorFactory;
+    private final RegistryDetailsService registryDetailsService;
 
     @Value("${make_dormant.add_time_minutes}")
     private int makeDormantAddTimeMinutes;
@@ -438,6 +444,10 @@ public class CallbackResponseTransformer {
                     callbackRequest.getCaseDetails().getData().getBoEmailDocsReceivedNotification());
 
         }
+        String grantIssuedDate = caseData.getGrantIssuedDate();
+        if (StringUtils.isBlank(grantIssuedDate)) {
+            grantIssuedDate = dateTimeFormatter.format(LocalDate.now(clock));
+        }
         if (documentTransformer.hasDocumentWithType(documents, DIGITAL_GRANT)
                 || documentTransformer.hasDocumentWithType(documents, ADMON_WILL_GRANT)
                 || documentTransformer.hasDocumentWithType(documents, INTESTACY_GRANT)
@@ -447,7 +457,6 @@ public class CallbackResponseTransformer {
                 || documentTransformer.hasDocumentWithType(documents, WELSH_ADMON_WILL_GRANT)
                 || documentTransformer.hasDocumentWithType(documents, WELSH_AD_COLLIGENDA_BONA_GRANT)) {
 
-            String grantIssuedDate = dateTimeFormatter.format(LocalDate.now());
             responseCaseDataBuilder
                     .boEmailGrantIssuedNotificationRequested(
                             callbackRequest.getCaseDetails().getData().getBoEmailGrantIssuedNotification())
@@ -461,7 +470,6 @@ public class CallbackResponseTransformer {
             responseCaseDataBuilder.evidenceHandledDate(dateTimeFormatter.format(LocalDate.now()));
 
         } else if (documentTransformer.hasDocumentWithType(documents, EDGE_CASE)) {
-            String grantIssuedDate = dateTimeFormatter.format(LocalDate.now());
 
             responseCaseDataBuilder.grantIssuedDate(grantIssuedDate);
         }
@@ -877,7 +885,8 @@ public class CallbackResponseTransformer {
         return transformResponse(responseCaseDataBuilder.build());
     }
 
-    public CallbackResponse transform(CallbackRequest callbackRequest, Optional<UserInfo> caseworkerInfo) {
+    public CallbackResponse transform(CallbackRequest callbackRequest, Optional<UserInfo> caseworkerInfo,
+                                      String authToken, String clientContext) {
         ResponseCaseData responseCaseData = getResponseCaseData(
                 callbackRequest.getCaseDetails(),
                 callbackRequest.getEventId(),
@@ -885,27 +894,32 @@ public class CallbackResponseTransformer {
                 false
         ).build();
 
-        //Setting task creation flag as mid event doesnt persist
-        setTaskCreation(callbackRequest, responseCaseData);
+        setTaskCreation(authToken, callbackRequest, responseCaseData, clientContext);
 
         return transformResponse(responseCaseData);
     }
 
-    private void setTaskCreation(CallbackRequest callbackRequest, ResponseCaseData responseCaseData) {
+    private void setTaskCreation(String authToken, CallbackRequest callbackRequest, ResponseCaseData responseCaseData,
+                                 String clientContext) {
         if (workAllocationToggleService.isProbateWAEnabled()) {
             responseCaseData.setCreateTask(Constants.NO);
-            if (callbackRequest.getEventId() != null
-                    && EVENT_CREATE_TASK_SET.contains(callbackRequest.getEventId())) {
-                responseCaseData.setCreateTask(callbackRequest.getCaseDetails().getData().getCaseType()
-                        .equals(callbackRequest.getCaseDetailsBefore().getData().getCaseType())
-                        ? Constants.NO : Constants.YES);
-            }
+            createTaskProcessorFactory.get(callbackRequest.getEventId())
+                    .ifPresent(processor ->
+                            processor.process(authToken, callbackRequest, responseCaseData, clientContext));
         }
     }
 
-    public CallbackResponse transformCase(CallbackRequest callbackRequest, Optional<UserInfo> caseworkerInfo) {
+    public CallbackResponse transformCase(CallbackRequest callbackRequest,
+                                          Optional<UserInfo> caseworkerInfo) {
+        return transformCase(callbackRequest, caseworkerInfo, null);
+    }
+
+    public CallbackResponse transformCase(CallbackRequest callbackRequest,
+                                          Optional<UserInfo> caseworkerInfo,
+                                          String clientContext) {
 
         boolean transform = doTransform(callbackRequest);
+
 
         ResponseCaseData responseCaseData = getResponseCaseData(
             callbackRequest.getCaseDetails(),
@@ -914,6 +928,7 @@ public class CallbackResponseTransformer {
             transform
         ).build();
 
+        setTaskCreation(null, callbackRequest, responseCaseData, clientContext);
         return transformResponse(responseCaseData);
     }
 
@@ -940,7 +955,12 @@ public class CallbackResponseTransformer {
                         transform);
         responseCaseDataBuilder.probateNotificationsGenerated(
                 callbackRequest.getCaseDetails().getData().getProbateNotificationsGenerated());
-        return transformResponse(responseCaseDataBuilder.build());
+
+        ResponseCaseData responseCaseData = responseCaseDataBuilder.build();
+
+        setTaskCreation(null, callbackRequest, responseCaseData, null);
+
+        return transformResponse(responseCaseData);
     }
 
     public CallbackResponse transformCaseForLetter(CallbackRequest callbackRequest, Optional<UserInfo> caseworkerInfo) {
@@ -1171,6 +1191,7 @@ public class CallbackResponseTransformer {
 
         final String ccdVersion = getSchemaVersion(callbackRequest.getCaseDetails().getData());
 
+        setTaskCreation(null, callbackRequest, responseCaseDataBuilder.build(), null);
         return transformResponse(responseCaseDataBuilder
                 .schemaVersion(ccdVersion)
                 .build()
@@ -1287,13 +1308,14 @@ public class CallbackResponseTransformer {
             .declaration(caseData.getDeclaration())
             .legalStatement(caseData.getLegalStatement())
             .deceasedMarriedAfterWillOrCodicilDate(caseData.getDeceasedMarriedAfterWillOrCodicilDate())
+            .deceasedMarriedAfterWillOrCodicilDateYN(caseData.getDeceasedMarriedAfterWillOrCodicilDateYN())
+            .deceasedSpouseName(caseData.getDeceasedSpouseName())
 
             .boExaminationChecklistQ1(caseData.getBoExaminationChecklistQ1())
             .boExaminationChecklistQ2(caseData.getBoExaminationChecklistQ2())
             .boExaminationChecklistRequestQA(caseData.getBoExaminationChecklistRequestQA())
 
             .payments(caseData.getPayments())
-            .deceasedMarriedAfterWillOrCodicilDate(caseData.getDeceasedMarriedAfterWillOrCodicilDate())
             .applicationSubmittedDate(caseData.getApplicationSubmittedDate())
 
             .scannedDocuments(caseData.getScannedDocuments())
@@ -1487,8 +1509,21 @@ public class CallbackResponseTransformer {
             .firstRedecReminderSentDate(caseData.getFirstRedecReminderSentDate())
             .evidenceHandledDate(caseData.getEvidenceHandledDate())
             .cwDocumentUploadedList(caseData.getCwDocumentUploadedList())
+            .deceasedDivorcedDateKnown(caseData.getDeceasedDivorcedDateKnown())
             .createTask(caseData.getCreateTask())
-            .selectForQAUserIdamId(caseData.getSelectForQAUserIdamId());
+            .selectForQAUserIdamId(caseData.getSelectForQAUserIdamId())
+            .moveToCWEscalationUserIdamId(caseData.getMoveToCWEscalationUserIdamId())
+            .escalateToRegistrarUserIdamId(caseData.getEscalateToRegistrarUserIdamId())
+            .redeclarationUserIdamId(caseData.getRedeclarationUserIdamId())
+            .resolveStoppedCaseUserIdamId(caseData.getResolveStoppedCaseUserIdamId())
+            .resolveRedeclarationUserIdamId(caseData.getResolveRedeclarationUserIdamId())
+            .waCaseState(caseDetails.getState());
+
+        if (caseData.getRegistryLocation() != null && !caseData.getRegistryLocation().equals("")) {
+            builder.taskLocationEpimmsId(registryDetailsService.getEpimmsId(caseData.getRegistryLocation()));
+            builder.taskLocationName(caseData.getRegistryLocation());
+            builder.taskRegion(registryDetailsService.getTaskRegion(caseData.getRegistryLocation()));
+        }
 
         handleDeceasedAliases(
                 builder,

@@ -3,10 +3,12 @@ package uk.gov.hmcts.probate.model.ccd.raw.request;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 import lombok.extern.slf4j.Slf4j;
@@ -154,7 +156,8 @@ public class CaseData extends CaseDataParent {
 
     @NotNull(groups = {ApplicationProbateGroup.class, ApplicationIntestacyGroup.class, ApplicationAdmonGroup.class,
         ApplicationUpdatedGroup.class, AmendCaseDetailsGroup.class}, message = "{dobIsNull}")
-    private final LocalDate deceasedDateOfBirth;
+    @Setter(AccessLevel.NONE)
+    private LocalDate deceasedDateOfBirth;
 
     @NotBlank(groups = {ApplicationUpdatedGroup.class}, message = "{deceasedDomicileInEngWalesIsNull}")
     private final String deceasedDomicileInEngWales;
@@ -331,6 +334,7 @@ public class CaseData extends CaseDataParent {
     private final List<CollectionMember<StopReason>> boCaseStopReasonList;
 
     private List<CollectionMember<HandoffReason>> boHandoffReasonList;
+    private List<CollectionMember<HandoffReason>> waHandoffReasonList;
 
     private final String boStopDetails;
 
@@ -360,7 +364,9 @@ public class CaseData extends CaseDataParent {
     private final String paymentReferenceNumber;
     private final Declaration declaration;
     private final LegalStatement legalStatement;
-    private final String deceasedMarriedAfterWillOrCodicilDate;
+    private String deceasedMarriedAfterWillOrCodicilDate;
+    private String deceasedMarriedAfterWillOrCodicilDateYN;
+    private String deceasedSpouseName;
     private final List<CollectionMember<ProbateAliasName>> deceasedAliasNameList;
     private String primaryApplicantPhoneNumber;
     private final String primaryApplicantNotRequiredToSendDocuments;
@@ -381,7 +387,16 @@ public class CaseData extends CaseDataParent {
     private transient String attachDocuments;
     private final String caseType;
     private final String createTask;
+    private final String waCaseState;
     private String selectForQAUserIdamId;
+    private String moveToCWEscalationUserIdamId;
+    private String escalateToRegistrarUserIdamId;
+    private String redeclarationUserIdamId;
+    private String resolveStoppedCaseUserIdamId;
+    private String resolveRedeclarationUserIdamId;
+    private String taskLocationEpimmsId;
+    private String taskLocationName;
+    private String taskRegion;
     private final String paperForm;
     private String channelChoice;
     private final String languagePreferenceWelsh;
@@ -396,7 +411,7 @@ public class CaseData extends CaseDataParent {
     private final String willDatedBeforeApril;
     private final String deceasedEnterMarriageOrCP;
     private final String dateOfMarriageOrCP;
-    private final String dateOfDivorcedCPJudicially;
+    private String dateOfDivorcedCPJudicially;
     private final String willsOutsideOfUK;
     private final String courtOfDecree;
     private final String willGiftUnderEighteen;
@@ -504,7 +519,8 @@ public class CaseData extends CaseDataParent {
     @Builder.Default
     private final String boGrantReissueSendToBulkPrint = YES;
     private final String boGrantReissueSendToBulkPrintRequested;
-    private final String deceasedDivorcedInEnglandOrWales;
+    private String deceasedDivorcedInEnglandOrWales;
+    private final String deceasedDivorcedDateKnown;
     private final String primaryApplicantAdoptionInEnglandOrWales;
     private final String deceasedSpouseNotApplyingReason;
     private final String deceasedOtherChildren;
@@ -802,5 +818,15 @@ public class CaseData extends CaseDataParent {
 
     public void clearSolsDeceasedAliasNamesList() {
         getSolsDeceasedAliasNamesList().clear();
+    }
+
+    /**
+     * Method to permit migration to clear deceased date of birth.
+     *
+     * <p>Should not be needed in normal operation.</p>
+     */
+    public void clearDeceasedDateOfBirth(final long caseId) {
+        log.info("clearing deceased date of birth for case: {}", caseId);
+        deceasedDateOfBirth = null;
     }
 }

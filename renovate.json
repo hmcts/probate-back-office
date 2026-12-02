@@ -5,10 +5,46 @@
   "lockFileMaintenance": {
     "enabled": false
   },
-  "schedule": ["after 8am and before 2pm every weekday"],
+  "timezone": "Europe/London",
+  "schedule": ["* 8-13 * * 1-5"],
   "ignoreDeps": [
     "com.github.hmcts:probate-commons",
     "com.github.hmcts:probate-pact-commons",
-    "aac-manage-case-assignment"
+    "aac-manage-case-assignment",
+    "org.mapstruct:mapstruct-processor",
+    "org.mapstruct:mapstruct-jdk8",
+    "org.apache.pdfbox:pdfbox"
+  ],
+  "packageRules": [
+    {
+      "description": "Ignore Java base image",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["hmctsprod.azurecr.io/base/java"],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": ["/pact/"],
+      "enabled": false
+    },
+    {
+      "description": "Bundle all minor and patch dependency updates, except Jenkins Library",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchDepNames": ["!Jenkins-Infrastructure"],
+      "groupName": "All non-major updates",
+      "groupSlug": "all-non-major",
+      "automerge": false
+    },
+    {
+      "matchManagers": ["helmv3"],
+      "groupName": "Helm chart updates",
+      "groupSlug": "helm-charts",
+      "automerge": false
+    },
+    {
+      "matchPackageNames": ["/^com\\.github\\.hmcts:/"],
+      "groupName": "HMCTS packages",
+      "groupSlug": "hmcts",
+      "automerge": false
+    }
   ]
 }

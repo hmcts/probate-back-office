@@ -1,10 +1,10 @@
 package uk.gov.hmcts.probate.transformer;
 
-import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockMakers;
 import org.mockito.MockitoAnnotations;
 import uk.gov.hmcts.probate.model.ApplicationType;
 import uk.gov.hmcts.probate.model.ccd.raw.AliasName;
@@ -36,6 +36,10 @@ import static uk.gov.hmcts.probate.model.Constants.NO;
 import static uk.gov.hmcts.probate.model.Constants.YES;
 import static uk.gov.hmcts.reform.probate.model.cases.CaseState.Constants.BO_CASE_CLOSED_NAME;
 import static uk.gov.hmcts.reform.probate.model.cases.CaseState.Constants.CASE_PRINTED_NAME;
+import static uk.gov.hmcts.reform.probate.model.cases.MaritalStatus.Constants.DIVORCED_VALUE;
+import static uk.gov.hmcts.reform.probate.model.cases.MaritalStatus.Constants.JUDICIALLY_SEPARATED_VALUE;
+import static uk.gov.hmcts.reform.probate.model.cases.MaritalStatus.Constants.NEVER_MARRIED_VALUE;
+import static uk.gov.hmcts.reform.probate.model.cases.MaritalStatus.Constants.WIDOWED_VALUE;
 
 class CaseDataTransformerTest {
 
@@ -54,7 +58,7 @@ class CaseDataTransformerTest {
     private CallbackRequest callbackRequestMock;
     @Mock
     private CaseDetails caseDetailsMock;
-    @Mock
+    @Mock(mockMaker = MockMakers.SUBCLASS)
     private CaseData caseDataMock;
     @Mock
     private ExceptedEstateDateOfDeathChecker exceptedEstateDateOfDeathChecker;
@@ -284,9 +288,9 @@ class CaseDataTransformerTest {
         when(exceptedEstateDateOfDeathChecker.isOnOrAfterSwitchDate((LocalDate) any())).thenReturn(true);
         caseDataTransformer.transformFormCaseData(callbackRequestMock);
         assertThat(caseDataMock.getIhtFormEstate(), is("IHT400"));
-        assertThat(caseDataMock.getIhtEstateGrossValue(), CoreMatchers.is(nullValue()));
-        assertThat(caseDataMock.getIhtEstateNetValue(), CoreMatchers.is(nullValue()));
-        assertThat(caseDataMock.getIhtEstateNetQualifyingValue(), CoreMatchers.is(nullValue()));
+        assertThat(caseDataMock.getIhtEstateGrossValue(), is(nullValue()));
+        assertThat(caseDataMock.getIhtEstateNetValue(), is(nullValue()));
+        assertThat(caseDataMock.getIhtEstateNetQualifyingValue(), is(nullValue()));
     }
 
     @Test
@@ -330,7 +334,7 @@ class CaseDataTransformerTest {
         when(caseDetailsMock.getData()).thenReturn(caseDataMock);
         when(exceptedEstateDateOfDeathChecker.isOnOrAfterSwitchDate((LocalDate) any())).thenReturn(true);
         caseDataTransformer.transformIhtFormCaseDataByDeceasedDOD(callbackRequestMock);
-        assertThat(caseDataMock.getIhtFormId(), CoreMatchers.is(nullValue()));
+        assertThat(caseDataMock.getIhtFormId(), is(nullValue()));
     }
 
     @Test
@@ -344,7 +348,7 @@ class CaseDataTransformerTest {
         when(caseDetailsMock.getData()).thenReturn(caseDataMock);
         when(exceptedEstateDateOfDeathChecker.isOnOrAfterSwitchDate((LocalDate) any())).thenReturn(false);
         caseDataTransformer.transformIhtFormCaseDataByDeceasedDOD(callbackRequestMock);
-        assertThat(caseDataMock.getIhtFormEstate(), CoreMatchers.is(nullValue()));
+        assertThat(caseDataMock.getIhtFormEstate(), is(nullValue()));
     }
 
     @Test
@@ -381,6 +385,98 @@ class CaseDataTransformerTest {
     }
 
     @Test
+    void shouldClearAllMaritalDetailsWhenNeverMarried() {
+        caseDataMock = CaseData.builder()
+                .deceasedMaritalStatus(NEVER_MARRIED_VALUE)
+                .deceasedSpouseName("Spouse")
+                .dateOfDivorcedCPJudicially("2020-01-01")
+                .deceasedDivorcedInEnglandOrWales(YES)
+                .deceasedMarriedAfterWillOrCodicilDateYN(YES)
+                .deceasedMarriedAfterWillOrCodicilDate("2020-01-01")
+                .build();
+
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+        when(exceptedEstateDateOfDeathChecker.isOnOrAfterSwitchDate((LocalDate) any()))
+                .thenReturn(false);
+
+        caseDataTransformer.transformFormCaseData(callbackRequestMock);
+
+        assertThat(caseDataMock.getDeceasedSpouseName(), is(nullValue()));
+        assertThat(caseDataMock.getDateOfDivorcedCPJudicially(), is(nullValue()));
+        assertThat(caseDataMock.getDeceasedDivorcedInEnglandOrWales(), is(nullValue()));
+        assertThat(caseDataMock.getDeceasedMarriedAfterWillOrCodicilDateYN(), is(nullValue()));
+        assertThat(caseDataMock.getDeceasedMarriedAfterWillOrCodicilDate(), is(nullValue()));
+    }
+
+    @Test
+    void shouldKeepSpouseNameWhenWidowed() {
+        caseDataMock = CaseData.builder()
+                .deceasedMaritalStatus(WIDOWED_VALUE)
+                .deceasedSpouseName("Spouse")
+                .dateOfDivorcedCPJudicially("2020-01-01")
+                .deceasedDivorcedInEnglandOrWales(YES)
+                .deceasedMarriedAfterWillOrCodicilDateYN(YES)
+                .deceasedMarriedAfterWillOrCodicilDate("2020-01-01")
+                .build();
+
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+        when(exceptedEstateDateOfDeathChecker.isOnOrAfterSwitchDate((LocalDate) any()))
+                .thenReturn(false);
+
+        caseDataTransformer.transformFormCaseData(callbackRequestMock);
+
+        assertThat(caseDataMock.getDeceasedSpouseName(), is("Spouse"));
+        assertThat(caseDataMock.getDateOfDivorcedCPJudicially(), is(nullValue()));
+        assertThat(caseDataMock.getDeceasedDivorcedInEnglandOrWales(), is(nullValue()));
+        assertThat(caseDataMock.getDeceasedMarriedAfterWillOrCodicilDateYN(), is(YES));
+        assertThat(caseDataMock.getDeceasedMarriedAfterWillOrCodicilDate(), is("2020-01-01"));
+    }
+
+    @Test
+    void shouldKeepDivorceDetailsWhenDivorced() {
+        caseDataMock = CaseData.builder()
+                .deceasedMaritalStatus(DIVORCED_VALUE)
+                .deceasedSpouseName("Spouse")
+                .dateOfDivorcedCPJudicially("2020-01-01")
+                .deceasedDivorcedInEnglandOrWales(YES)
+                .deceasedMarriedAfterWillOrCodicilDateYN(YES)
+                .deceasedMarriedAfterWillOrCodicilDate("2020-01-01")
+                .build();
+
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+        when(exceptedEstateDateOfDeathChecker.isOnOrAfterSwitchDate((LocalDate) any()))
+                .thenReturn(false);
+
+        caseDataTransformer.transformFormCaseData(callbackRequestMock);
+
+        assertThat(caseDataMock.getDeceasedSpouseName(), is(nullValue()));
+        assertThat(caseDataMock.getDateOfDivorcedCPJudicially(), is("2020-01-01"));
+        assertThat(caseDataMock.getDeceasedDivorcedInEnglandOrWales(), is(YES));
+        assertThat(caseDataMock.getDeceasedMarriedAfterWillOrCodicilDateYN(), is(YES));
+        assertThat(caseDataMock.getDeceasedMarriedAfterWillOrCodicilDate(), is("2020-01-01"));
+    }
+
+    @Test
+    void shouldKeepDivorceDetailsWhenJudiciallySeparated() {
+        caseDataMock = CaseData.builder()
+                .deceasedMaritalStatus(JUDICIALLY_SEPARATED_VALUE)
+                .deceasedSpouseName("Spouse")
+                .dateOfDivorcedCPJudicially("2020-01-01")
+                .deceasedDivorcedInEnglandOrWales(YES)
+                .build();
+
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+        when(exceptedEstateDateOfDeathChecker.isOnOrAfterSwitchDate((LocalDate) any()))
+                .thenReturn(false);
+
+        caseDataTransformer.transformFormCaseData(callbackRequestMock);
+
+        assertThat(caseDataMock.getDeceasedSpouseName(), is(nullValue()));
+        assertThat(caseDataMock.getDateOfDivorcedCPJudicially(), is("2020-01-01"));
+        assertThat(caseDataMock.getDeceasedDivorcedInEnglandOrWales(), is(YES));
+    }
+
+    @Test
     void shouldSetSelectForQAUserIdamId() {
         String idamUserId = "test-idam-user-id";
         caseDataMock = CaseData.builder().build();
@@ -389,5 +485,93 @@ class CaseDataTransformerTest {
         caseDataTransformer.setSelectForQAUserIdamId(caseDetailsMock, idamUserId);
 
         assertEquals(idamUserId, caseDetailsMock.getData().getSelectForQAUserIdamId());
+    }
+
+    @Test
+    void shouldSetMoveToCWEscalationUserIdamId() {
+        String idamUserId = "test-idam-user-id";
+        caseDataMock = CaseData.builder().build();
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+
+        caseDataTransformer.setMoveToCWEscalationUserIdamId(caseDetailsMock, idamUserId);
+
+        assertEquals(idamUserId, caseDetailsMock.getData().getMoveToCWEscalationUserIdamId());
+    }
+
+    @Test
+    void shouldSetEscalateToRegistrarUserIdamId() {
+        String idamUserId = "test-idam-user-id";
+        caseDataMock = CaseData.builder().build();
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+
+        caseDataTransformer.setEscalateToRegistrarUserIdamId(caseDetailsMock, idamUserId);
+
+        assertEquals(idamUserId, caseDetailsMock.getData().getEscalateToRegistrarUserIdamId());
+    }
+
+    @Test
+    void shouldSetRedeclarationUserIdamId() {
+        String idamUserId = "test-idam-user-id";
+        caseDataMock = CaseData.builder().build();
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+
+        caseDataTransformer.setRedeclarationUserIdamId(caseDetailsMock, idamUserId);
+
+        assertEquals(idamUserId, caseDetailsMock.getData().getRedeclarationUserIdamId());
+    }
+
+    @Test
+    void shouldSetResolveStoppedCaseAUserIdamId() {
+        String idamUserId = "test-idam-user-id";
+        caseDataMock = CaseData.builder().build();
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+
+        caseDataTransformer.setResolveStoppedCaseUserIdamId(caseDetailsMock, idamUserId);
+
+        assertEquals(idamUserId, caseDetailsMock.getData().getResolveStoppedCaseUserIdamId());
+    }
+
+    @Test
+    void shouldSetResolveRedeclarationUserIdamId() {
+        String idamUserId = "test-idam-user-id";
+        caseDataMock = CaseData.builder().build();
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+
+        caseDataTransformer.setResolveRedeclarationUserIdamId(caseDetailsMock, idamUserId);
+
+        assertEquals(idamUserId, caseDetailsMock.getData().getResolveRedeclarationUserIdamId());
+    }
+
+    @Test
+    void shouldSetTaskLocationEpimmsId() {
+        String epimmsId = "someEpimmsId";
+        caseDataMock = CaseData.builder().build();
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+
+        caseDataTransformer.setTaskLocationEpimmsId(caseDetailsMock, epimmsId);
+
+        assertEquals(epimmsId, caseDetailsMock.getData().getTaskLocationEpimmsId());
+    }
+
+    @Test
+    void shouldSetTaskLocationName() {
+        String locationName = "someLocationName";
+        caseDataMock = CaseData.builder().build();
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+
+        caseDataTransformer.setTaskLocationName(caseDetailsMock, locationName);
+
+        assertEquals(locationName, caseDetailsMock.getData().getTaskLocationName());
+    }
+
+    @Test
+    void shouldSetTaskRegion() {
+        String region = "12";
+        caseDataMock = CaseData.builder().build();
+        when(caseDetailsMock.getData()).thenReturn(caseDataMock);
+
+        caseDataTransformer.setTaskRegion(caseDetailsMock, region);
+
+        assertEquals(region, caseDetailsMock.getData().getTaskRegion());
     }
 }
