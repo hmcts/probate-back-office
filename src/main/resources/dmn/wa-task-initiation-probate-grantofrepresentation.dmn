@@ -3467,54 +3467,7 @@ else false</text>
           <text></text>
         </outputEntry>
         <outputEntry id="LiteralExpression_13im3qs">
-          <text>"case progression,handOffs,examineForeignWillCasePrinted""</text>
-        </outputEntry>
-      </rule>
-      <rule id="DecisionRule_0ky03cb">
-        <inputEntry id="UnaryTests_1ok8b9x">
-          <text>"attachScannedDocs"</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_18sansh">
-          <text>"CasePrinted"</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_023eav2">
-          <text>false</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_1gisdab">
-          <text>true</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_1q6ekqh">
-          <text></text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_18283m9">
-          <text>true</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_1qwr8j1">
-          <text>list contains(additionalData.Data.boHandoffReasonList.value.caseHandoffReason, "ForeignWill")</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_0f64vr3">
-          <text>true</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_0o2ovd1">
-          <text>true</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_0ky54ki">
-          <text></text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_156nrgc">
-          <text></text>
-        </inputEntry>
-        <outputEntry id="LiteralExpression_0kbqmk1">
-          <text>"ExamineForeignWillCasePrinted"</text>
-        </outputEntry>
-        <outputEntry id="LiteralExpression_0se7krm">
-          <text>"Examine - Prove a Foreign Will"</text>
-        </outputEntry>
-        <outputEntry id="LiteralExpression_11axfpf">
-          <text></text>
-        </outputEntry>
-        <outputEntry id="LiteralExpression_1xly1iz">
-          <text>"case progression,handOffs"</text>
+          <text>"case progression,handOffs,examineForeignWillCasePrinted"</text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_0ze3k6d">
