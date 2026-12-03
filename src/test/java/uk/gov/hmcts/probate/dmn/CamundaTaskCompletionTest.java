@@ -1603,6 +1603,15 @@ class CamundaTaskCompletionTest extends DmnDecisionTableBaseUnitTest {
                                         "taskType", RESOLVE_REDECLARATION
                                 )
                         )
+                ),
+                Arguments.of(
+                        "boGenerateGrantPreviewForExamining",
+                        List.of(
+                                Map.of(
+                                        "completionMode", AUTO_COMPLETE_MODE,
+                                        "taskType", EXAMINE_DIGITAL_CASE_PROBATE
+                                )
+                        )
                 )
         );
     }

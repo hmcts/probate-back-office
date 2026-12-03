@@ -183,7 +183,20 @@ public class TaskAttributeConstants {
             "https://www.gov.uk/bank-holidays/england-and-wales.json, "
             + "https://raw.githubusercontent.com/hmcts/probate-back-office/master/src/main/resources/privilege-calendar.json";
     public static final String DUE_DATE_TIME_VALUE = "16:00";
-    public static final String DESCRIPTION_EXAMINE_DIGITAL_CASE_PROBATE_DEFAULT_VALUE =
+    public static final String DESCRIPTION_EXAMINE_DIGITAL_CASE_PROBATE =
+            "[Amend Case Details](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  "
+                    + "[Escalate to Registrar](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  "
+                    + "[Select For QA](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/boSelectForQA)  "
+                    + "[SME Referral](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  "
+                    + "[Stop Case](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)  "
+                    + "[Generate Grant Preview](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/boGenerateGrantPreviewForExamining)";
+    public static final String DESCRIPTION_DEFAULT_VALUE =
             "[Amend Case Details](/cases/case-details/"
             + "${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  "
             + "[Issue Grant](/cases/case-details/"
