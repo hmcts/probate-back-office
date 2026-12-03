@@ -37,3 +37,15 @@ variable "subnet_suffix" {
   type        = string
   description = "Suffix to append to the subnet name, the originally created one used by this module is full in a number of environments."
 }
+
+variable "pgsql_sku" {
+  default     = "GP_Standard_D2s_v3"
+  type        = string
+  description = "The SKU of the PostgreSQL Flexible Server."
+}
+
+variable "pgsql_version" {
+  default     = "15"
+  type        = string
+  description = "The version of the PostgreSQL Flexible Server."
+}

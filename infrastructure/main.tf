@@ -47,7 +47,8 @@ module "postgresql" {
     }
   ]
 
-  pgsql_version = "15"
+  pgsql_version = var.pgsql_version
+  pgsql_sku     = var.pgsql_sku
 
   admin_user_object_id = var.jenkins_AAD_objectId
 }
