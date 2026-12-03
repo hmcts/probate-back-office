@@ -298,5 +298,8 @@
   {"LiveFrom": "01/01/2017", "CaseTypeID": "GrantOfRepresentation", "Channel": "CaseWorker", "TabID": "summaryTab", "TabLabel": "Summary", "TabDisplayOrder": 22, "CaseFieldID": "deceasedDateOfDeath", "TabFieldDisplayOrder": 9},
   {"LiveFrom": "01/01/2017", "CaseTypeID": "GrantOfRepresentation", "Channel": "CaseWorker", "TabID": "summaryTab", "TabLabel": "Summary", "TabDisplayOrder": 22, "CaseFieldID": "boHandoffReasonList", "TabFieldDisplayOrder": 10},
   {"LiveFrom": "01/01/2017", "CaseTypeID": "GrantOfRepresentation", "Channel": "CaseWorker", "TabID": "summaryTab", "TabLabel": "Summary", "TabDisplayOrder": 22, "CaseFieldID": "evidenceHandled", "TabFieldDisplayOrder": 11},
-  {"LiveFrom": "01/01/2017", "CaseTypeID": "GrantOfRepresentation", "Channel": "CaseWorker", "TabID": "summaryTab", "TabLabel": "Summary", "TabDisplayOrder": 22, "CaseFieldID": "evidenceHandledDate", "TabFieldDisplayOrder": 12}
+  {"LiveFrom": "01/01/2017", "CaseTypeID": "GrantOfRepresentation", "Channel": "CaseWorker", "TabID": "summaryTab", "TabLabel": "Summary", "TabDisplayOrder": 22, "CaseFieldID": "evidenceHandledDate", "TabFieldDisplayOrder": 12},
+  {"LiveFrom": "01/01/2017", "CaseTypeID": "GrantOfRepresentation", "Channel": "CaseWorker", "TabID": "summaryTab", "TabLabel": "Summary", "TabDisplayOrder": 22, "CaseFieldID": "caseHandedOffToLegacySite", "TabFieldDisplayOrder": 13},
+  {"LiveFrom": "01/01/2017", "CaseTypeID": "GrantOfRepresentation", "Channel": "CaseWorker", "TabID": "summaryTab", "TabLabel": "Summary", "TabDisplayOrder": 22, "CaseFieldID": "waCaseState", "TabFieldDisplayOrder": 14},
+  {"LiveFrom": "01/01/2017", "CaseTypeID": "GrantOfRepresentation", "Channel": "CaseWorker", "TabID": "summaryTab", "TabLabel": "Summary", "TabDisplayOrder": 22, "CaseFieldID": "grantIssuedDate", "TabFieldDisplayOrder": 15}
 ]
