@@ -1474,7 +1474,7 @@ class BusinessValidationUnitTest {
 
         assertAll(
                 () -> assertThat(actual, sameInstance(businessValidationException)),
-                () -> verify(notificationService, never()).sendEmail(any(), any()));
+                () -> verifyNoInteractions(notificationService));
     }
 
     @Test
