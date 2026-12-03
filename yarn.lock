@@ -5,18 +5,7 @@ __metadata:
   version: 10
   cacheKey: 10
 
-"@axe-core/playwright@npm:4.14.1":
-  version: 4.14.1
-  resolution: "@axe-core/playwright@npm:4.14.1"
-  dependencies:
-    axe-core: "npm:~4.14.1"
-  peerDependencies:
-    playwright-core: ">= 1.0.0"
-  checksum: 10/44ee307625f0ccb70678e2fe55f140e14434535319d0744fd4e79f2ce67fd2ef6db9c230334ccf8f3c120087cdf7bff0d7e11056d5d6c8d76779e616de1cd1d1
-  languageName: node
-  linkType: hard
-
-"@axe-core/playwright@npm:^4.11.0":
+"@axe-core/playwright@npm:4.14.0":
   version: 4.14.0
   resolution: "@axe-core/playwright@npm:4.14.0"
   dependencies:
@@ -24,6 +13,17 @@ __metadata:
   peerDependencies:
     playwright-core: ">= 1.0.0"
   checksum: 10/ee72bd4a961758b069e444d8fbf944a3deb9721d758cf720399b46af8196262d8fbf496e3bc410bf5b66f718376d6ffbe9167ea7487426071c653c63620da7f6
+  languageName: node
+  linkType: hard
+
+"@axe-core/playwright@npm:^4.11.0":
+  version: 4.14.1
+  resolution: "@axe-core/playwright@npm:4.14.1"
+  dependencies:
+    axe-core: "npm:~4.14.1"
+  peerDependencies:
+    playwright-core: ">= 1.0.0"
+  checksum: 10/44ee307625f0ccb70678e2fe55f140e14434535319d0744fd4e79f2ce67fd2ef6db9c230334ccf8f3c120087cdf7bff0d7e11056d5d6c8d76779e616de1cd1d1
   languageName: node
   linkType: hard
 
@@ -617,14 +617,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@playwright/test@npm:1.65.2":
-  version: 1.65.2
-  resolution: "@playwright/test@npm:1.65.2"
+"@playwright/test@npm:1.64.1":
+  version: 1.64.1
+  resolution: "@playwright/test@npm:1.64.1"
   dependencies:
-    playwright: "npm:1.65.2"
+    playwright: "npm:1.64.1"
   bin:
     playwright: cli.js
-  checksum: 10/11cdf6ae4068d5be0261ac5a685d25a6a2e9132768309169685738803da9daae5211dee0abb54a98454283fa5502e33f193378f02033d1a41dcbc29ad57e5445
+  checksum: 10/589855c5fbc9ebbfb072e77e4b24a646f302ca9823d56ac3ff08a8e4ecf7ee13a390fe19236f4f9737e9a736194324f244f90c409a10edeb480c5f99ce77d10e
   languageName: node
   linkType: hard
 
@@ -895,7 +895,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:*, @types/node@npm:^24.19.2":
+"@types/node@npm:*, @types/node@npm:^24.19.4":
   version: 24.19.4
   resolution: "@types/node@npm:24.19.4"
   dependencies:
@@ -1125,7 +1125,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wdio/logger@npm:9.33.1":
+"@wdio/logger@npm:9.33.1, @wdio/logger@npm:^9.18.0, @wdio/logger@npm:^9.29.1":
   version: 9.33.1
   resolution: "@wdio/logger@npm:9.33.1"
   dependencies:
@@ -1135,19 +1135,6 @@ __metadata:
     safe-regex2: "npm:^5.0.0"
     strip-ansi: "npm:^7.1.0"
   checksum: 10/fe14bee7472676b01b97038941047908ebe4a1886d94d3f8aa22d1b2efdb8fed573e372f988e146032a2d7cb28f7514746f5562aed8630f11a21da6f0f302e6f
-  languageName: node
-  linkType: hard
-
-"@wdio/logger@npm:^9.18.0, @wdio/logger@npm:^9.29.1":
-  version: 9.29.1
-  resolution: "@wdio/logger@npm:9.29.1"
-  dependencies:
-    chalk: "npm:^5.1.2"
-    loglevel: "npm:^1.6.0"
-    loglevel-plugin-prefix: "npm:^0.8.4"
-    safe-regex2: "npm:^5.0.0"
-    strip-ansi: "npm:^7.1.0"
-  checksum: 10/f6e60bf7bb23d25805956ef658a33109ca5b37731b8381b1b71e780795620984b22ab4f578052b059c7af75d07ee988a9938cb5f216427194b0d5772dd763cfd
   languageName: node
   linkType: hard
 
@@ -1209,20 +1196,20 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "BackOffice@workspace:."
   dependencies:
-    "@axe-core/playwright": "npm:4.14.1"
+    "@axe-core/playwright": "npm:4.14.0"
     "@date-fns/upgrade": "npm:^1.0.3"
     "@hmcts/playwright-common": "npm:1.1.8"
-    "@playwright/test": "npm:1.65.2"
-    "@types/node": "npm:^24.19.2"
-    axios: "npm:^1.21.0"
+    "@playwright/test": "npm:1.64.1"
+    "@types/node": "npm:^24.19.4"
+    axios: "npm:^1.22.0"
     chai: "npm:^4.5.0"
     chai-http: "npm:^4.4.0"
     chai-string: "npm:^1.6.0"
     date-fns: "npm:^2.21.3"
     dotenv: "npm:^17.4.2"
     dotenv-extended: "npm:^2.9.0"
-    eslint: "npm:^10.13.0"
-    eslint-plugin-playwright: "npm:^2.12.1"
+    eslint: "npm:^10.16.0"
+    eslint-plugin-playwright: "npm:^2.12.2"
     html_codesniffer: "npm:^2.5.1"
     husky: "npm:^8.0.3"
     istanbul: "npm:^0.4.5"
@@ -1243,8 +1230,8 @@ __metadata:
     sinon-chai: "npm:^3.7.0"
     supertest: "npm:^7.0.0"
     typescript: "npm:^5.9.3"
-    typescript-eslint: "npm:^8.72.1"
-    webdriverio: "npm:^9.32.0"
+    typescript-eslint: "npm:^8.74.0"
+    webdriverio: "npm:^9.33.1"
     when: "npm:^3.7.8"
     yaml: "npm:^2.9.1"
   languageName: unknown
@@ -1544,7 +1531,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:^1.21.0":
+"axios@npm:^1.22.0":
   version: 1.22.0
   resolution: "axios@npm:1.22.0"
   dependencies:
@@ -2743,7 +2730,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-playwright@npm:^2.12.1, eslint-plugin-playwright@npm:^2.5.1":
+"eslint-plugin-playwright@npm:^2.12.2, eslint-plugin-playwright@npm:^2.5.1":
   version: 2.12.2
   resolution: "eslint-plugin-playwright@npm:2.12.2"
   dependencies:
@@ -2797,7 +2784,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint@npm:^10.13.0":
+"eslint@npm:^10.16.0":
   version: 10.16.0
   resolution: "eslint@npm:10.16.0"
   dependencies:
@@ -3515,13 +3502,13 @@ __metadata:
   linkType: hard
 
 "glob@npm:^14.0.3":
-  version: 14.0.6
-  resolution: "glob@npm:14.0.6"
+  version: 14.0.7
+  resolution: "glob@npm:14.0.7"
   dependencies:
     minimatch: "npm:^11.0.5"
     minipass: "npm:^7.1.3"
     path-scurry: "npm:^3.0.0"
-  checksum: 10/6674454c61d4146ce33c9bfa7980273c16f14893538805ca4c38ca4de7fc1823f01ea4db10da8db4e2d18391fa58c9ad6b72b59b0598ac60b8bce746429e84ea
+  checksum: 10/2cd2405519c1968bd7a623304ca94f5b64983ac2516fdede2613f1faa0dc9ff0472a5000863c73e77cf301dc316f5cc6b7abc65c0d2405a0ea287f3033598300
   languageName: node
   linkType: hard
 
@@ -3546,9 +3533,9 @@ __metadata:
   linkType: hard
 
 "globals@npm:^17.3.0":
-  version: 17.14.0
-  resolution: "globals@npm:17.14.0"
-  checksum: 10/3d889e226ee8f4401abc568cd853d017b6407b24744c28b3d8260c65200174082bb77eeefecf4d2b40ab48e9484a2b163b1372c8addf782f49ecd546faf27ceb
+  version: 17.15.0
+  resolution: "globals@npm:17.15.0"
+  checksum: 10/0051f5dfa091565380670fe3654eb062cc98b2db78855587d92489c9693d4b71fab107d26bee3951fffa65551d6afccfe16f8e66cd2859f05d813840c1dfbc07
   languageName: node
   linkType: hard
 
@@ -4667,12 +4654,12 @@ __metadata:
   linkType: hard
 
 "minimatch@npm:^11.0.1, minimatch@npm:^11.0.5":
-  version: 11.0.9
-  resolution: "minimatch@npm:11.0.9"
+  version: 11.0.10
+  resolution: "minimatch@npm:11.0.10"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
     brace-expansion: "npm:^5.0.12"
-  checksum: 10/5a17bd87033371c50dbabead4b461d3a40ffedb496939a2da14f67f1381813db959ec0d32716cfe4eaa83f3ae945cdee2343398be20f7d195799d8b12981565d
+  checksum: 10/1729832b0d6d1b0b66949f994d69d129d12c90f695bab5470a6cd9127f9ee5bd88ed85b7dc00774c66c5926491eeaa4000f11b28ecf754ecffbb24cab0c0c81b
   languageName: node
   linkType: hard
 
@@ -5430,12 +5417,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright-core@npm:1.65.2":
-  version: 1.65.2
-  resolution: "playwright-core@npm:1.65.2"
+"playwright-core@npm:1.64.1":
+  version: 1.64.1
+  resolution: "playwright-core@npm:1.64.1"
   bin:
     playwright-core: cli.js
-  checksum: 10/e48bdde4e248473231283b530ab90e95fd671e6e63a71676d73ec686aa92d9760ba21381beb84548079c264d836863f3a047df8d9604e716ba8f819a24f45b56
+  checksum: 10/4a173590bc784d8d5bfe2cace53ccc31316dac11475660b59cea24a2e833875d87183d41a957a20355301ac2b339a17940faaf0b42217156fa9c0c3cfdd4633c
   languageName: node
   linkType: hard
 
@@ -5455,14 +5442,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright@npm:1.65.2":
-  version: 1.65.2
-  resolution: "playwright@npm:1.65.2"
+"playwright@npm:1.64.1":
+  version: 1.64.1
+  resolution: "playwright@npm:1.64.1"
   dependencies:
-    playwright-core: "npm:1.65.2"
+    playwright-core: "npm:1.64.1"
   bin:
     playwright: cli.js
-  checksum: 10/b688daed233962af11b5f722f715330bb4db52cdfc6d9f5f760ce5614ca5adc0fa2663a4f122e3878859711d27cd59da51210907486f6c9db81379ec2eed3b8f
+  checksum: 10/1096fa91e433f84c8677433a26052aa4f269bf0811aa793fe667d7053feb1c2852e9f10f9f0cced77fa2678f8580ed47192f29adbc9c027efa5ba87b38e23e50
   languageName: node
   linkType: hard
 
@@ -6406,7 +6393,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar-stream@npm:3.1.7, tar-stream@npm:^3.0.0":
+"tar-stream@npm:3.1.7":
   version: 3.1.7
   resolution: "tar-stream@npm:3.1.7"
   dependencies:
@@ -6417,7 +6404,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar-stream@npm:^3.3.0":
+"tar-stream@npm:^3.0.0, tar-stream@npm:^3.3.0":
   version: 3.3.0
   resolution: "tar-stream@npm:3.3.0"
   dependencies:
@@ -6639,7 +6626,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript-eslint@npm:^8.72.1, typescript-eslint@npm:^8.74.0":
+"typescript-eslint@npm:^8.74.0":
   version: 8.74.0
   resolution: "typescript-eslint@npm:8.74.0"
   dependencies:
@@ -6819,7 +6806,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webdriverio@npm:^9.32.0":
+"webdriverio@npm:^9.33.1":
   version: 9.33.1
   resolution: "webdriverio@npm:9.33.1"
   dependencies:
