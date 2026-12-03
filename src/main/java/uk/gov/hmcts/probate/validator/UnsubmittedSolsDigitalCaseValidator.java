@@ -1,6 +1,7 @@
 package uk.gov.hmcts.probate.validator;
 
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 import uk.gov.hmcts.probate.exception.BusinessValidationException;
 import uk.gov.hmcts.probate.model.ApplicationType;
@@ -17,13 +18,13 @@ import static uk.gov.hmcts.probate.model.Constants.CHANNEL_CHOICE_PAPERFORM;
 public class UnsubmittedSolsDigitalCaseValidator {
 
     protected static final String ALREADY_SUBMITTED_USER_MESSAGE =
-            "Cannot use \"Payment Successful\" event as application has already been submitted. " +
-            "Use \"Reactivate dormant case\" event.";
+            "Cannot use \"Payment Successful\" event as application has already been submitted. "
+            + "Use \"Reactivate dormant case\" event.";
 
     protected static final String NOT_SOLS_DIGITAL_USER_MESSAGE =
-            "This case is not a digital solicitor application so this \"Payment Successful\" event is inappropriate." +
-            "This case may be inappropriately in the \"Dormant\" state - if necessary raise an incident with the " +
-            "probate technical team to investigate further";
+            "This case is not a digital solicitor application so this \"Payment Successful\" event is inappropriate. "
+            + "This case may be inappropriately in the \"Dormant\" state - if necessary raise an incident with the "
+            + "probate technical team to investigate further";
 
     public Boolean validate(CallbackRequest callbackRequest) {
 
@@ -34,7 +35,7 @@ public class UnsubmittedSolsDigitalCaseValidator {
         final CaseData data = details.getData();
         final String submittedDate = data.getApplicationSubmittedDate();
 
-        if (submittedDate != null) {
+        if (StringUtils.isNotBlank(submittedDate)) {
             final String errMsg = String.format(
                     "Case %d (%s) cannot use solicitor payment success event as applicationSubmissionDate: [%s]",
                     id,
@@ -50,6 +51,10 @@ public class UnsubmittedSolsDigitalCaseValidator {
         final boolean isSols = switch (type) {
             case SOLICITOR -> true;
             case PERSONAL -> false;
+            default -> {
+                log.warn("Case {} has unexpected value for application type [{}]", id, type);
+                yield false;
+            }
         };
 
         final boolean isDigital = switch (channel) {
@@ -69,7 +74,8 @@ public class UnsubmittedSolsDigitalCaseValidator {
             return true;
         }
 
-        final String errMsg = String.format("Case %d cannot use solicitor payment success event as one of isSols[%s] or isDigital[%s] is false",
+        final String errMsg = String.format(
+                "Case %d cannot use solicitor payment success event as one of isSols[%s] or isDigital[%s] is false",
                 id,
                 isSols,
                 isDigital);
