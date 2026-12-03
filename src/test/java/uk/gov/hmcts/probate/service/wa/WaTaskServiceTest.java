@@ -23,6 +23,7 @@ import uk.gov.hmcts.probate.model.ccd.raw.request.CaseDetails;
 import uk.gov.hmcts.probate.model.ccd.raw.response.ResponseCaseData;
 import uk.gov.hmcts.probate.model.wa.TaskData;
 import uk.gov.hmcts.probate.model.wa.TaskTypes;
+import uk.gov.hmcts.probate.model.wa.UserTask;
 import uk.gov.hmcts.probate.security.SecurityDTO;
 import uk.gov.hmcts.probate.security.SecurityUtils;
 import uk.gov.hmcts.probate.service.ccd.CcdClientApi;
@@ -146,7 +147,7 @@ class WaTaskServiceTest {
     }
 
     @Test
-    void shouldReturnTrueWhenHandOffReasonsHaveChanged() {
+    void shouldReturnTrueWhenCaseNotHandedOffToLegacySiteAndCompleteTaskIsTrue() {
         when(callbackRequest.getCaseDetails())
                 .thenReturn(caseDetails);
 
@@ -156,11 +157,11 @@ class WaTaskServiceTest {
                                 generateHandOffReasonCollection(
                                         Set.of(FOREIGN_DOMICILE))
                         ).build());
-        TaskData task = new TaskData();
-        task.setType("ExamineDeBonisNon");
 
-        when(taskUtils.getTaskData(CLIENT_CONTEXT))
-                .thenReturn(Optional.of(task));
+        when(taskUtils.getUserTaskData(CLIENT_CONTEXT))
+                .thenReturn(Optional.of(UserTask.builder()
+                        .completeTask(true)
+                        .build()));
 
         BiPredicate<CallbackRequest, String> predicate =
                 waTaskService.getHandOffPredicate();
@@ -182,11 +183,10 @@ class WaTaskServiceTest {
                                         Set.of(DOUBLE_PROBATE))
                         ).build());
 
-        TaskData task = new TaskData();
-        task.setType("ExamineDoubleProbate");
-
-        when(taskUtils.getTaskData(CLIENT_CONTEXT))
-                .thenReturn(Optional.of(task));
+        when(taskUtils.getUserTaskData(CLIENT_CONTEXT))
+                .thenReturn(Optional.of(UserTask.builder()
+                        .taskData(TaskData.builder().type("ExamineDoubleProbate").build())
+                        .build()));
 
         BiPredicate<CallbackRequest, String> predicate =
                 waTaskService.getHandOffPredicate();
@@ -196,24 +196,43 @@ class WaTaskServiceTest {
     }
 
     @Test
-    void shouldReturnTrueWhenNoHandOffReasonsPresent() {
+    void shouldReturnTrueWhenCaseNotHandedOffToLegacySiteAndNoUserTask() {
         when(callbackRequest.getCaseDetails())
                 .thenReturn(caseDetails);
 
         when(caseDetails.getData())
                 .thenReturn(CaseData.builder()
                         .build());
-        TaskData task = new TaskData();
-        task.setType("ExamineDoubleProbate");
 
-        when(taskUtils.getTaskData(CLIENT_CONTEXT))
-                .thenReturn(Optional.of(task));
+        when(taskUtils.getUserTaskData(CLIENT_CONTEXT))
+                .thenReturn(Optional.empty());
 
         BiPredicate<CallbackRequest, String> predicate =
                 waTaskService.getHandOffPredicate();
 
         assertThat(predicate.test(callbackRequest, CLIENT_CONTEXT))
                 .isTrue();
+    }
+
+    @Test
+    void shouldReturnFalseWhenCaseNotHandedOffToLegacySiteAndCompleteTaskIsFalse() {
+        when(callbackRequest.getCaseDetails())
+                .thenReturn(caseDetails);
+
+        when(caseDetails.getData())
+                .thenReturn(CaseData.builder()
+                        .build());
+
+        when(taskUtils.getUserTaskData(CLIENT_CONTEXT))
+                .thenReturn(Optional.of(UserTask.builder()
+                        .completeTask(false)
+                        .build()));
+
+        BiPredicate<CallbackRequest, String> predicate =
+                waTaskService.getHandOffPredicate();
+
+        assertThat(predicate.test(callbackRequest, CLIENT_CONTEXT))
+                .isFalse();
     }
 
     @Test
@@ -248,11 +267,10 @@ class WaTaskServiceTest {
 
     @Test
     void shouldReturnFalseWhenTaskHandOffReasonRetained() {
-        TaskData task = new TaskData();
-        task.setType("ExamineLeadingFollowing Grants");
-
-        when(taskUtils.getTaskData(CLIENT_CONTEXT))
-                .thenReturn(Optional.of(task));
+        when(taskUtils.getUserTaskData(CLIENT_CONTEXT))
+                .thenReturn(Optional.of(UserTask.builder()
+                        .taskData(TaskData.builder().type("ExamineLeadingFollowing Grants").build())
+                        .build()));
 
         when(callbackRequest.getCaseDetails())
                 .thenReturn(caseDetails);
