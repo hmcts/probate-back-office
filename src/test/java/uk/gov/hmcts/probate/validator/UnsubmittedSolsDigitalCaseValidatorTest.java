@@ -77,7 +77,9 @@ class UnsubmittedSolsDigitalCaseValidatorTest {
                 () -> validator.validate(requestMock));
 
         assertAll(
-                () -> assertThat(actual.getUserMessage(), sameInstance(UnsubmittedSolsDigitalCaseValidator.ALREADY_SUBMITTED_USER_MESSAGE)),
+                () -> assertThat(
+                        actual.getUserMessage(),
+                        sameInstance(UnsubmittedSolsDigitalCaseValidator.ALREADY_SUBMITTED_USER_MESSAGE)),
                 () -> verify(dataMock).getApplicationSubmittedDate());
     }
 
@@ -109,7 +111,9 @@ class UnsubmittedSolsDigitalCaseValidatorTest {
                 () -> validator.validate(requestMock));
 
         assertAll(
-                () -> assertThat(actual.getUserMessage(), sameInstance(UnsubmittedSolsDigitalCaseValidator.NOT_SOLS_DIGITAL_USER_MESSAGE)),
+                () -> assertThat(
+                        actual.getUserMessage(),
+                        sameInstance(UnsubmittedSolsDigitalCaseValidator.NOT_SOLS_DIGITAL_USER_MESSAGE)),
                 () -> verify(dataMock).getApplicationSubmittedDate());
     }
 
@@ -141,7 +145,9 @@ class UnsubmittedSolsDigitalCaseValidatorTest {
                 () -> validator.validate(requestMock));
 
         assertAll(
-                () -> assertThat(actual.getUserMessage(), sameInstance(UnsubmittedSolsDigitalCaseValidator.NOT_SOLS_DIGITAL_USER_MESSAGE)),
+                () -> assertThat(
+                        actual.getUserMessage(),
+                        sameInstance(UnsubmittedSolsDigitalCaseValidator.NOT_SOLS_DIGITAL_USER_MESSAGE)),
                 () -> verify(dataMock).getApplicationSubmittedDate());
     }
 
@@ -175,7 +181,9 @@ class UnsubmittedSolsDigitalCaseValidatorTest {
                 () -> validator.validate(requestMock));
 
         assertAll(
-                () -> assertThat(actual.getUserMessage(), sameInstance(UnsubmittedSolsDigitalCaseValidator.NOT_SOLS_DIGITAL_USER_MESSAGE)),
+                () -> assertThat(
+                        actual.getUserMessage(),
+                        sameInstance(UnsubmittedSolsDigitalCaseValidator.NOT_SOLS_DIGITAL_USER_MESSAGE)),
                 () -> verify(dataMock).getApplicationSubmittedDate());
     }
 
