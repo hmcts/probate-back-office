@@ -56,7 +56,9 @@ public class CamundaTaskWaInitiationMinorityInterestTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(minorityInterestHandOffReason), false),
+                                handOffReasonListWithHandOffReason(minorityInterestHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(minorityInterestHandOffReason)),
                         List.of(examineMinorityInterestCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
@@ -188,7 +190,9 @@ public class CamundaTaskWaInitiationMinorityInterestTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(minorityInterestHandOffReason), false),
+                                handOffReasonListWithHandOffReason(minorityInterestHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(minorityInterestHandOffReason)),
                         List.of(examineMinorityInterestReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(

@@ -61,7 +61,9 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true,
-                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
                         List.of(examineTrustCorporationCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
@@ -101,7 +103,9 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "", true,
-                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), false),
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
                         List.of(examineTrustCorporationReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
@@ -333,7 +337,9 @@ public class CamundaTaskWaInitiationTrustCorporationTestProvider implements Argu
                         ATTACH_SCANNED_DOCS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true,
-                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason), true),
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(trustCorporationHandOffReason)),
                         List.of(examineTrustCorporationCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(

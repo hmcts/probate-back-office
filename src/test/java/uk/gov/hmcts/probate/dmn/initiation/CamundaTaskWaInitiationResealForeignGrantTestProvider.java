@@ -57,7 +57,9 @@ public class CamundaTaskWaInitiationResealForeignGrantTestProvider implements Ar
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(resealForeignGrantHandOffReason), false),
+                                handOffReasonListWithHandOffReason(resealForeignGrantHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(resealForeignGrantHandOffReason)),
                         List.of(examineResealForeignGrantReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
@@ -194,7 +196,9 @@ public class CamundaTaskWaInitiationResealForeignGrantTestProvider implements Ar
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(resealForeignGrantHandOffReason), false),
+                                handOffReasonListWithHandOffReason(resealForeignGrantHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(resealForeignGrantHandOffReason)),
                         List.of(examineResealForeignGrantCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(

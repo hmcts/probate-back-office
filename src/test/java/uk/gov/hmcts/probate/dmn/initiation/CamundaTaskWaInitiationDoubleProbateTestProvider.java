@@ -59,7 +59,8 @@ public class CamundaTaskWaInitiationDoubleProbateTestProvider implements Argumen
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(doubleProbateHandOffReason), false),
+                                handOffReasonListWithHandOffReason(doubleProbateHandOffReason), false,
+                                handOffReasonListWithHandOffReason(doubleProbateHandOffReason)),
                         List.of(examineDigitalCaseDoubleProbateReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
@@ -184,7 +185,8 @@ public class CamundaTaskWaInitiationDoubleProbateTestProvider implements Argumen
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(doubleProbateHandOffReason), false),
+                                handOffReasonListWithHandOffReason(doubleProbateHandOffReason), false,
+                                handOffReasonListWithHandOffReason(doubleProbateHandOffReason)),
                         List.of(examineDigitalCaseDoubleProbateCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(

@@ -57,7 +57,8 @@ public class CamundaTaskWaInitiationCodicilMisRecitalTestProvider implements Arg
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(codicilMisRecitalHandOffReason), false),
+                                handOffReasonListWithHandOffReason(codicilMisRecitalHandOffReason), false,
+                                handOffReasonListWithHandOffReason(codicilMisRecitalHandOffReason)),
                         List.of(examineCodicilMisRecitalReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
@@ -194,7 +195,8 @@ public class CamundaTaskWaInitiationCodicilMisRecitalTestProvider implements Arg
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(codicilMisRecitalHandOffReason), false),
+                                handOffReasonListWithHandOffReason(codicilMisRecitalHandOffReason), false,
+                                handOffReasonListWithHandOffReason(codicilMisRecitalHandOffReason)),
                         List.of(examineCodicilMisRecitalCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(

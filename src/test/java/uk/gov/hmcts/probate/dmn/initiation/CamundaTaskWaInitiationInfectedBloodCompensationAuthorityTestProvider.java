@@ -58,8 +58,9 @@ public class CamundaTaskWaInitiationInfectedBloodCompensationAuthorityTestProvid
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(
-                                        infectedBloodCompensationAuthorityHandOffReason), false),
+                                handOffReasonListWithHandOffReason(infectedBloodCompensationAuthorityHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(infectedBloodCompensationAuthorityHandOffReason)),
                         List.of(infectedBloodCompensationAuthorityHandOffsTaskAttributes)
                 ),
                 Arguments.of(
@@ -211,7 +212,8 @@ public class CamundaTaskWaInitiationInfectedBloodCompensationAuthorityTestProvid
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(infectedBloodCompensationAuthorityHandOffReason),
-                                false),
+                                false,
+                                handOffReasonListWithHandOffReason(infectedBloodCompensationAuthorityHandOffReason)),
                         List.of(examineInfectedBloodCompensationAuthorityReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(

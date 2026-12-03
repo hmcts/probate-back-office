@@ -58,7 +58,8 @@ public class CamundaTaskWaInitiationDeBonisNonTestProvider implements ArgumentsP
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(deBonisNonHandOffReason), false),
+                                handOffReasonListWithHandOffReason(deBonisNonHandOffReason), false,
+                                handOffReasonListWithHandOffReason(deBonisNonHandOffReason)),
                         List.of(examineDeBonisNonReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
@@ -195,7 +196,8 @@ public class CamundaTaskWaInitiationDeBonisNonTestProvider implements ArgumentsP
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(deBonisNonHandOffReason), false),
+                                handOffReasonListWithHandOffReason(deBonisNonHandOffReason), false,
+                                handOffReasonListWithHandOffReason(deBonisNonHandOffReason)),
                         List.of(examineDeBonisNonCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(

@@ -44,7 +44,8 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false),
+                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false,
+                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason)),
                         List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
@@ -282,7 +283,9 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         ATTACH_SCANNED_DOCS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), true),
+                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason)),
                         List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(

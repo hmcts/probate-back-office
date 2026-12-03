@@ -60,7 +60,9 @@ public class CamundaTaskWaInitiationLeadingOrFollowingGrantTestProvider implemen
                     HANDLE_EVIDENCE_EVENT,
                     READY_TO_ISSUE_STATE,
                     additionalData(false, "",true,
-                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
+                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason),
+                            false,
+                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason)),
                     List.of(examineDigitalCaseLeadingOrFollowingGrantsReadyToIssueHandOffsTaskAttributes)
             ),
             Arguments.of(
@@ -192,7 +194,9 @@ public class CamundaTaskWaInitiationLeadingOrFollowingGrantTestProvider implemen
                     HANDLE_EVIDENCE_EVENT,
                     CASE_PRINTED_STATE,
                     additionalData(false, "",true,
-                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason), false),
+                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason),
+                            false,
+                            handOffReasonListWithHandOffReason(leadingFollowingGrantsHandOffReason)),
                     List.of(examineDigitalCaseLeadingOrFollowingGrantsCasePrintedHandOffsTaskAttributes)
             ),
             Arguments.of(

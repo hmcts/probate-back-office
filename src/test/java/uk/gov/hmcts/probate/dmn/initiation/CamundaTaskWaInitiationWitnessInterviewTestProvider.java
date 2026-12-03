@@ -58,7 +58,9 @@ public class CamundaTaskWaInitiationWitnessInterviewTestProvider implements Argu
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(witnessInterviewHandOffReason), false),
+                                handOffReasonListWithHandOffReason(witnessInterviewHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(witnessInterviewHandOffReason)),
                         List.of(examineWitnessInterviewCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
@@ -195,7 +197,9 @@ public class CamundaTaskWaInitiationWitnessInterviewTestProvider implements Argu
                         "handleEvidence",
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(witnessInterviewHandOffReason), false),
+                                handOffReasonListWithHandOffReason(witnessInterviewHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(witnessInterviewHandOffReason)),
                         List.of(examineWitnessInterviewReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
