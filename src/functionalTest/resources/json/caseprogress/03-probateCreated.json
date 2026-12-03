@@ -24,7 +24,6 @@
     ],
     "security_classification": "PUBLIC",
     "case_data": {
-      "caseType": "gop",
       "otherExecutorExists": "No",
       "outsideUKGrantCopies": null,
       "applicationType": "Solicitor",

@@ -46,7 +46,7 @@
       "willAccessOriginal": "Yes",
       "willExists": "No",
       "solsWillType": "NoWill",
-      "solsApplicantRelationshipToDeceased": "Child",
+      "solsApplicantRelationshipToDeceased": null,
       "solsSpouseOrCivilRenouncing": null,
       "solsAdoptedEnglandOrWales": null,
       "solsMinorityInterest": null,
