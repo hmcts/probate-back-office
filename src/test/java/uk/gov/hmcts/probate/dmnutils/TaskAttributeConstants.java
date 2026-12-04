@@ -186,8 +186,6 @@ public class TaskAttributeConstants {
     public static final String DESCRIPTION_EXAMINE_DIGITAL_CASE_PROBATE_DEFAULT_VALUE =
             "[Amend Case Details](/cases/case-details/"
             + "${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForAwaitingDocumentation)  "
-            + "[Issue Grant](/cases/case-details/"
-            + "${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  "
             + "[Escalate to Registrar](/cases/case-details/"
             + "${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  "
             + "[Select For QA](/cases/case-details/"
@@ -195,7 +193,9 @@ public class TaskAttributeConstants {
             + "[SME Referral](/cases/case-details/"
             + "${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  "
             + "[Stop Case](/cases/case-details/"
-            + "${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)";
+            + "${[CASE_REFERENCE]}/trigger/boStopCaseForCasePrinted)  "
+            + "[Generate Grant Preview](/cases/case-details/"
+            + "${[CASE_REFERENCE]}/trigger/boGenerateGrantPreviewForExamining)";
     public static final String DESCRIPTION_EXAMINE_DIGITAL_CASE_PROBATE_READY_TO_ISSUE_VALUE =
             "[Amend Case Details](/cases/case-details/"
                     + "${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForReadyToIssue)  "
@@ -207,6 +207,19 @@ public class TaskAttributeConstants {
                     + "${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  "
                     + "[Stop Case](/cases/case-details/"
                     + "${[CASE_REFERENCE]}/trigger/boStopCaseForCaseMatchingForExamining)";
+    public static final String DESCRIPTION_EXAMINE_DIGITAL_CASE_PROBATE_CASE_MATCHING_ISSUE_GRANT_VALUE =
+            "[Amend Case Details](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForCaseMatchingIssueGrant)  "
+                    + "[Escalate to Registrar](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  "
+                    + "[Select For QA](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/boSelectForQA)  "
+                    + "[SME Referral](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  "
+                    + "[Stop Case](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/boStopCaseForCaseMatching)  "
+                    + "[Issue Grant](/cases/case-details/"
+                    + "${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)";
     public static final String DESCRIPTION_EXAMINE_OTHER_CASES =
             "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/boAmendCaseDetailsForReadyToIssue)  "
