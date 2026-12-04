@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="wa-configuration-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.33.1">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="wa-configuration-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.32.0">
   <decision id="wa-task-configuration-probate-grantofrepresentation" name="Task configuration DMN" camunda:historyTimeToLive="P90D">
     <decisionTable id="DecisionTable_14cx079" hitPolicy="RULE ORDER">
       <input id="InputClause_1gxyo7f" label="CCD Case Data" camunda:inputVariable="caseData">
@@ -51,7 +51,7 @@
           <text>"applications"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0x0ofpm">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_14darf3">
@@ -68,7 +68,7 @@
           <text>"Probate"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1bv2xzf">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1evyc9n">
@@ -119,7 +119,7 @@
           <text>"CTSC"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0y8wh5m">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_140oil7">
@@ -170,7 +170,7 @@
           <text>now()</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0i31201">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1nevyol">
@@ -187,7 +187,7 @@
           <text>"https://www.gov.uk/bank-holidays/england-and-wales.json, https://raw.githubusercontent.com/hmcts/probate-back-office/master/src/main/resources/privilege-calendar.json"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0coo8a0">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_0oco872">
@@ -204,7 +204,7 @@
           <text>10</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1dv19ap">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_14fm6k6">
@@ -221,7 +221,7 @@
           <text>"dueDate"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1rmi44m">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1dkymz1">
@@ -238,7 +238,7 @@
           <text>"SATURDAY,SUNDAY"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1w6pn13">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_10l9zjb">
@@ -255,7 +255,7 @@
           <text>"16:00"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1mz9vju">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_0bub45n">
@@ -272,7 +272,7 @@
           <text>"applications"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1ltmxmg">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1t4beq9">
@@ -289,7 +289,7 @@
           <text>"[Resolve Stop](/cases/case-details/${[CASE_REFERENCE]}/trigger/boResolveStop)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1gkjtwk">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1lme0zm">
@@ -324,7 +324,7 @@ else ""</text>
           <text>"decision_making_work"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0onll21">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1c3b517">
@@ -341,7 +341,7 @@ else ""</text>
           <text>"[Handle Supplementary Evidence](/cases/case-details/${[CASE_REFERENCE]}/trigger/handleEvidence)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_16j2don">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_0l0kpxr">
@@ -358,7 +358,7 @@ else ""</text>
           <text>"decision_making_work"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1nsgn4n">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1f8139o">
@@ -375,7 +375,7 @@ else ""</text>
           <text>"[Registrar's Decision](/cases/case-details/${[CASE_REFERENCE]}/trigger/registrarsDecision)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_07vjgem">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_07fgwab">
@@ -392,7 +392,7 @@ else ""</text>
           <text>"[Resolve SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/resolveCWEscalation)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1pi1fxq">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_03jlzl7">
@@ -427,7 +427,7 @@ else ""</text>
           <text>"[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForRegistrarEscalations)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_17c3jqb">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_17udohq">
@@ -462,7 +462,7 @@ else ""</text>
           <text>"LEGAL_OPERATIONS"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1chheoi">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_0oszg0f">
@@ -479,7 +479,7 @@ else ""</text>
           <text>"[Send Redec Notification](/cases/case-details/${[CASE_REFERENCE]}/trigger/boNotifyRedeclarationSOT)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_11pd5my">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_0m1ayyu">
@@ -532,7 +532,7 @@ else ""</text>
           <text>"stopped_applications"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1gqf42d">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_0u38581">
@@ -549,7 +549,7 @@ else ""</text>
           <text>"[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Resolve stop](/cases/case-details/${[CASE_REFERENCE]}/trigger/boResolveStop)  [Handle supplementary evidence](/cases/case-details/${[CASE_REFERENCE]}/trigger/handleEvidence)  [Request for Information](/cases/case-details/${[CASE_REFERENCE]}/trigger/boRequestInfoForCaseStopped)  [Assemble letter](/cases/case-details/${[CASE_REFERENCE]}/trigger/assembleLetter)  [Redeclaration Legal Statement](/cases/case-details/${[CASE_REFERENCE]}/trigger/boRedeclarationSoTForCaseStopped)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0bxkxty">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_0zqbu1l">
@@ -566,7 +566,7 @@ else ""</text>
           <text>"[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Fail QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boFailQA)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCaseMatching)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_09w92ar">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1yoo1oc">
@@ -583,7 +583,7 @@ else ""</text>
           <text>"review_case"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1r3g9x7">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_0x4dox5">
@@ -600,7 +600,7 @@ else ""</text>
           <text>"[Redeclaration complete](/cases/case-details/${[CASE_REFERENCE]}/trigger/boRedeclarationComplete) [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_09wcfgr">
-          <text>true</text>
+          <text></text>
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1pkcx3p">
