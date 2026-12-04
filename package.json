@@ -102,17 +102,17 @@
     "require-directory": "^2.1.1"
   },
   "devDependencies": {
-    "@hmcts/playwright-common": "1.1.7",
+    "@hmcts/playwright-common": "1.1.8",
     "@playwright/test": "1.64.1",
-    "@types/node": "^24.19.2",
-    "axios": "^1.21.0",
+    "@types/node": "^24.19.4",
+    "axios": "^1.22.0",
     "chai": "^4.5.0",
     "chai-http": "^4.4.0",
     "chai-string": "^1.6.0",
     "date-fns": "^2.21.3",
     "dotenv": "^17.4.2",
-    "eslint": "^10.13.0",
-    "eslint-plugin-playwright": "^2.12.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-playwright": "^2.12.2",
     "husky": "^8.0.3",
     "istanbul": "^0.4.5",
     "mocha": "^11.8.0",
@@ -131,8 +131,8 @@
     "sinon-chai": "^3.7.0",
     "supertest": "^7.0.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.72.1",
-    "webdriverio": "^9.32.0",
+    "typescript-eslint": "^8.74.0",
+    "webdriverio": "^9.33.1",
     "when": "^3.7.8",
     "yaml": "^2.9.1"
   },
@@ -142,6 +142,7 @@
     "playwright-core": "1.64.1"
   },
   "resolutions": {
+    "cross-spawn": "^7.1.0",
     "diff": "^9.0.0",
     "flatted": "^3.4.2",
     "get-uri": "^6.0.5",
