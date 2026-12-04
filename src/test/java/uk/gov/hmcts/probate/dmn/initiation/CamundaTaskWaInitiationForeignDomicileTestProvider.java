@@ -14,6 +14,7 @@ import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTes
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.handOffReasonListWithHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.invalidHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.foreignDomicileHandOffReason;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CREATE_CHANGE_STATE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.HANDLE_EVIDENCE_EVENT;
@@ -30,10 +31,11 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
 
     @Override
     public Stream<? extends Arguments> provideArguments(ExtensionContext context) throws Exception {
-        Map<String,Object> examineForeignDomicileCasePrintedTaskAttributes = Map.of(
+
+        Map<String,Object> examineForeignDomicileCasePrintedHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_FOREIGN_DOMICILE_CASE_PRINTED,
                 "name", EXAMINE_FOREIGN_DOMICILE_TASK_TYPE_NAME,
-                "processCategories", "case progression,casePrintedHandOffs"
+                "processCategories", "case progression,handOffs,examineForeignDomicileCasePrinted"
         );
 
         return Stream.of(
@@ -42,8 +44,9 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false),
-                        List.of(examineForeignDomicileCasePrintedTaskAttributes)
+                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false,
+                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason)),
+                        List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -83,7 +86,7 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false),
-                        List.of(examineForeignDomicileCasePrintedTaskAttributes)
+                        List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         BO_RESOLVE_STOP_EVENT,
@@ -117,7 +120,7 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false),
-                        List.of(examineForeignDomicileCasePrintedTaskAttributes)
+                        List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         RESOLVE_SME_REFERRAL_EVENT,
@@ -145,7 +148,7 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false),
-                        List.of(examineForeignDomicileCasePrintedTaskAttributes)
+                        List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         CREATE_CHANGE_STATE_EVENT,
@@ -179,7 +182,7 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false),
-                        List.of(examineForeignDomicileCasePrintedTaskAttributes)
+                        List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         CREATE_CASE_FROM_BULK_SCAN_EVENT,
@@ -213,7 +216,7 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false),
-                        List.of(examineForeignDomicileCasePrintedTaskAttributes)
+                        List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
@@ -247,7 +250,7 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false),
-                        List.of(examineForeignDomicileCasePrintedTaskAttributes)
+                        List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         APPLY_FOR_GRANT_PAPER_APPLICATION_MAN_EVENT,
@@ -280,8 +283,10 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         ATTACH_SCANNED_DOCS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), true),
-                        List.of(examineForeignDomicileCasePrintedTaskAttributes)
+                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason)),
+                        List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         ATTACH_SCANNED_DOCS_EVENT,
@@ -316,6 +321,14 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         CASE_PRINTED_STATE,
                         additionalDataNoHandOffList(),
                         emptyList()
+                ),
+                Arguments.of(
+                        BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "",true,
+                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false,
+                                handOffReasonListWithHandOffReason(foreignDomicileHandOffReason)),
+                        List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 )
         );
     }

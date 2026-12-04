@@ -14,6 +14,7 @@ import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTes
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.handOffReasonListWithHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.invalidHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.literaryEstateHandOffReason;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_READY_TO_ISSUE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CREATE_CHANGE_STATE_EVENT;
@@ -33,28 +34,22 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
     @Override
     public Stream<? extends Arguments> provideArguments(ExtensionContext context) {
 
-        Map<String,Object> examineLiteraryEstateCasePrintedTaskAttributes = Map.of(
+        Map<String,Object> examineLiteraryEstateCasePrintedHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_LITERARY_ESTATE_CASE_PRINTED,
                 "name", EXAMINE_LITERARY_ESTATE_TASK_TYPE_NAME,
-                "processCategories", "case progression,casePrintedHandOffs"
-        );
-
-        Map<String,Object> examineLiteraryEstateTaskAttributes = Map.of(
-                "taskId", EXAMINE_LITERARY_ESTATE,
-                "name", EXAMINE_LITERARY_ESTATE_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineLiteraryEstateCasePrinted"
         );
 
         Map<String,Object> examineLiteraryEstateCaseMatchingIssueGrantTaskAttributes = Map.of(
                 "taskId", EXAMINE_LITERARY_ESTATE_CHANGE_STATE,
                 "name", EXAMINE_LITERARY_ESTATE_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineLiteraryEstate"
         );
 
         Map<String,Object> examineLiteraryEstateReadyToIssueHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_LITERARY_ESTATE,
                 "name", EXAMINE_LITERARY_ESTATE_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineLiteraryEstate"
         );
 
         return Stream.of(
@@ -62,8 +57,10 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false),
-                        List.of(examineLiteraryEstateCasePrintedTaskAttributes)
+                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason)),
+                        List.of(examineLiteraryEstateCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -102,7 +99,7 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false),
-                        List.of(examineLiteraryEstateCasePrintedTaskAttributes)
+                        List.of(examineLiteraryEstateCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         BO_RESOLVE_STOP_EVENT,
@@ -135,7 +132,7 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false),
-                        List.of(examineLiteraryEstateCasePrintedTaskAttributes)
+                        List.of(examineLiteraryEstateCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         RESOLVE_SME_REFERRAL_EVENT,
@@ -162,7 +159,7 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false),
-                        List.of(examineLiteraryEstateCasePrintedTaskAttributes)
+                        List.of(examineLiteraryEstateCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         CREATE_CHANGE_STATE_EVENT,
@@ -194,8 +191,9 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false),
-                        List.of(examineLiteraryEstateTaskAttributes)
+                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false,
+                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason)),
+                        List.of(examineLiteraryEstateReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -234,7 +232,7 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false),
-                        List.of(examineLiteraryEstateTaskAttributes)
+                        List.of(examineLiteraryEstateReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         BO_RESOLVE_STOP_EVENT,
@@ -267,7 +265,7 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false),
-                        List.of(examineLiteraryEstateTaskAttributes)
+                        List.of(examineLiteraryEstateReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         RESOLVE_SME_REFERRAL_EVENT,
@@ -294,7 +292,7 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false),
-                        List.of(examineLiteraryEstateTaskAttributes)
+                        List.of(examineLiteraryEstateReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         CREATE_CHANGE_STATE_EVENT,
@@ -364,6 +362,14 @@ public class CamundaTaskWaInitiationLiteraryEstateTestProvider implements Argume
                         additionalData(false, "",true,
                                 emptyList(), false),
                         emptyList()
+                ),
+                Arguments.of(
+                        BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "",true,
+                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason), false,
+                                handOffReasonListWithHandOffReason(literaryEstateHandOffReason)),
+                        List.of(examineLiteraryEstateCasePrintedHandOffsTaskAttributes)
                 )
         );
     }

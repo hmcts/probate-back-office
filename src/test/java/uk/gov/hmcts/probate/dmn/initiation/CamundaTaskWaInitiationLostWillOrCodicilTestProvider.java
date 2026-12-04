@@ -15,6 +15,7 @@ import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTes
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.handOffReasonListWithHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.invalidHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.lostWillOrCodicilHandOffReason;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_READY_TO_ISSUE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_PRINTED_STATE;
@@ -33,28 +34,22 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
     @Override
     public Stream<? extends Arguments> provideArguments(ExtensionContext context) {
 
-        Map<String,Object> lostWillOrCodicilTaskAttributes = Map.of(
+        Map<String,Object> lostWillOrCodicilHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_LOST_WILL_CASE_PRINTED,
                 "name", EXAMINE_LOST_WILL_OR_CODICIL_TASK_TYPE_NAME,
-                "processCategories", "case progression,casePrintedHandOffs"
-        );
-
-        Map<String,Object> examineLostWillOrCodicilTaskAttributes = Map.of(
-                "taskId", EXAMINE_LOST_WILL,
-                "name", EXAMINE_LOST_WILL_OR_CODICIL_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineLostWillCasePrinted"
         );
 
         Map<String,Object> examineLostWillOrCodicilCaseMatchingIssueGrantTaskAttributes = Map.of(
                 "taskId", EXAMINE_LOST_WILL_OR_CODICIL_CHANGE_STATE,
                 "name", EXAMINE_LOST_WILL_OR_CODICIL_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineLostWill"
         );
 
         Map<String,Object> examineLostWillOrCodicilReadyToIssueHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_LOST_WILL,
                 "name", EXAMINE_LOST_WILL_OR_CODICIL_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examineLostWill"
         );
 
         return Stream.of(
@@ -63,8 +58,9 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason),
-                                false),
-                        List.of(lostWillOrCodicilTaskAttributes)
+                                false,
+                                handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason)),
+                        List.of(lostWillOrCodicilHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -106,7 +102,7 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason),
                                 false),
-                        List.of(lostWillOrCodicilTaskAttributes)
+                        List.of(lostWillOrCodicilHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         BO_RESOLVE_STOP_EVENT,
@@ -142,7 +138,7 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason),
                                 false),
-                        List.of(lostWillOrCodicilTaskAttributes)
+                        List.of(lostWillOrCodicilHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         RESOLVE_SME_REFERRAL_EVENT,
@@ -172,7 +168,7 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason),
                                 false),
-                        List.of(lostWillOrCodicilTaskAttributes)
+                        List.of(lostWillOrCodicilHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         CREATE_CHANGE_STATE_EVENT,
@@ -206,8 +202,10 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason), false),
-                        List.of(examineLostWillOrCodicilTaskAttributes)
+                                handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason)),
+                        List.of(examineLostWillOrCodicilReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -246,7 +244,7 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason), false),
-                        List.of(examineLostWillOrCodicilTaskAttributes)
+                        List.of(examineLostWillOrCodicilReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         BO_RESOLVE_STOP_EVENT,
@@ -279,7 +277,7 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason), false),
-                        List.of(examineLostWillOrCodicilTaskAttributes)
+                        List.of(examineLostWillOrCodicilReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         RESOLVE_SME_REFERRAL_EVENT,
@@ -306,7 +304,7 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason), false),
-                        List.of(examineLostWillOrCodicilTaskAttributes)
+                        List.of(examineLostWillOrCodicilReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         CREATE_CHANGE_STATE_EVENT,
@@ -376,6 +374,15 @@ public class CamundaTaskWaInitiationLostWillOrCodicilTestProvider implements Arg
                         additionalData(false, "",true,
                                 emptyList(), false),
                         emptyList()
+                ),
+                Arguments.of(
+                        BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "",true,
+                                handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(lostWillOrCodicilHandOffReason)),
+                        List.of(lostWillOrCodicilHandOffsTaskAttributes)
                 )
         );
     }
