@@ -5,18 +5,7 @@ __metadata:
   version: 10
   cacheKey: 10
 
-"@axe-core/playwright@npm:4.14.0":
-  version: 4.14.0
-  resolution: "@axe-core/playwright@npm:4.14.0"
-  dependencies:
-    axe-core: "npm:~4.14.0"
-  peerDependencies:
-    playwright-core: ">= 1.0.0"
-  checksum: 10/ee72bd4a961758b069e444d8fbf944a3deb9721d758cf720399b46af8196262d8fbf496e3bc410bf5b66f718376d6ffbe9167ea7487426071c653c63620da7f6
-  languageName: node
-  linkType: hard
-
-"@axe-core/playwright@npm:^4.11.0":
+"@axe-core/playwright@npm:4.14.1, @axe-core/playwright@npm:^4.11.0":
   version: 4.14.1
   resolution: "@axe-core/playwright@npm:4.14.1"
   dependencies:
@@ -617,14 +606,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@playwright/test@npm:1.64.1":
-  version: 1.64.1
-  resolution: "@playwright/test@npm:1.64.1"
+"@playwright/test@npm:1.65.2":
+  version: 1.65.2
+  resolution: "@playwright/test@npm:1.65.2"
   dependencies:
-    playwright: "npm:1.64.1"
+    playwright: "npm:1.65.2"
   bin:
     playwright: cli.js
-  checksum: 10/589855c5fbc9ebbfb072e77e4b24a646f302ca9823d56ac3ff08a8e4ecf7ee13a390fe19236f4f9737e9a736194324f244f90c409a10edeb480c5f99ce77d10e
+  checksum: 10/11cdf6ae4068d5be0261ac5a685d25a6a2e9132768309169685738803da9daae5211dee0abb54a98454283fa5502e33f193378f02033d1a41dcbc29ad57e5445
   languageName: node
   linkType: hard
 
@@ -1196,10 +1185,10 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "BackOffice@workspace:."
   dependencies:
-    "@axe-core/playwright": "npm:4.14.0"
+    "@axe-core/playwright": "npm:4.14.1"
     "@date-fns/upgrade": "npm:^1.0.3"
     "@hmcts/playwright-common": "npm:1.1.8"
-    "@playwright/test": "npm:1.64.1"
+    "@playwright/test": "npm:1.65.2"
     "@types/node": "npm:^24.19.4"
     axios: "npm:^1.22.0"
     chai: "npm:^4.5.0"
@@ -1513,7 +1502,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axe-core@npm:^4.11.1, axe-core@npm:~4.14.0, axe-core@npm:~4.14.1":
+"axe-core@npm:^4.11.1, axe-core@npm:~4.14.1":
   version: 4.14.1
   resolution: "axe-core@npm:4.14.1"
   checksum: 10/45c81d29170809bf48b0b34061f6f12bad27872695d3cbf83aacf7fe7d0d6c997214dff9c063c5e1ddc76e2de544da749eba518bc4c17494e79c56e93571888c
@@ -3224,9 +3213,9 @@ __metadata:
   linkType: hard
 
 "flatted@npm:^3.4.2":
-  version: 3.5.1
-  resolution: "flatted@npm:3.5.1"
-  checksum: 10/a2bead23aa0eb55da016e8bd1fec5a5ea0c1ac225c9a53a62faa161ade89976aee0244325dc3605dcd00c3a9e497c666c3f13714904e4de28feb9947a83550de
+  version: 3.6.1
+  resolution: "flatted@npm:3.6.1"
+  checksum: 10/c3985a7dca7481b35533c2d76c78f21d2e79a5fa453b54af0511cd01bbf135adbc5a660952529fc5b4b18150cea8e3fd03124c6ba169c415d93780c7940d2a95
   languageName: node
   linkType: hard
 
@@ -5417,12 +5406,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright-core@npm:1.64.1":
-  version: 1.64.1
-  resolution: "playwright-core@npm:1.64.1"
+"playwright-core@npm:1.65.2":
+  version: 1.65.2
+  resolution: "playwright-core@npm:1.65.2"
   bin:
     playwright-core: cli.js
-  checksum: 10/4a173590bc784d8d5bfe2cace53ccc31316dac11475660b59cea24a2e833875d87183d41a957a20355301ac2b339a17940faaf0b42217156fa9c0c3cfdd4633c
+  checksum: 10/e48bdde4e248473231283b530ab90e95fd671e6e63a71676d73ec686aa92d9760ba21381beb84548079c264d836863f3a047df8d9604e716ba8f819a24f45b56
   languageName: node
   linkType: hard
 
@@ -5442,14 +5431,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright@npm:1.64.1":
-  version: 1.64.1
-  resolution: "playwright@npm:1.64.1"
+"playwright@npm:1.65.2":
+  version: 1.65.2
+  resolution: "playwright@npm:1.65.2"
   dependencies:
-    playwright-core: "npm:1.64.1"
+    playwright-core: "npm:1.65.2"
   bin:
     playwright: cli.js
-  checksum: 10/1096fa91e433f84c8677433a26052aa4f269bf0811aa793fe667d7053feb1c2852e9f10f9f0cced77fa2678f8580ed47192f29adbc9c027efa5ba87b38e23e50
+  checksum: 10/b688daed233962af11b5f722f715330bb4db52cdfc6d9f5f760ce5614ca5adc0fa2663a4f122e3878859711d27cd59da51210907486f6c9db81379ec2eed3b8f
   languageName: node
   linkType: hard
 
@@ -5948,9 +5937,9 @@ __metadata:
   linkType: hard
 
 "serialize-javascript@npm:^7.1.2":
-  version: 7.1.4
-  resolution: "serialize-javascript@npm:7.1.4"
-  checksum: 10/d6f5963177cdf6c8684197bd996130c3296c77a5b1d49647f8e96b02d93b9f6fd15f2c4ff8bdc5890cb8c7f731b0c792e34ec512b72b4af2a459b1b6da3e40af
+  version: 7.1.5
+  resolution: "serialize-javascript@npm:7.1.5"
+  checksum: 10/c5e0cbecfa5ca1f39d73ff8ab756dfc038cbcc852bf78667564883003bffd16b1d034637a8ee3aed3e8d5aa56cae55ee0a52d95eb427adb8fea104c1f6638fd1
   languageName: node
   linkType: hard
 
