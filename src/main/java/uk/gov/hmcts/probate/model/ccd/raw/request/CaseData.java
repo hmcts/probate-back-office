@@ -672,6 +672,7 @@ public class CaseData extends CaseDataParent {
 
     private final String reviewFinalWillSwitch;
 
+    private String primaryApplicantAdoptedIn;
     // @Getter(lazy = true)
     // private final String reissueDateFormatted = convertDate(reissueDate);
 
@@ -820,6 +821,10 @@ public class CaseData extends CaseDataParent {
 
     public void clearSolsDeceasedAliasNamesList() {
         getSolsDeceasedAliasNamesList().clear();
+    }
+
+    public void clearPrimaryApplicantAdoptedIn() {
+        setPrimaryApplicantAdoptedIn(null);
     }
 
     /**
