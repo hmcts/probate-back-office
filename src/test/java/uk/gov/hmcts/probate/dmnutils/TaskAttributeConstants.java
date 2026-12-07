@@ -197,23 +197,21 @@ public class TaskAttributeConstants {
             + "[Generate Grant Preview](/cases/case-details/"
             + "${[CASE_REFERENCE]}/trigger/boGenerateGrantPreviewForExamining)";
     public static final String DESCRIPTION_EXAMINE_DIGITAL_CASE_PROBATE_READY_TO_ISSUE_VALUE =
-            "[Amend Case Details](/cases/case-details/"
-                    + "${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForReadyToIssue)  "
-                    + "[Issue Grant](/cases/case-details/"
-                    + "${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  "
-                    + "[Escalate to Registrar](/cases/case-details/"
-                    + "${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  "
-                    + "[SME Referral](/cases/case-details/"
-                    + "${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  "
-                    + "[Stop Case](/cases/case-details/"
-                    + "${[CASE_REFERENCE]}/trigger/boStopCaseForCaseMatchingForExamining)";
+            "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boAmendCaseDetailsForReadyToIssue)  "
+                    + "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boEscalateToRegistrar)  "
+                    + "[SME Referral](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/moveToCWEscalation)  "
+                    + "[Stop Case](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boStopCaseForCaseMatchingForExamining)  "
+                    + "[Find Matches (Issue Grant)](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boFindMatchesNoQA)";
     public static final String DESCRIPTION_EXAMINE_DIGITAL_CASE_PROBATE_CASE_MATCHING_ISSUE_GRANT_VALUE =
             "[Amend Case Details](/cases/case-details/"
                     + "${[CASE_REFERENCE]}/trigger/boAmendCaseDetailsForCaseMatchingIssueGrant)  "
                     + "[Escalate to Registrar](/cases/case-details/"
                     + "${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  "
-                    + "[Select For QA](/cases/case-details/"
-                    + "${[CASE_REFERENCE]}/trigger/boSelectForQA)  "
                     + "[SME Referral](/cases/case-details/"
                     + "${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  "
                     + "[Stop Case](/cases/case-details/"
@@ -223,14 +221,14 @@ public class TaskAttributeConstants {
     public static final String DESCRIPTION_EXAMINE_OTHER_CASES =
             "[Amend Case Details](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/boAmendCaseDetailsForReadyToIssue)  "
-                    + "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/boIssueGrantForCaseMatching)  "
                     + "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/boEscalateToRegistrar)  "
                     + "[SME Referral](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/moveToCWEscalation)  "
                     + "[Stop Case](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/boStopCaseForCaseMatchingForExamining)";
+                    + "/trigger/boStopCaseForCaseMatchingForExamining)  "
+                    + "[Find Matches (Issue Grant)](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boFindMatchesNoQA)";
     public static final String DESCRIPTION_BO_RESOLVE_STOP =
             "[Resolve Stop](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/boResolveStop)";
