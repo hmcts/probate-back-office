@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="wa-initiation-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.32.0">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="wa-initiation-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.51.1">
   <decision id="wa-task-initiation-probate-grantofrepresentation" name="Task initiation DMN" camunda:historyTimeToLive="P90D">
     <decisionTable id="DecisionTable_0jtevuc" hitPolicy="COLLECT">
       <input id="Input_1" label="Event Id" camunda:inputVariable="eventId">
@@ -7557,6 +7557,53 @@ else false</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_10sy71g">
           <text>"case progression,handOffs,examineForeignWillCasePrinted"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1x5j13b">
+        <inputEntry id="UnaryTests_0v323r0">
+          <text>"serviceRequestPaymentSuccess"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19s6jot">
+          <text>"CasePrinted"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_080ah4w">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1jo5ie7">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0mb9198">
+          <text>"admonWill"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ic3y1t">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0qbreng">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1e9i8vh">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0jtyhd6">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_04f53j4">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0navryo">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0b8kter">
+          <text>"ExamineDigitalCaseAdmonWill"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1w1obp9">
+          <text>"Examine Digital Case - Admon Will"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1xwvler">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1itbpio">
+          <text>"case progression"</text>
         </outputEntry>
       </rule>
     </decisionTable>
