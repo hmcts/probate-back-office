@@ -368,7 +368,7 @@ public class CamundaTaskWaInitiationProbateTestProvider implements ArgumentsProv
                     additionalData(false, "gop", true,
                             handOffReasonListWithHandOffReason(invalidHandOffReason), false),
                     emptyList()
-            ),//m
+            ),
             Arguments.of(
                     BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
                     CASE_PRINTED_STATE,
