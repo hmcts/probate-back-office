@@ -10,6 +10,7 @@ import java.util.stream.Stream;
 
 import static java.util.Collections.emptyList;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.additionalData;
+import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.additionalDataEvidenceHandledBlank;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.handOffReasonListWithHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.invalidHandOffReason;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADMON_TASK_TYPE_NAME;
@@ -379,6 +380,13 @@ public class CamundaTaskWaInitiationAdmonTestProvider implements ArgumentsProvid
                     SERVICE_REQUEST_PAYMENT_SUCCESS,
                     CASE_PRINTED_STATE,
                     additionalData(false, "other", false,
+                            emptyList(), false),
+                    emptyList()
+            ),
+            Arguments.of(
+                    SERVICE_REQUEST_PAYMENT_SUCCESS,
+                    CASE_PRINTED_STATE,
+                    additionalDataEvidenceHandledBlank("admonWill", false,
                             emptyList(), false),
                     emptyList()
             )
