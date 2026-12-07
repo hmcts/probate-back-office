@@ -370,6 +370,20 @@ public class CamundaTaskWaInitiationProbateTestProvider implements ArgumentsProv
                     emptyList()
             ),
             Arguments.of(
+                    BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "gop", true,
+                            emptyList(),  true),
+                    List.of(examineDigitalCaseProbateTaskAttributes)
+            ),
+            Arguments.of(
+                    BO_AMEND_CASE_DETAILS_FOR_READY_TO_ISSUE_EVENT,
+                    READY_TO_ISSUE_STATE,
+                    additionalData(false, "gop", true,
+                            emptyList(),  true),
+                    List.of(examineDigitalCaseProbateReadyToIssueTaskAttributes)
+            ),
+            Arguments.of(
                     SERVICE_REQUEST_PAYMENT_SUCCESS,
                     CASE_PRINTED_STATE,
                     additionalData(false, "gop", false,
@@ -403,20 +417,6 @@ public class CamundaTaskWaInitiationProbateTestProvider implements ArgumentsProv
                     additionalData(false, "gop", true,
                             handOffReasonListWithHandOffReason(invalidHandOffReason), false),
                     emptyList()
-            ),
-            Arguments.of(
-                    BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
-                    CASE_PRINTED_STATE,
-                    additionalData(false, "gop", true,
-                            emptyList(),  true),
-                    List.of(examineDigitalCaseProbateTaskAttributes)
-            ),
-            Arguments.of(
-                    BO_AMEND_CASE_DETAILS_FOR_READY_TO_ISSUE_EVENT,
-                    READY_TO_ISSUE_STATE,
-                    additionalData(false, "gop", true,
-                            emptyList(),  true),
-                    List.of(examineDigitalCaseProbateReadyToIssueTaskAttributes)
             )
         );
     }
