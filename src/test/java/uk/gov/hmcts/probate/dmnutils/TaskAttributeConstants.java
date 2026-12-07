@@ -386,6 +386,7 @@ public class TaskAttributeConstants {
     public static final String AUTO_SELECT_FOR_QA_CREATE_TASK_EVENT = "autoSelectForQACreateTask";
     public static final String SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT = "serviceRequestPaymentSuccess";
     public static final String BO_GENERATE_GRANT_PREVIEW_FOR_EXAMINING_EVENT = "boGenerateGrantPreviewForExamining";
+    public static final String BO_FIND_MATCHES_NO_QA_EVENT = "boFindMatchesNoQA";
 
     public static final String SECTION_116_SKILL_CODE = "SKILL:ABA6:Section116";
     public static final String POWER_OF_ATTORNEY_SKILL_CODE = "SKILL:ABA6:PowerOfAttorney";
