@@ -35,14 +35,14 @@ public class CamundaTaskWaInitiationAdCollingendaTestProvider implements Argumen
                 = Map.of(
                 "taskId", EXAMINE_DIGITAL_CASE_AD_COLLIGENDA_BONA,
                 "name", AD_COLLIGENDA_BONA_TASK_TYPE_NAME,
-                "processCategories", "case progression,examineDigitalCaseTypes"
+                "processCategories", "case progression,examineDigitalCaseAdColligendaBona"
         );
 
         Map<String,Object> examineDigitalCaseAdColligendaBonaReadyToIssueTaskAttributes
                 = Map.of(
                 "taskId", EXAMINE_DIGITAL_CASE_AD_COLLIGENDA_BONA_READY_TO_ISSUE,
                 "name", AD_COLLIGENDA_BONA_TASK_TYPE_NAME,
-                "processCategories", "case progression"
+                "processCategories", "case progression,examineDigitalCaseAdColligendaBonaReadyToIssue"
         );
 
         return Stream.of(
@@ -55,13 +55,6 @@ public class CamundaTaskWaInitiationAdCollingendaTestProvider implements Argumen
                 ),
                 Arguments.of(
                         RESOLVE_SME_REFERRAL_EVENT,
-                        READY_TO_ISSUE_STATE,
-                        additionalData(false, "adColligendaBona",
-                                false, emptyList(), false),
-                        List.of(examineDigitalCaseAdColligendaBonaReadyToIssueTaskAttributes)
-                ),
-                Arguments.of(
-                        HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "adColligendaBona",
                                 false, emptyList(), false),
@@ -92,7 +85,7 @@ public class CamundaTaskWaInitiationAdCollingendaTestProvider implements Argumen
                         "handleEvidence",
                         "CasePrinted",
                         additionalData(false, "adColligendaBona",false,
-                                Collections.emptyList(), false),
+                                Collections.emptyList(), true),
                         List.of(examineDigitalCaseAdColligendaBonaTaskAttributes)
                 ),
                 Arguments.of(
@@ -221,13 +214,6 @@ public class CamundaTaskWaInitiationAdCollingendaTestProvider implements Argumen
                         additionalData(false, "adColligendaBona",false,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
                         Collections.emptyList()
-                ),
-                Arguments.of(
-                        HANDLE_EVIDENCE_EVENT,
-                        READY_TO_ISSUE_STATE,
-                        additionalData(false, "adColligendaBona",
-                                false, Collections.emptyList(), false),
-                        List.of(examineDigitalCaseAdColligendaBonaReadyToIssueTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,

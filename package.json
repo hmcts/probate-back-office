@@ -50,11 +50,11 @@
     "test-e2e-cw-applyCaveat-Playwright-Poc": "npx playwright test Path/caseworker/caveatPath.spec.ts --headed",
     "test-e2e-cw-caveat3-Playwright": "npx playwright test Path/caseworker/caveatPath3.spec.ts --headed",
     "test-e2e-cw-grantOfProbatePathEECwEx-Playwright": "npx playwright test Path/caseworker/pr_specific/grantOfProbatePathEENormalCw.spec.ts --headed",
-    "test-e2e-cw-grantOfProbatePathEESuperuserCw-Playwright": "npx playwright test Path/caseworker/grantOfProbatePathEESuperuserCw.spec.ts --headed",
+    "test-e2e-cw-grantOfProbatePathEESuperuserCw-Playwright": "yarn playwright install firefox && npx playwright test Path/caseworker/pr_specific/grantOfProbatePathEESuperuserCw.spec.ts --headed",
     "test-e2e-cw-grantOfProbateProbateManCaseMatch-Playwright": "npx playwright test Path/caseworker/grantOfProbateProbateManCaseMatchPath.spec.ts --headed",
     "test-e2e-cw-willLodgement-Playwright": "npx playwright test Path/caseworker/willLodgementPath.spec.ts --headed",
     "test-e2e-sol-grantOfProbateMulti-Playwright": "yarn playwright install chromium && npx playwright test Path/solicitor/applyGrantOfProbateMultiExecutorPath.spec.ts --headed",
-    "test-e2e-sol-gorNoWillEE-Playwright": "yarn playwright install chromium && npx playwright test Path/solicitor/pr_specific/applyGrantOfProbateNoWillEE.spec.ts --headed",
+    "test-e2e-sol-gorNoWillEE-Playwright": "yarn playwright install firefox && npx playwright test Path/solicitor/pr_specific/applyGrantOfProbateNoWillEE.spec.ts --headed",
     "test-e2e-sol-grantOfProbateEE-Playwright": "yarn playwright install chromium && npx playwright test Path/solicitor/pr_specific/applyGrantOfProbateSingleExecutorEE.spec.ts --headed",
     "test-e2e-sol-grantOfProbateMultiEE-Playwright": "yarn playwright install chromium && npx playwright test Path/solicitor/applyGrantOfProbateMultiExecutorEE.spec.ts --headed",
     "test-e2e-sol-gorNoWill-Playwright": "yarn playwright install chromium && npx playwright test Path/solicitor/applyGrantOfProbateNoWill.spec.ts --headed",
@@ -95,24 +95,24 @@
     "install-dependencies": "/usr/bin/yarn install --silent"
   },
   "dependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "4.14.0",
     "@date-fns/upgrade": "^1.0.3",
     "dotenv-extended": "^2.9.0",
     "html_codesniffer": "^2.5.1",
     "require-directory": "^2.1.1"
   },
   "devDependencies": {
-    "@hmcts/playwright-common": "^1.1.7",
-    "@playwright/test": "^1.64.1",
-    "@types/node": "^24.19.2",
-    "axios": "^1.21.0",
+    "@hmcts/playwright-common": "1.1.8",
+    "@playwright/test": "1.64.1",
+    "@types/node": "^24.19.4",
+    "axios": "^1.22.0",
     "chai": "^4.5.0",
     "chai-http": "^4.4.0",
     "chai-string": "^1.6.0",
     "date-fns": "^2.21.3",
     "dotenv": "^17.4.2",
-    "eslint": "^10.13.0",
-    "eslint-plugin-playwright": "^2.12.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-playwright": "^2.12.2",
     "husky": "^8.0.3",
     "istanbul": "^0.4.5",
     "mocha": "^11.8.0",
@@ -131,12 +131,18 @@
     "sinon-chai": "^3.7.0",
     "supertest": "^7.0.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.72.1",
-    "webdriverio": "^9.32.0",
+    "typescript-eslint": "^8.74.0",
+    "webdriverio": "^9.33.1",
     "when": "^3.7.8",
     "yaml": "^2.9.1"
   },
+  "overrides": {
+    "@playwright/test": "$@playwright/test",
+    "playwright": "1.64.1",
+    "playwright-core": "1.64.1"
+  },
   "resolutions": {
+    "cross-spawn": "^7.1.0",
     "diff": "^9.0.0",
     "flatted": "^3.4.2",
     "get-uri": "^6.0.5",
@@ -144,6 +150,6 @@
     "serialize-javascript": "^7.1.2",
     "yargs-parser": "^22.0.0"
   },
-  "packageManager": "yarn@4.18.1",
+  "packageManager": "yarn@4.19.0",
   "license": "MIT"
 }

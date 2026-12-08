@@ -14,6 +14,7 @@ import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTes
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.handOffReasonListWithHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.invalidHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.powerOfAttorneyHandOffReason;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_READY_TO_ISSUE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CREATE_CHANGE_STATE_EVENT;
@@ -32,29 +33,22 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
     @Override
     public Stream<? extends Arguments> provideArguments(ExtensionContext context) throws Exception {
 
-
-        Map<String,Object> examinePowerOfAttorneyTaskAttributes = Map.of(
-                "taskId", EXAMINE_POA,
-                "name", EXAMINE_POWER_OF_ATTORNEY_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
-        );
-
-        Map<String,Object> examinePowerOfAttorneyCasePrintedTaskAttributes = Map.of(
-                "taskId", EXAMINE_POA_CASE_PRINTED,
-                "name", EXAMINE_POWER_OF_ATTORNEY_TASK_TYPE_NAME,
-                "processCategories", "case progression,casePrintedHandOffs"
-        );
-
         Map<String,Object> examinePowerOfAttorneyCaseMatchingIssueGrantTaskAttributes = Map.of(
                 "taskId", EXAMINE_POWER_OF_ATTORNEY_CHANGE_STATE,
                 "name", EXAMINE_POWER_OF_ATTORNEY_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examinePOA"
+        );
+
+        Map<String,Object> examinePowerOfAttorneyCasePrintedHandOffsTaskAttributes = Map.of(
+                "taskId", EXAMINE_POA_CASE_PRINTED,
+                "name", EXAMINE_POWER_OF_ATTORNEY_TASK_TYPE_NAME,
+                "processCategories", "case progression,handOffs,examinePOACasePrinted"
         );
 
         Map<String,Object> examinePowerOfAttorneyReadyToIssueHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_POA,
                 "name", EXAMINE_POWER_OF_ATTORNEY_TASK_TYPE_NAME,
-                "processCategories", "case progression,readyToIssueHandOffs"
+                "processCategories", "case progression,handOffs,examinePOA"
         );
 
         return Stream.of(
@@ -62,8 +56,10 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         HANDLE_EVIDENCE_EVENT,
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false),
-                        List.of(examinePowerOfAttorneyTaskAttributes)
+                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason)),
+                        List.of(examinePowerOfAttorneyReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -103,7 +99,7 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false),
-                        List.of(examinePowerOfAttorneyTaskAttributes)
+                        List.of(examinePowerOfAttorneyReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         BO_RESOLVE_STOP_EVENT,
@@ -137,7 +133,7 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false),
-                        List.of(examinePowerOfAttorneyTaskAttributes)
+                        List.of(examinePowerOfAttorneyReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         RESOLVE_SME_REFERRAL_EVENT,
@@ -165,7 +161,7 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false),
-                        List.of(examinePowerOfAttorneyTaskAttributes)
+                        List.of(examinePowerOfAttorneyReadyToIssueHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         CREATE_CHANGE_STATE_EVENT,
@@ -199,8 +195,10 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         HANDLE_EVIDENCE_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
-                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false),
-                        List.of(examinePowerOfAttorneyCasePrintedTaskAttributes)
+                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason),
+                                false,
+                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason)),
+                        List.of(examinePowerOfAttorneyCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         HANDLE_EVIDENCE_EVENT,
@@ -239,7 +237,7 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false),
-                        List.of(examinePowerOfAttorneyCasePrintedTaskAttributes)
+                        List.of(examinePowerOfAttorneyCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         BO_RESOLVE_STOP_EVENT,
@@ -272,7 +270,7 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false),
-                        List.of(examinePowerOfAttorneyCasePrintedTaskAttributes)
+                        List.of(examinePowerOfAttorneyCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         RESOLVE_SME_REFERRAL_EVENT,
@@ -299,7 +297,7 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false),
-                        List.of(examinePowerOfAttorneyCasePrintedTaskAttributes)
+                        List.of(examinePowerOfAttorneyCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         CREATE_CHANGE_STATE_EVENT,
@@ -369,6 +367,14 @@ public class CamundaTaskWaInitiationPowerOfAttorneyTestProvider implements Argum
                         additionalData(false, "",true,
                                 emptyList(), false),
                         emptyList()
+                ),
+                Arguments.of(
+                        BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
+                        CASE_PRINTED_STATE,
+                        additionalData(false, "",true,
+                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason), false,
+                                handOffReasonListWithHandOffReason(powerOfAttorneyHandOffReason)),
+                        List.of(examinePowerOfAttorneyCasePrintedHandOffsTaskAttributes)
                 )
         );
     }

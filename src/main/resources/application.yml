@@ -2,6 +2,11 @@ server:
   port: ${probate.sol.ccd.port}
   tomcat:
     maxSwallowSize: ${MAX_SWALLOW_SIZE:10MB}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: true
 
 resttemplate:
   httpclient:
@@ -21,7 +26,6 @@ management:
   endpoint:
     health:
       show-details: always
-      enabled: true
   health:
     db:
       enabled: false
@@ -47,7 +51,6 @@ auth.provider.client:
 
 wa.provider.client:
   url: ${WA_SERVICE_HOST:http://localhost:6000}
-
 
 pdf.service:
   url: http://localhost:5500
@@ -195,11 +198,14 @@ ccd.data.store.api:
   caseMatchingPath: /searchCases
 
 spring:
+  http:
+    converters:
+      preferred-json-mapper: jackson2
   servlet:
     multipart:
       maxFileSize: ${MAX_FILE_SIZE:10MB}
       maxRequestSize: ${MAX_REQUEST_SIZE:10MB}
-  jackson:
+  jackson2:
     serialization:
       wrap_root_value: false
       write-dates-as-timestamps: false
