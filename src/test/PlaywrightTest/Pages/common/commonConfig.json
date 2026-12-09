@@ -2,5 +2,6 @@
   "submitButton": "form button[type=\"submit\"]",
   "cwSubmitButton": "Submit",
   "continueButton": "Continue",
-  "saveAndContinueButton": "Save and continue"
+  "saveAndContinueButton": "Save and continue",
+  "filterApplyButton": "Apply"
 }
