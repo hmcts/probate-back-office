@@ -191,7 +191,7 @@ export class CreateCasePage extends BasePage {
 
             await this.page.locator('#caveatorForenames').fill(createCaveatConfig.page3_caveator_forenames_update);
             await this.page.locator('#caveatorSurname').fill(createCaveatConfig.page3_caveator_surname_update);
-            await this.waitForNavigationToComplete(commonConfig.submitButton);
+            await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
         }
 
     }
