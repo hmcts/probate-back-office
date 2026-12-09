@@ -2828,6 +2828,29 @@
           <text>"handOffs"</text>
         </outputEntry>
       </rule>
+      <rule id="DecisionRule_0f75yqk">
+        <inputEntry id="UnaryTests_006k8nq">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1yku5th">
+          <text>"boGenerateGrantPreviewForExamining"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0xi431d">
+          <text>"BOReadyToIssue"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1hpv49t">
+          <text>"Reconfigure"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_15pp1kt">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_16fzo9n">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0hk0kdi">
+          <text></text>
+        </outputEntry>
+      </rule>
     </decisionTable>
   </decision>
   <dmndi:DMNDI>
