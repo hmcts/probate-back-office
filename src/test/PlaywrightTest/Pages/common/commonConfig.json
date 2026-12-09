@@ -1,5 +1,6 @@
 {
   "submitButton": "form button[type=\"submit\"]",
   "cwSubmitButton": "Submit",
-  "continueButton": "Continue"
+  "continueButton": "Continue",
+  "saveAndContinueButton": "Save and continue"
 }
