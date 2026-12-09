@@ -1645,9 +1645,9 @@ export class SolCreateCasePage extends BasePage {
     await expect(this.caseViewTextLocator).toBeVisible();
     await this.caseReferenceLocator.click();
     await this.page.getByLabel(shareCaseConfig.caseList_sortCase).click();
-    await expect(this.page.locator('//input[@id="select-' + sacCaseRefNumber + '"]')).toBeEnabled();
-    await this.page.locator('//input[@id="select-' + sacCaseRefNumber + '"]').click();
-    await this.waitForNavigationToComplete('#btn-share-button');
+    await expect(this.page.locator('//input[@id="consumer-select-' + sacCaseRefNumber + '"]')).toBeEnabled();
+    await this.page.locator('//input[@id="consumer-select-' + sacCaseRefNumber + '"]').click();
+    await this.waitForNavigationToComplete(this.shareCaseButtonLocator);
     await this.showAllTextLocator.click();
     await this.page.locator(`//tr[contains(.,"${testConfig.TestEnvProfUser}")]`).getByText('Remove').click();
     await expect(this.page.getByText(shareCaseConfig.caseRemoved_Text)).toBeVisible();
