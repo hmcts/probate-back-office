@@ -140,7 +140,7 @@ export class BasePage {
     }
 
     if (tabConfigFile.waitForText) {
-      const tabLocator = this.page.getByLabel(tabConfigFile.waitForText);
+      const tabLocator = this.page.getByRole("link", { name: `${tabConfigFile.waitForText}` });
       await expect(tabLocator).toBeVisible();
     }
 

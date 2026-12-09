@@ -522,7 +522,7 @@ export class CreateCasePage extends BasePage {
         await this.page.locator('#field-trigger-description').fill(eventSummaryPrefix + eventSummaryConfig.comment);
 
         // await this.page.waitForTimeout(testConfig.CreateCaseDelay);
-        await this.waitForNavigationToComplete(commonConfig.submitButton);
+        await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
     }
 
     async enterIhtDetails(caseProgressConfig: CaseProgressConfig, optionValue: string) {
