@@ -25,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static uk.gov.hmcts.probate.DmnDecisionTable.WA_TASK_CONFIGURATION_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.CamundaVerifier.resultsMatchUsingNameKey;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_MATCHING_ISSUE_GRANT_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_QA_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
@@ -129,7 +130,19 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                                 .build(),
                         HANDLE_EVIDENCE_EVENT,
                         ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
-                                Map.of("state", CASE_PRINTED_STATE)).build()
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_PROBATE,
+                                        "state", CASE_PRINTED_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DIGITAL_CASE_PROBATE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_PROBATE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
                 ),
                 Arguments.of(
                         EXAMINE_DIGITAL_CASE_PROBATE,
@@ -139,7 +152,8 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                                 .build(),
                         BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT,
                         ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
-                                Map.of("state", CASE_PRINTED_STATE)).build()
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_PROBATE,
+                                        "state", CASE_PRINTED_STATE)).build()
                 ),
                 Arguments.of(
                         EXAMINE_DIGITAL_CASE_ADMON,
@@ -839,6 +853,583 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
         );
     }
 
+    static Stream<Arguments> scenarioProviderForCaseMatchingIssueGrantState() {
+        return Stream.of(
+                Arguments.of(
+                        EXAMINE_DIGITAL_CASE_PROBATE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_PROBATE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DIGITAL_CASE_ADMON,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_ADMON,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DIGITAL_CASE_INTESTACY,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_INTESTACY,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DIGITAL_CASE_AD_COLLIGENDA_BONA,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_AD_COLLIGENDA_BONA,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_IBIS_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_IBIS_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_LOST_WILL_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_LOST_WILL_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_HORIZON_SCHEME_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_HORIZON_SCHEME_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_IBCA_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_IBCA_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_LEADING_FOLLOWING_GRANTS_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_LEADING_FOLLOWING_GRANTS_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_LITERARY_ESTATE_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_LITERARY_ESTATE_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_MINORITY_INTEREST_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_MINORITY_INTEREST_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_CODICIL_MIS_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_CODICIL_MIS_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DE_BONIS_NON_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DE_BONIS_NON_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_WILL_CODICIL_NOTATED_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_WILL_CODICIL_NOTATED_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_RECTIFY_WILL_CODICIL_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_RECTIFY_WILL_CODICIL_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_WINDRUSH_SCHEME_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_WINDRUSH_SCHEME_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_WITNESS_INTERVIEW_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_WITNESS_INTERVIEW_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_SECTION_116_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_SECTION_116_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DOUBLE_PROBATE_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DOUBLE_PROBATE_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_POA_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_POA_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_RESEAL_FOREIGN_GRANT_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_RESEAL_FOREIGN_GRANT_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_FIAT_WILL_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_FIAT_WILL_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_INCAPACITY_RULE_35_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_INCAPACITY_RULE_35_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_TRUST_CORPORATION_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_TRUST_CORPORATION_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_FOREIGN_DOMICILE_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_FOREIGN_DOMICILE_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_FOREIGN_WILL_CASE_PRINTED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_FOREIGN_WILL_CASE_PRINTED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DIGITAL_CASE_ADMON_READY_TO_ISSUE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_ADMON_READY_TO_ISSUE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DIGITAL_CASE_PROBATE_READY_TO_ISSUE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_PROBATE_READY_TO_ISSUE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DIGITAL_CASE_INTESTACY_READY_TO_ISSUE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_INTESTACY_READY_TO_ISSUE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DIGITAL_CASE_AD_COLLIGENDA_BONA_READY_TO_ISSUE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DIGITAL_CASE_AD_COLLIGENDA_BONA_READY_TO_ISSUE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DE_BONIS_NON,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DE_BONIS_NON,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_FIAT_WILL,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_FIAT_WILL,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_IBCA,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_IBCA,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_WINDRUSH_SCHEME,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_WINDRUSH_SCHEME,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_WILL_CODICIL_NOTATED,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_WILL_CODICIL_NOTATED,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_WITNESS_INTERVIEW,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_WITNESS_INTERVIEW,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_HORIZON_SCHEME,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_HORIZON_SCHEME,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_DOUBLE_PROBATE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_DOUBLE_PROBATE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_INCAPACITY_RULE_35,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_INCAPACITY_RULE_35,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_LEADING_FOLLOWING_GRANTS,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_LEADING_FOLLOWING_GRANTS,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_SECTION_116,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_SECTION_116,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_POA,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_POA,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_RESEAL_FOREIGN_GRANT,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_RESEAL_FOREIGN_GRANT,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_IBIS,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_IBIS,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_CODICIL_MIS,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_CODICIL_MIS,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_RECTIFY_WILL_CODICIL,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_RECTIFY_WILL_CODICIL,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_LITERARY_ESTATE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_LITERARY_ESTATE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_LOST_WILL,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_LOST_WILL,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_MINORITY_INTEREST,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_MINORITY_INTEREST,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_FOREIGN_DOMICILE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_FOREIGN_DOMICILE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_FOREIGN_WILL,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_FOREIGN_WILL,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
+                        EXAMINE_TRUST_CORPORATION,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", EXAMINE_TRUST_CORPORATION,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                )
+        );
+    }
+
     @Test
     void if_this_test_fails_needs_updating_with_your_changes() {
         //The purpose of this test is to prevent adding new rows without being tested
@@ -849,7 +1440,7 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
     }
 
     @ParameterizedTest(name = "task type: {0} case data: {1}")
-    @MethodSource("scenarioProvider")
+    @MethodSource({"scenarioProvider", "scenarioProviderForCaseMatchingIssueGrantState"})
     void should_return_correct_configuration_values_for_scenario(
             String taskType, Map<String, Object> caseData,
             String eventId,

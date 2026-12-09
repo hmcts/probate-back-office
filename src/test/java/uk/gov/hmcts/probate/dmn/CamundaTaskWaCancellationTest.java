@@ -24,9 +24,11 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static uk.gov.hmcts.probate.DmnDecisionTable.WA_TASK_CANCELLATION_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_CLOSED;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_MATCHING_ISSUE_GRANT_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_QA_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_FIND_MATCHES_NO_QA_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_GENERATE_GRANT_PREVIEW_FOR_EXAMINING_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_REGISTRAR_ESCALATION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
@@ -112,6 +114,12 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
                         BO_GENERATE_GRANT_PREVIEW_FOR_EXAMINING_EVENT,
                         READY_TO_ISSUE_STATE,
                         action
+                ),
+                Arguments.of(
+                        null,
+                        BO_FIND_MATCHES_NO_QA_EVENT,
+                        BO_CASE_MATCHING_ISSUE_GRANT_STATE,
+                        action
                 )
         );
     }
@@ -122,7 +130,7 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
         assertThat(logic.getInputs().size(), is(3));
         assertThat(logic.getOutputs().size(), is(4));
-        assertThat(logic.getRules().size(), is(123));
+        assertThat(logic.getRules().size(), is(124));
     }
 
     @ParameterizedTest(name = "[{index}] map data: {0}")
