@@ -707,8 +707,6 @@ public class CaseData extends CaseDataParent {
     private final String caseNameHmctsInternal;
 
     private final String reviewFinalWillSwitch;
-
-    private String primaryApplicantAdoptedIn;
     // @Getter(lazy = true)
     // private final String reissueDateFormatted = convertDate(reissueDate);
 
