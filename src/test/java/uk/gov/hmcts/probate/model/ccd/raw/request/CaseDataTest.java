@@ -1,7 +1,6 @@
 package uk.gov.hmcts.probate.model.ccd.raw.request;
 
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -32,10 +31,10 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.nullValue;
 import static org.hamcrest.Matchers.sameInstance;
 import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.mockito.MockitoAnnotations.openMocks;
@@ -51,7 +50,9 @@ class CaseDataTest {
     private static final String PRIMARY_APPLICANT_NAME_ON_WILL = "willName";
     private static final String DECEASED_FIRST_NAME = "Name";
     private static final String DECEASED_SURNAME = "Surname";
+    private static final String NOT_APPLYING_REASON = "not applying reason";
     private static final LocalDate LOCAL_DATE = LocalDate.of(2000, 1, 1);
+    private static final String WILL_TYPE_PROBATE = "WillLeft";
 
     @Mock
     private AdditionalExecutor additionalExecutor1Mock;
@@ -923,7 +924,7 @@ class CaseDataTest {
 
         caseData.clearSolsDeceasedAliasNamesList();
 
-        Assertions.assertTrue(caseData.getSolsDeceasedAliasNamesList().isEmpty());
+        assertTrue(caseData.getSolsDeceasedAliasNamesList().isEmpty());
         assertEquals(NO, caseData.getDeceasedAnyOtherNames());
     }
 
@@ -941,6 +942,17 @@ class CaseDataTest {
         CaseData caseData = CaseData.builder().build();
 
         assertEquals(caseData.convertDate(LocalDate.now()), caseData.getGrantIssuedDateFormatted());
+    }
+
+    @Test
+    void clearPrimaryApplicantAdoptedIn() {
+        CaseData caseData = CaseData.builder()
+                .primaryApplicantAdoptedIn(YES)
+                .build();
+
+        caseData.clearPrimaryApplicantAdoptedIn();
+
+        assertNull(caseData.getPrimaryApplicantAdoptedIn());
     }
 
     @Test
