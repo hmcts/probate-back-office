@@ -103,7 +103,10 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CAS
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CASE_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_REGISTRAR_DECISION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_REGISTRAR_DECISION_EVENT;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_PROBATE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_INTESTACY;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_ADMON_WILL;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_AD_COLLIGENDA_BONA;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_ADMIN;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_CTSC;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_JUDICIARY;
@@ -651,13 +654,43 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                                         "state", READY_TO_ISSUE_STATE)).build()
                 ),
                 Arguments.of(
-                        REVIEW_SME_REFERRAL,
+                        REVIEW_SME_REFERRAL_PROBATE,
                         CaseDataBuilder.defaultWaCase()
                                 .setWaCaseState(BO_CASE_WORKER_ESCALATION)
                                 .isUrgent().build(),
                         "handleEvidence",
                         ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
-                                Map.of("taskType", REVIEW_SME_REFERRAL,
+                                Map.of("taskType", REVIEW_SME_REFERRAL_PROBATE,
+                                        "state", BO_CASE_WORKER_ESCALATION)).build()
+                ),
+                Arguments.of(
+                        REVIEW_SME_REFERRAL_INTESTACY,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_WORKER_ESCALATION)
+                                .isUrgent().build(),
+                        "handleEvidence",
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_SME_REFERRAL_INTESTACY,
+                                        "state", BO_CASE_WORKER_ESCALATION)).build()
+                ),
+                Arguments.of(
+                        REVIEW_SME_REFERRAL_ADMON_WILL,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_WORKER_ESCALATION)
+                                .isUrgent().build(),
+                        "handleEvidence",
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_SME_REFERRAL_ADMON_WILL,
+                                        "state", BO_CASE_WORKER_ESCALATION)).build()
+                ),
+                Arguments.of(
+                        REVIEW_SME_REFERRAL_AD_COLLIGENDA_BONA,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_WORKER_ESCALATION)
+                                .isUrgent().build(),
+                        "handleEvidence",
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_SME_REFERRAL_AD_COLLIGENDA_BONA,
                                         "state", BO_CASE_WORKER_ESCALATION)).build()
                 ),
                 Arguments.of(

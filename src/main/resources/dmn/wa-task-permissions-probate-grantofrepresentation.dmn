@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="wa-permissions-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.50.1">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="wa-permissions-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.49.0">
   <decision id="wa-task-permissions-probate-grantofrepresentation" name="Task Permissions DMN" camunda:historyTimeToLive="P90D">
     <decisionTable id="DecisionTable_1pr5oic" hitPolicy="RULE ORDER">
       <input id="InputClause_12crj6e" label="Task Type" biodi:width="299" camunda:inputVariable="taskType">
@@ -2867,7 +2867,7 @@
       </rule>
       <rule id="DecisionRule_0ufp57z">
         <inputEntry id="UnaryTests_0v77o2e">
-          <text>"ReviewSMEReferral"</text>
+          <text>"ReviewSMEReferralProbate"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_0a4smol">
           <text></text>
@@ -2896,7 +2896,7 @@
       </rule>
       <rule id="DecisionRule_0r4825e">
         <inputEntry id="UnaryTests_034p4vv">
-          <text>"ReviewSMEReferral"</text>
+          <text>"ReviewSMEReferralProbate"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_115fvf7">
           <text></text>
@@ -2920,6 +2920,180 @@
           <text>1</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_13kt6f0">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_10bn50z">
+        <inputEntry id="UnaryTests_0axyeag">
+          <text>"ReviewSMEReferralIntestacy"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ofs40m">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0gir8ix">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_153f4qo">
+          <text>"ctsc"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1dml2k7">
+          <text>"Read,Own,Claim,Unclaim,Assign,Unassign"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1xjrmwe">
+          <text>"CTSC"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1iwqa42">
+          <text>"SKILL:ABA6:IntestacySME"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1h65445">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0uon40i">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0qk6hwv">
+        <inputEntry id="UnaryTests_0mv89o8">
+          <text>"ReviewSMEReferralIntestacy"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_01qkg9a">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_07kd6de">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_07roqvv">
+          <text>"ctsc-team-leader"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_094lwa8">
+          <text>"Read,Own,Claim,Unclaim,Manage,Complete,Cancel,Assign,Unassign"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0f13r4m">
+          <text>"CTSC"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1lxacmo">
+          <text>"SKILL:ABA6:IntestacySME"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0zj89b7">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0yfoso6">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_12xg6ww">
+        <inputEntry id="UnaryTests_1vlhi8g">
+          <text>"ReviewSMEReferralAdmonWill"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ui3znp">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1vwogy7">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_173nign">
+          <text>"ctsc"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0g8bfx6">
+          <text>"Read,Own,Claim,Unclaim,Assign,Unassign"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_11p9gj3">
+          <text>"CTSC"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_02femjw">
+          <text>"SKILL:ABA6:AdmonSME"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_02fp0md">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_19wy7lc">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0z8mnup">
+        <inputEntry id="UnaryTests_144ojnl">
+          <text>"ReviewSMEReferralAdmonWill"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bv0ut0">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1hmgwcv">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0mpimun">
+          <text>"ctsc-team-leader"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1idcfo4">
+          <text>"Read,Own,Claim,Unclaim,Manage,Complete,Cancel,Assign,Unassign"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1njgejw">
+          <text>"CTSC"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1t93ssk">
+          <text>"SKILL:ABA6:AdmonSME"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ckqqnt">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ykffop">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1728v6g">
+        <inputEntry id="UnaryTests_0qvsle3">
+          <text>"ReviewSMEReferralAdColligendaBona"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1sk4d6k">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0m3cp55">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0eci0lf">
+          <text>"ctsc"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0g3xqap">
+          <text>"Read,Own,Claim,Unclaim,Assign,Unassign"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0jz2ldq">
+          <text>"CTSC"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_13bopnd">
+          <text>"SKILL:ABA6:AdColligendaBonaSME"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_10i3e6c">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0kk8eyo">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0q1axhu">
+        <inputEntry id="UnaryTests_1nmunq5">
+          <text>"ReviewSMEReferralAdColligendaBona"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ngf494">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0lm65cq">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1vrdqvh">
+          <text>"ctsc-team-leader"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0irrwvv">
+          <text>"Read,Own,Claim,Unclaim,Manage,Complete,Cancel,Assign,Unassign"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1v9fle3">
+          <text>"CTSC"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0utjctm">
+          <text>"SKILL:ABA6:AdColligendaBonaSME"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_14juruh">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1tedphr">
           <text>false</text>
         </outputEntry>
       </rule>
