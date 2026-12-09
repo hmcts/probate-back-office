@@ -419,7 +419,7 @@ export class CwEventActionsPage extends BasePage {
     await this.caveatReopenReasonLocator.fill(
       reopenCaveatConfig.reopen_caveat_reason
     );
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async withdrawCaveatPage1() {
@@ -509,7 +509,7 @@ export class CwEventActionsPage extends BasePage {
     ).toBeVisible();
     await expect(this.newDobLocator).toBeEnabled();
     await this.newDobLocator.fill(updatedDoB);
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async chooseNewState(newState: string) {
@@ -519,7 +519,7 @@ export class CwEventActionsPage extends BasePage {
     ).toBeVisible();
     await expect(this.newStateLocator).toBeEnabled();
     await this.newStateLocator.selectOption({ label: `${newState}` });
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async selectWithdrawalReason(caseRef: string, withdrawalConfig: WithdrawalConfig) {
