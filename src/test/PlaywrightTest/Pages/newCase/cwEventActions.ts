@@ -259,7 +259,7 @@ export class CwEventActionsPage extends BasePage {
     await this.descriptionLocator.fill(
       eventSummaryPrefix + eventSummaryConfig.comment
     );
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async requestInformationPage1(eventName) {
@@ -283,7 +283,7 @@ export class CwEventActionsPage extends BasePage {
   async requestInformationPage3(eventName) {
     await this.verifyPageLoad(this.page.getByRole("heading", { name: eventName }), 10_000);
     await expect(this.page.getByText('Email preview')).toBeVisible();
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async uploadDocumentByCaseworker() {
@@ -379,7 +379,7 @@ export class CwEventActionsPage extends BasePage {
     await expect(
       this.page.locator(`${documentUploadConfig.id}_0_Comment`)
     ).toHaveValue(documentUploadConfig.comment);
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async uploadLegalStatement(caseRef: string, documentUploadConfig: LegalDocumentUploadConfig) {
@@ -463,7 +463,7 @@ export class CwEventActionsPage extends BasePage {
     await expect(this.handleEvideChkBoxLocator).toBeEnabled();
     await handleEvidenceChkBoxOptionLocator.isChecked();
     await this.handleEvideChkBoxLocator.click();
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async caseProgressStopEscalateIssueAddCaseStoppedReason() {
@@ -476,7 +476,7 @@ export class CwEventActionsPage extends BasePage {
       label: `${createCaseConfig.stopReason}`,
     });
     // await this.page.waitForTimeout(testConfig.CaseworkerGoButtonClickDelay);
-    await this.waitForNavigationToComplete(commonConfig.submitButton, 10_000);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton, 10_000);
 
   }
 
@@ -485,10 +485,10 @@ export class CwEventActionsPage extends BasePage {
     await expect(this.resolveStopLocator).toBeEnabled();
     await this.resolveStopLocator.selectOption({ label: `${resolveStop}` });
     // await this.page.waitForTimeout(testConfig.CaseworkerGoButtonClickDelay);
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
-  async issueGrant(caseRef: string, continueWithValidMatchWarning: boolean = true) {
+  async issueGrant(caseRef: string, continueWithValidMatchWarning: boolean = false) {
     await this.verifyPageLoad(this.issueGrantHeadingLocator);
     await expect(this.issueGrantHeadingLocator).toBeVisible();
     await expect(this.page.getByText(caseRef)).toBeVisible();
@@ -499,7 +499,7 @@ export class CwEventActionsPage extends BasePage {
     await this.bulkPrintLocator.click();
     await expect(this.emailGrantIssueNotificationLocator).toBeEnabled();
     await this.emailGrantIssueNotificationLocator.click();
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async enterNewDob(updatedDoB: string) {
