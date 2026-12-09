@@ -476,7 +476,7 @@ else ""</text>
           <text>"description"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_07fqevc">
-          <text>"[Send Redec Notification](/cases/case-details/${[CASE_REFERENCE]}/trigger/boNotifyRedeclarationSOT)"</text>
+          <text>if caseData.waCaseState = "BOSotGenerated" then "[Send Redec Notification](/cases/case-details/${[CASE_REFERENCE]}/trigger/boNotifyRedeclarationSOT)" else "[Generate Legal Statement](/cases/case-details/${[CASE_REFERENCE]}/trigger/boGenerateSOTForAwaitRedec)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_11pd5my">
           <text>true</text>
