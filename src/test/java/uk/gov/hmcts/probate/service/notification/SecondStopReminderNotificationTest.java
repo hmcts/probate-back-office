@@ -11,7 +11,9 @@ import uk.gov.hmcts.reform.ccd.client.model.CaseDetails;
 import uk.gov.service.notify.NotificationClientException;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -126,4 +128,57 @@ class SecondStopReminderNotificationTest {
         assertTrue(result);
     }
 
+    @Test
+    void acceptsReturnsTrueIfStopListContainsNotOnlyWelshRequiredStopReason() {
+        LocalDateTime lastModifiedDateForDormant = LocalDateTime.of(2025,5,24,23,59);
+        LocalDate firstStopReminderDate = LocalDate.of(2025,5,25);
+        Map<String, Object> data = new HashMap<>();
+        data.put("boCaseStopReasonList", List.of(
+                Map.of(
+                        "id", "123456",
+                        "value", Map.of(
+                                "caseStopReason", "IHT421Awaiting"
+                        )
+                ),
+                Map.of(
+                        "id", "234567",
+                        "value", Map.of(
+                                "caseStopReason", "WelshTranslationRequired"
+                        )
+                )
+        ));
+        data.put(FIRST_STOP_REMINDER_SENT_DATE, firstStopReminderDate);
+        data.put(LAST_MODIFIED_DATE_FOR_DORMANT,lastModifiedDateForDormant);
+        CaseDetails caseDetails = CaseDetails.builder()
+                .state(STATE_BO_CASE_STOPPED)
+                .data(data)
+                .build();
+        underTest.setReferenceDate(LocalDate.of(2025, 5, 25));
+
+        assertTrue(underTest.accepts().test(caseDetails));
+    }
+
+    @Test
+    void acceptsReturnsFalseIfStopListContainsOnlyWelshRequiredStopReason() {
+        LocalDateTime lastModifiedDateForDormant = LocalDateTime.of(2025,5,24,23,59);
+        LocalDate firstStopReminderDate = LocalDate.of(2025,5,25);
+        Map<String, Object> data = new HashMap<>();
+        data.put("boCaseStopReasonList", List.of(
+                Map.of(
+                        "id", "234567",
+                        "value", Map.of(
+                                "caseStopReason", "WelshTranslationRequired"
+                        )
+                )
+        ));
+        data.put(FIRST_STOP_REMINDER_SENT_DATE, firstStopReminderDate);
+        data.put(LAST_MODIFIED_DATE_FOR_DORMANT,lastModifiedDateForDormant);
+        CaseDetails caseDetails = CaseDetails.builder()
+                .state(STATE_BO_CASE_STOPPED)
+                .data(data)
+                .build();
+        underTest.setReferenceDate(LocalDate.of(2025, 5, 25));
+
+        assertFalse(underTest.accepts().test(caseDetails));
+    }
 }
