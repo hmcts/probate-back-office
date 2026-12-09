@@ -82,7 +82,9 @@ export class BasePage {
     const currentUrl = this.page.url();
     const button =
       typeof buttonLocator === "string"
-        ? this.page.locator(buttonLocator) // String - convert to Locator
+        ? buttonLocator.includes('button[') || buttonLocator.includes('form ')
+        ? this.page.locator(buttonLocator)
+        : this.page.getByRole('button', { name: buttonLocator })
         : buttonLocator;
     await expect(button).toBeVisible({ timeout });
     await expect(button).toBeEnabled({ timeout });
