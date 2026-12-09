@@ -309,7 +309,7 @@ export class BasePage {
 
     if (tabConfigFile.waitForText) {
       await expect(
-        this.page.getByLabel(tabConfigFile.waitForText),
+        this.page.getByRole('link', { name: tabConfigFile.waitForText }),
       ).toBeVisible();
       // await I.waitForText(tabConfigFile.waitForText, testConfig.WaitForTextTimeout || 60);
     }
