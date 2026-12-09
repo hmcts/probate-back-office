@@ -401,7 +401,7 @@ withPipeline("java", product, component) {
 
   onMaster() {
     env.ENV='aat'
-    env.PROBATE_WA_ENABLED = true
+    env.PROBATE_WA_ENABLED = false
     env.PROBATE_GS_ENABLED = true
     setCommonEnvVariables()
     env.CAMUNDA_BASE_URL = "http://camunda-api-aat.service.core-compute-aat.internal"
