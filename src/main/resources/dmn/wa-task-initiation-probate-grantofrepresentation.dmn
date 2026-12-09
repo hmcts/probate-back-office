@@ -88,7 +88,7 @@ else false</text>
       <output id="OutputClause_10rno4c" label="Process Categories Identifiers" name="processCategories" typeRef="string" biodi:width="300" />
       <rule id="DecisionRule_0in26ix">
         <inputEntry id="UnaryTests_1mtpy0d">
-          <text>"applyforGrantPaperApplicationMan","boResolveStop","createChangeState","resolveCWEscalation","createCaseFromBulkScan","serviceRequestPaymentSuccess"</text>
+          <text>"applyforGrantPaperApplicationMan","boResolveStop","createChangeState","resolveCWEscalation","createCaseFromBulkScan"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_0pzaled">
           <text>"CasePrinted"</text>
@@ -130,6 +130,53 @@ else false</text>
           <text></text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1p20qkn">
+          <text>"case progression,examineDigitalCaseProbate"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_updw043">
+        <inputEntry id="UnaryTests_ipmkt03">
+          <text>"serviceRequestPaymentSuccess"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_kmtvbhq">
+          <text>"CasePrinted"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_nof72kj">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_ituhv04">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_o7q0o88">
+          <text>"gop"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_sd5qdkd">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_xn1lgvx">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_i2xnkmy">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_y7m7fet">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_eey7626">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_lo53oby">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_3srx1qu">
+          <text>"ExamineDigitalCaseProbate"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_t8eweeb">
+          <text>"Examine Digital Case - Probate"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_i8e7kgd">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_ctqb8a6">
           <text>"case progression,examineDigitalCaseProbate"</text>
         </outputEntry>
       </rule>
