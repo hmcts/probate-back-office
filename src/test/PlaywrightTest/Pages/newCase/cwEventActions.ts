@@ -136,7 +136,7 @@ export class CwEventActionsPage extends BasePage {
     }
 
     if (numOfElements === 0 && retainFirstItem && addNewButtonLocator) {
-      const addNewButton = this.page.getByText(addNewButtonLocator as string);
+      const addNewButton = this.page.getByRole('button', { name: `${addNewButtonLocator}` }).first();
 
       await expect(addNewButton).toBeEnabled();
       await addNewButton.click();
@@ -408,7 +408,7 @@ export class CwEventActionsPage extends BasePage {
     await expect(this.page.getByText(caseRef)).toBeVisible();
     await expect(this.emailLocator).toBeEnabled();
     await this.emailLocator.fill(emailCaveatorConfig.email_message_content);
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async reopenCaveat(caseRef: string) {
@@ -431,7 +431,7 @@ export class CwEventActionsPage extends BasePage {
     await expect(this.bulkPrintTextLocator).toBeVisible();
     await this.bulkPrintOptionLocator.focus();
     await this.bulkPrintOptionLocator.check();
-    await this.waitForNavigationToComplete(commonConfig.submitButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async registrarsDecision(caseRef: string) {
