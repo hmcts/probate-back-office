@@ -133,53 +133,6 @@ else false</text>
           <text>"case progression,examineDigitalCaseProbate"</text>
         </outputEntry>
       </rule>
-      <rule id="DecisionRule_updw043">
-        <inputEntry id="UnaryTests_ipmkt03">
-          <text>"serviceRequestPaymentSuccess"</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_kmtvbhq">
-          <text>"CasePrinted"</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_nof72kj">
-          <text>false</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_ituhv04">
-          <text>true</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_o7q0o88">
-          <text>"gop"</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_sd5qdkd">
-          <text>false</text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_xn1lgvx">
-          <text></text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_i2xnkmy">
-          <text></text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_y7m7fet">
-          <text></text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_eey7626">
-          <text></text>
-        </inputEntry>
-        <inputEntry id="UnaryTests_lo53oby">
-          <text></text>
-        </inputEntry>
-        <outputEntry id="LiteralExpression_3srx1qu">
-          <text>"ExamineDigitalCaseProbate"</text>
-        </outputEntry>
-        <outputEntry id="LiteralExpression_t8eweeb">
-          <text>"Examine Digital Case - Probate"</text>
-        </outputEntry>
-        <outputEntry id="LiteralExpression_i8e7kgd">
-          <text></text>
-        </outputEntry>
-        <outputEntry id="LiteralExpression_ctqb8a6">
-          <text>"case progression,examineDigitalCaseProbate"</text>
-        </outputEntry>
-      </rule>
       <rule id="DecisionRule_10tvvcr">
         <inputEntry id="UnaryTests_0p1r98q">
           <text>"handleEvidence","attachScannedDocs"</text>
@@ -7604,6 +7557,53 @@ else false</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_10sy71g">
           <text>"case progression,handOffs,examineForeignWillCasePrinted"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_updw043">
+        <inputEntry id="UnaryTests_ipmkt03">
+          <text>"serviceRequestPaymentSuccess"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_kmtvbhq">
+          <text>"CasePrinted"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_nof72kj">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_ituhv04">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_o7q0o88">
+          <text>"gop"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_sd5qdkd">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_xn1lgvx">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_i2xnkmy">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_y7m7fet">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_eey7626">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_lo53oby">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_3srx1qu">
+          <text>"ExamineDigitalCaseProbate"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_t8eweeb">
+          <text>"Examine Digital Case - Probate"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_i8e7kgd">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_ctqb8a6">
+          <text>"case progression,examineDigitalCaseProbate"</text>
         </outputEntry>
       </rule>
     </decisionTable>
