@@ -260,10 +260,13 @@ withPipeline("java", product, component) {
   syncBranchesWithMaster(branchesToSync)
   afterSuccess('checkout') {
       echo "environment: ${env.ENV}"
-      def subscription = 'nonprod'
-      if (env.ENV in ['demo', 'aat']) {
-          withSubscription(subscription) {
-              echo "Uploading dmn and bpmn diagrams to ${env.ENV}"
+      if (env.ENVIRONMENT == 'ithc' || env.ENVIRONMENT == 'demo' || env.ENVIRONMENT == 'perftest') {
+          def subscriptions = [
+                  demo  : env.DEMO_SUBSCRIPTION_NAME ?: 'nonprod',
+                  perftest: env.PERFTEST_SUBSCRIPTION_NAME ?: 'qa',
+                  ithc    : env.ITHC_SUBSCRIPTION_NAME ?: 'qa'
+          ]
+          withSubscription(subscriptions[env.ENVIRONMENT], product, env.ENVIRONMENT) {
               uploadDmnDiagrams()
               uploadBpmnDiagram()
           }
@@ -366,13 +369,19 @@ withPipeline("java", product, component) {
     // all the AAT tasks in the master pipeline finished, so we update the env variable to promote to prod tasks
     env.S2S_URL_BASE = "http://rpe-service-auth-provider-prod.service.core-compute-prod.internal"
     env.CAMUNDA_BASE_URL = "http://camunda-api-prod.service.core-compute-prod.internal"
-    withSubscription('prod') {
-      withTeamSecrets(pipelineConf, 'prod') {
-          echo "Uploading dmn and bpmn diagrams to prod"
-          uploadDmnDiagrams()
-          uploadBpmnDiagram()
+      withSubscription('prod', product, 'prod') {
+          withAzureKeyvault(
+                  azureKeyVaultSecrets: [
+                          secret('idam-secret-probate', 'S2S_SECRET_PROD')
+                  ],
+                  keyVaultURLOverride: 'https://probate-prod.vault.azure.net/'
+          ) {
+              env.S2S_SECRET_PROD = env.S2S_SECRET_PROD
+          }
       }
-    }
+
+      uploadDmnDiagrams()
+      uploadBpmnDiagram()
   }
 
   afterSuccess('highleveldatasetup') {
@@ -477,6 +486,8 @@ withPipeline("java", product, component) {
 
   before('functionalTest:aat') {
     env.SERVICES_CORECASEDATA_BASEURL = "http://ccd-data-store-api-aat.service.core-compute-aat.internal"
+    uploadDmnDiagrams()
+    uploadBpmnDiagram()
   }
 }
 
