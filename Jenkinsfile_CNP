@@ -369,19 +369,19 @@ withPipeline("java", product, component) {
     // all the AAT tasks in the master pipeline finished, so we update the env variable to promote to prod tasks
     env.S2S_URL_BASE = "http://rpe-service-auth-provider-prod.service.core-compute-prod.internal"
     env.CAMUNDA_BASE_URL = "http://camunda-api-prod.service.core-compute-prod.internal"
-      withSubscription('prod', product, 'prod') {
-          withAzureKeyvault(
-                  azureKeyVaultSecrets: [
-                          secret('idam-secret-probate', 'S2S_SECRET_PROD')
-                  ],
-                  keyVaultURLOverride: 'https://probate-prod.vault.azure.net/'
-          ) {
-              env.S2S_SECRET_PROD = env.S2S_SECRET_PROD
-          }
+    withSubscription('prod', product, 'prod') {
+      withAzureKeyvault(
+              azureKeyVaultSecrets: [
+                      secret('s2sAuthTotpSecret', 'S2S_SECRET_PROD')
+              ],
+              keyVaultURLOverride: 'https://probate-prod.vault.azure.net/'
+      ) {
+          env.S2S_SECRET_PROD = env.S2S_SECRET_PROD
       }
+    }
 
-      uploadDmnDiagrams()
-      uploadBpmnDiagram()
+    uploadDmnDiagrams()
+    uploadBpmnDiagram()
   }
 
   afterSuccess('highleveldatasetup') {
