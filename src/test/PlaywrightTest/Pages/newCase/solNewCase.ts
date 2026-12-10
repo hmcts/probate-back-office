@@ -245,6 +245,7 @@ export class SolCreateCasePage extends BasePage {
   readonly cyaPageLocator = this.page.getByText("Check your answers");
   readonly goButtonLocator = this.page.getByRole("button", { name: "Go" });
   readonly addNewLocator = this.page.getByRole("button", { name: "Add new" }).first();
+  readonly nocLinkLocator = this.page.getByRole('link', { name: nocConfig.xuiNocLocator });
 
   constructor(public readonly page: Page) {
     super(page);
@@ -1081,7 +1082,7 @@ export class SolCreateCasePage extends BasePage {
     await this.verifyPageLoad(this.sotUpdateRequiredYesLocator);
     await expect(this.sotUpdateRequiredYesLocator).toBeVisible();
     await this.sotUpdateRequiredYesLocator.click();
-    await this.waitForNavigationToComplete(commonConfig.continueButton);
+    await this.waitForNavigationToComplete(commonConfig.submitButton);
   }
 
   async selectReenterTask(task) {
@@ -1561,8 +1562,8 @@ export class SolCreateCasePage extends BasePage {
     await this.verifyPageLoad(this.caseListHeadingLocator);
     await expect(this.caseListHeadingLocator).toBeVisible();
     await this.rejectCookies();
-    await expect(this.page.locator(nocConfig.xuiNocLocator)).toBeEnabled();
-    await this.waitForNavigationToComplete(nocConfig.xuiNocLocator)
+    await expect(this.nocLinkLocator).toBeEnabled();
+    await this.waitForNavigationToComplete(this.nocLinkLocator);
   }
 
   async nocPage1(caseRef) {

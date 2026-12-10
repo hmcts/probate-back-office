@@ -354,13 +354,12 @@ export class BasePage {
   }
 
   async caseProgressContinueWithoutChangingAnything(numTimes = 1) {
+    const actualCount = numTimes - 1;
     for (let i = 0; i < numTimes; i++) {
       await expect(
-        this.page.locator(commonConfig.continueButton),
+        this.page.locator(commonConfig.submitButton).last(),
       ).toBeEnabled();
-      await this.waitForNavigationToComplete(commonConfig.continueButton);
-      // await I.waitForElement({css: commonConfig.continueButton});
-      // await I.waitForNavigationToComplete(commonConfig.continueButton,testConfig.CaseProgressContinueWithoutChangingDelay);
+      await this.waitForNavigationToComplete(commonConfig.submitButton);
     }
   }
 
