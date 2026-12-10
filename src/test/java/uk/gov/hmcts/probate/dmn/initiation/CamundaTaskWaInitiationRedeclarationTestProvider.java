@@ -30,7 +30,7 @@ public class CamundaTaskWaInitiationRedeclarationTestProvider implements Argumen
         Map<String,Object> redeclarationTaskAttributes = Map.of(
                 "taskId", REDECLARATION,
                 "name", REDECLARATION_TASK_TYPE_NAME,
-                "processCategories", "case progression"
+                "processCategories", "case progression,redeclaration"
         );
 
         return Stream.of(
