@@ -245,7 +245,7 @@ export class SolCreateCasePage extends BasePage {
   readonly cyaPageLocator = this.page.getByText("Check your answers");
   readonly goButtonLocator = this.page.getByRole("button", { name: "Go" });
   readonly addNewLocator = this.page.getByRole("button", { name: "Add new" }).first();
-  readonly nocLinkLocator = this.page.getByRole('link', { name: nocConfig.xuiNocLocator });
+  readonly nocLinkLocator = this.page.getByRole('link', { name: nocConfig.page1WaitForText });
 
   constructor(public readonly page: Page) {
     super(page);
@@ -1539,8 +1539,8 @@ export class SolCreateCasePage extends BasePage {
   }
 
   async verifyNoc(caseRef, caseType) {
-    await this.verifyPageLoad(this.page.getByText('Your cases'));
-    await expect(this.page.getByText('Your cases')).toBeVisible();
+    await this.verifyPageLoad(this.caseViewTextLocator);
+    await expect(this.caseViewTextLocator).toBeVisible();
     await this.navigateToCase(caseRef, false, caseType);
     await expect(this.page.getByRole('heading', { name: nocConfig.nocVerifyText })).toBeVisible();
     await expect(this.page.getByText(caseRef)).toBeHidden();
@@ -1600,8 +1600,8 @@ export class SolCreateCasePage extends BasePage {
     // await this.verifyPageLoad(this.page.getByText(nocConfig.confirmationPageWaitForText));
     await expect(this.page.getByText(nocConfig.confirmationPageWaitForText)).toBeVisible();
     await expect(this.page.getByText(caseRef)).toBeVisible();
-    await expect(this.page.locator(nocConfig.viewCaseLinkLocator)).toBeEnabled();
-    await this.waitForNavigationToComplete(nocConfig.viewCaseLinkLocator);
+    await expect(this.page.getByRole('link', { name: nocConfig.viewCaseLinkLocator })).toBeEnabled();
+    await this.waitForNavigationToComplete(this.page.getByRole('link', { name: nocConfig.viewCaseLinkLocator }));
   }
 
   async shareCaseSelection(sacCaseRefNumber) {
