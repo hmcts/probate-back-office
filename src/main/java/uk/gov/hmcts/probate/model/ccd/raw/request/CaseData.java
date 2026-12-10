@@ -313,7 +313,7 @@ public class CaseData extends CaseDataParent {
 
     private final String solsSOTJobTitle;
 
-    private final String solsReviewSOTConfirm;
+    private final String solsReviewSOTStatementVariant;
 
     private final String solsReviewSOTConfirmCheckbox1Names;
 
