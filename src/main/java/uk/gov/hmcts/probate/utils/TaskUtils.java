@@ -6,7 +6,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import uk.gov.hmcts.probate.model.ccd.raw.request.CallbackRequest;
+import uk.gov.hmcts.probate.model.wa.ClientContext;
 import uk.gov.hmcts.probate.model.wa.TaskData;
+import uk.gov.hmcts.probate.model.wa.UserTask;
 import uk.gov.hmcts.probate.model.wa.WaMapper;
 
 import java.util.Base64;
@@ -23,9 +25,9 @@ public class TaskUtils {
     private final ObjectMapper objectMapper;
 
     public Optional<String> setTaskCompletion(
-        String clientContext,
-        CallbackRequest callbackRequest,
-        BiPredicate<CallbackRequest, String> completeTask) {
+            String clientContext,
+            CallbackRequest callbackRequest,
+            BiPredicate<CallbackRequest, String> completeTask) {
 
         return getWaMapper(clientContext)
                 .map(WaMapper::getClientContext)
@@ -72,5 +74,11 @@ public class TaskUtils {
             }
         }
         return Optional.empty();
+    }
+
+    public Optional<UserTask> getUserTaskData(String clientContext) {
+        return getWaMapper(clientContext)
+                .map(WaMapper::getClientContext)
+                .map(ClientContext::getUserTask);
     }
 }
