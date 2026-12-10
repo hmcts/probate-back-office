@@ -260,13 +260,13 @@ withPipeline("java", product, component) {
   syncBranchesWithMaster(branchesToSync)
   afterSuccess('checkout') {
       echo "environment: ${env.ENV}"
-      if (env.ENVIRONMENT == 'ithc' || env.ENVIRONMENT == 'demo' || env.ENVIRONMENT == 'perftest') {
+      if (env.ENV == 'ithc' || env.ENV == 'demo' || env.ENV == 'perftest') {
           def subscriptions = [
                   demo  : env.DEMO_SUBSCRIPTION_NAME ?: 'nonprod',
                   perftest: env.PERFTEST_SUBSCRIPTION_NAME ?: 'qa',
                   ithc    : env.ITHC_SUBSCRIPTION_NAME ?: 'qa'
           ]
-          withSubscription(subscriptions[env.ENVIRONMENT], product, env.ENVIRONMENT) {
+          withSubscription(subscriptions[env.ENV], product, env.ENV) {
               uploadDmnDiagrams()
               uploadBpmnDiagram()
           }
