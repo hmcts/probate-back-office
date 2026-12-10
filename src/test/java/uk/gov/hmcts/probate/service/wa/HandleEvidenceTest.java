@@ -23,7 +23,6 @@ class HandleEvidenceTest {
     private CaseDetails caseDetails;
     @Mock
     private WaTaskService waTaskService;
-    @Mock
     private ResponseCaseData responseCaseData;
 
     @InjectMocks
@@ -39,6 +38,7 @@ class HandleEvidenceTest {
 
         when(caseDetails.getData())
                 .thenReturn(CaseData.builder().build());
+        responseCaseData = ResponseCaseData.builder().build();
     }
 
     @Test
