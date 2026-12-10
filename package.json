@@ -106,7 +106,7 @@
     "@playwright/test": "1.64.1",
     "@types/node": "^24.19.4",
     "axios": "^1.22.0",
-    "chai": "^4.5.0",
+    "chai": "^6.0.0",
     "chai-http": "^4.4.0",
     "chai-string": "^1.6.0",
     "date-fns": "^2.21.3",
