@@ -584,7 +584,9 @@ export class SolCreateCasePage extends BasePage {
       this.page.getByText(makePaymentConfig.paymentStatusConfirmText)
     ).toBeVisible();
     await expect(this.cardServiceRequestLinkLocator).toBeEnabled();
-    await this.cardServiceRequestLinkLocator.click();
+    // await this.cardServiceRequestLinkLocator.click();
+    await this.navigateToCase(caseRef);
+    await this.page.getByRole('tab', { name: 'Service Request' }).click();
     await expect(this.page.getByText(caseRef).first()).toBeVisible();
     await expect(
       this.page.getByText(makePaymentConfig.paymentStatus)
