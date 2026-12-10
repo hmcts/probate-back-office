@@ -1,12 +1,15 @@
 package uk.gov.hmcts.probate.dmnutils;
 
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ACCESS_REQUESTS_WORK_TYPE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADDITIONAL_PROPERTIES_ROLE_ASSIGNMENT_ID;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADDITIONAL_PROPERTIES_ROLE_ASSIGNMENT_ID_VALUE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.APPLICATIONS_WORK_TYPE_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ASSIGNEE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
@@ -34,6 +37,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_R
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_QA_CASE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_REGISTRAR_DECISION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_SME_REFERRAL;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_SPECIFIC_ACCESS;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DUE_DATE_INTERVAL_DAYS;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DUE_DATE_INTERVAL_DAYS_VALUE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DUE_DATE_NON_WORKING_CALENDAR;
@@ -93,20 +97,17 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CAS
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CASE_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_REGISTRAR_DECISION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_ADMIN;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_CTSC;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_JUDICIARY;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_LEGAL_OPS;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ROLE_CATEGORY;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ROLE_CATEGORY_ADMIN;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ROLE_CATEGORY_CTSC;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ROLE_CATEGORY_JUDICIAL;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ROLE_CATEGORY_LO;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.STOPPED_APPLICATIONS;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.WORK_TYPE;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_JUDICIARY;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_CTSC;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_LEGAL_OPS;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_ADMIN;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ROLE_CATEGORY_JUDICIAL;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ROLE_CATEGORY_ADMIN;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ACCESS_REQUESTS_WORK_TYPE;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADDITIONAL_PROPERTIES_ROLE_ASSIGNMENT_ID_VALUE;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_SPECIFIC_ACCESS;
 
 public class ConfigurationExpectationBuilder {
 
@@ -137,23 +138,24 @@ public class ConfigurationExpectationBuilder {
         boolean isReviewQaCase = conditions.containsKey("taskType")
                 && REVIEW_QA_CASE_TASK_TYPES.contains(conditions.get("taskType"));
 
-        builder.expectedValue(WORK_TYPE, APPLICATIONS_WORK_TYPE_PROBATE, true)
-                .expectedValue(CASE_MANAGEMENT_CATEGORY, "Probate", true)
+        builder.expectedValue(WORK_TYPE, APPLICATIONS_WORK_TYPE_PROBATE, null)
+                .expectedValue(CASE_MANAGEMENT_CATEGORY, "Probate", null)
                 .expectedValue(CASE_NAME, REFERENCE_VALUE, true)
                 .expectedValue(REGION, REGION_NATIONAL_VALUE, true)
-                .expectedValue(ROLE_CATEGORY, ROLE_CATEGORY_CTSC, true)
+                .expectedValue(ROLE_CATEGORY, ROLE_CATEGORY_CTSC, null)
                 .expectedValue(LOCATION, LOCATION_VALUE, true)
                 .expectedValue(LOCATION_NAME, LOCATION_NAME_VALUE, true)
-                .expectedValue(DUE_DATE_NON_WORKING_CALENDAR, DUE_DATE_NON_WORKING_CALENDAR_VALUE, true)
-                .expectedValue(DUE_DATE_TIME, DUE_DATE_TIME_VALUE, true)
-                .expectedValue(DUE_DATE_INTERVAL_DAYS, DUE_DATE_INTERVAL_DAYS_VALUE, true)
+                .expectedValue(DUE_DATE_NON_WORKING_CALENDAR, DUE_DATE_NON_WORKING_CALENDAR_VALUE, null)
+                .expectedValue(DUE_DATE_TIME, DUE_DATE_TIME_VALUE, null)
+                .expectedValue(DUE_DATE_INTERVAL_DAYS, DUE_DATE_INTERVAL_DAYS_VALUE, null)
                 .expectedValue(DUE_DATE_NON_WORKING_DAYS_OF_WEEK,
-                        DUE_DATE_NON_WORKING_DAYS_OF_WEEK_VALUE, true)
-                .expectedValue(PRIORITY_DATE_ORIGIN_REF, PRIORITY_DATE_ORIGIN_REF_VALUE, true);
+                        DUE_DATE_NON_WORKING_DAYS_OF_WEEK_VALUE, null)
+                .expectedValue(PRIORITY_DATE_ORIGIN_REF, PRIORITY_DATE_ORIGIN_REF_VALUE, null)
+                .expectedValue(DUE_DATE_ORIGIN, LocalDate.now(), null);
 
         if (isReviewQaCase) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_QA_CASE, true)
-                    .expectedValue(WORK_TYPE, REVIEW_CASE_WORK_TYPE, true);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_QA_CASE, null)
+                    .expectedValue(WORK_TYPE, REVIEW_CASE_WORK_TYPE, null);
         } else if (conditions.containsValue(READY_TO_ISSUE_STATE)
                 && conditions.containsKey("taskType")
                 && (conditions.get("taskType").equals(EXAMINE_DE_BONIS_NON)
@@ -182,44 +184,44 @@ public class ConfigurationExpectationBuilder {
             builder.expectedValue(DESCRIPTION, DESCRIPTION_EXAMINE_OTHER_CASES, true);
         } else if (conditions.containsValue(BO_CASE_WORKER_ESCALATION) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(REVIEW_SME_REFERRAL)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_SME_REFERRAL, true)
-                    .expectedValue(WORK_TYPE, DECISION_MAKING_WORK_WORK_TYPE, true);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_SME_REFERRAL, null)
+                    .expectedValue(WORK_TYPE, DECISION_MAKING_WORK_WORK_TYPE, null);
         } else if (conditions.containsValue(BO_CASE_WORKER_ESCALATION) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(EXAMINE_SME_REFERRAL)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_EXAMINE_SME_REFERRAL, true);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_EXAMINE_SME_REFERRAL, null);
         } else if (conditions.containsValue(READY_TO_ISSUE_STATE)) {
             builder.expectedValue(DESCRIPTION, DESCRIPTION_EXAMINE_DIGITAL_CASE_PROBATE_READY_TO_ISSUE_VALUE, true);
         } else if (conditions.containsValue(BO_CASE_STOPPED_STATE) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(RECTIFY_QA_CASE)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_RESOLVE_STOP, true);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_RESOLVE_STOP, null);
         } else if (conditions.containsValue(BO_REGISTRAR_ESCALATION) && conditions.containsKey("taskType")
                 && (conditions.get("taskType").equals(RESOLVE_REGISTRAR_ESCALATION_REFERRALS)
                 || conditions.get("taskType").equals(RESOLVE_REGISTRAR_ESCALATION_ORDERS))) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_REGISTRAR_DECISION, true);
-            builder.expectedValue(WORK_TYPE, DECISION_MAKING_WORK_TYPE_PROBATE, true);
-            builder.expectedValue(ROLE_CATEGORY, ROLE_CATEGORY_LO, true);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_REGISTRAR_DECISION, null);
+            builder.expectedValue(WORK_TYPE, DECISION_MAKING_WORK_TYPE_PROBATE, null);
+            builder.expectedValue(ROLE_CATEGORY, ROLE_CATEGORY_LO, null);
         } else if (conditions.containsValue(BO_REGISTRAR_ESCALATION) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(REVIEW_REGISTRAR_DECISION)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_REGISTRAR_DECISION, true);
-            builder.expectedValue(WORK_TYPE, APPLICATIONS_WORK_TYPE_PROBATE, true);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_REGISTRAR_DECISION, null);
+            builder.expectedValue(WORK_TYPE, APPLICATIONS_WORK_TYPE_PROBATE, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_CASE_STOPPED_AWAIT_REDEC_STATE) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(REDECLARATION)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_REDECLARATION_SOT_FOR_CASE_STOPPED_AWAIT_REDEC, true);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_REDECLARATION_SOT_FOR_CASE_STOPPED_AWAIT_REDEC, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_SOT_GENERATED_STATE) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(REDECLARATION)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_REDECLARATION_SOT_FOR_BO_SOT_GENERATED, true);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_REDECLARATION_SOT_FOR_BO_SOT_GENERATED, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_CASE_STOPPED_STATE) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(RESOLVE_STOPPED_CASE)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_RESOLVE_STOPPED_CASE, true);
-            builder.expectedValue(WORK_TYPE, RESOLVE_STOPPED_CASE_WORK_TYPE, true);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_RESOLVE_STOPPED_CASE, null);
+            builder.expectedValue(WORK_TYPE, RESOLVE_STOPPED_CASE_WORK_TYPE, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_REDEC_NOTIFICATION_SENT_STATE) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(RESOLVE_REDECLARATION)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_REDECLARATION_COMPLETE_ESCALATE_TO_REGISTER, true)
-                    .expectedValue(WORK_TYPE, STOPPED_APPLICATIONS, true);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_REDECLARATION_COMPLETE_ESCALATE_TO_REGISTER, null)
+                    .expectedValue(WORK_TYPE, STOPPED_APPLICATIONS, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(REVIEW_SPECIFIC_ACCESS_REQUEST_CTSC)
                 || conditions.containsValue(REVIEW_SPECIFIC_ACCESS_REQUEST_ADMIN)
@@ -254,12 +256,13 @@ public class ConfigurationExpectationBuilder {
                 .collect(Collectors.toList());
     }
 
-    public ConfigurationExpectationBuilder expectedValue(String name, Object value, boolean canReconfigure) {
-        expectations.put(name, Map.of(
-                "name", name,
-                "value", value,
-                "canReconfigure", canReconfigure
-        ));
+    public ConfigurationExpectationBuilder expectedValue(String name, Object value, Boolean canReconfigure) {
+        Map<String, Object> expectation = HashMap.newHashMap(3);
+        expectation.put("name", name);
+        expectation.put("value", value);
+        expectation.put("canReconfigure", canReconfigure);
+
+        expectations.put(name, expectation);
         return this;
     }
 
