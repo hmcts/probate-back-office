@@ -237,14 +237,15 @@ export class SolCreateCasePage extends BasePage {
   readonly solsDiedLocator = this.page.locator(`#solsDiedOrNotApplying_${admonWillDetailsConfig.optionYes}`);
   readonly solsResiduary = this.page.locator(`#solsResiduary_${admonWillDetailsConfig.optionYes}`);
   readonly caseListLocator = this.page.locator('//a[normalize-space()="Case list"]');
-  readonly caseViewTextLocator = this.page.getByText('Your cases');
-  readonly caseReferenceLocator = this.page.locator('//button[normalize-space()="Apply"]');
+  readonly caseViewTextLocator = this.page.getByRole('heading', { name: 'Case list' });
+  readonly caseReferenceLocator = this.page.getByRole('button', { name: `${commonConfig.filterApplyButton}` });
   readonly shareCaseButtonLocator = this.page.locator('#btn-share-button');
   readonly showAllTextLocator = this.page.locator('#accordion-with-summary-sections > div > button > span.govuk-accordion__show-all-text');
   readonly caseListHeadingLocator = this.page.getByRole('heading', { name: nocConfig.nocWaitForText });
   readonly cyaPageLocator = this.page.getByText("Check your answers");
   readonly goButtonLocator = this.page.getByRole("button", { name: "Go" });
   readonly addNewLocator = this.page.getByRole("button", { name: "Add new" }).first();
+  readonly nocLinkLocator = this.page.getByRole('link', { name: nocConfig.page1WaitForText });
 
   constructor(public readonly page: Page) {
     super(page);
@@ -583,7 +584,9 @@ export class SolCreateCasePage extends BasePage {
       this.page.getByText(makePaymentConfig.paymentStatusConfirmText)
     ).toBeVisible();
     await expect(this.cardServiceRequestLinkLocator).toBeEnabled();
-    await this.cardServiceRequestLinkLocator.click();
+    // await this.cardServiceRequestLinkLocator.click();
+    await this.navigateToCase(caseRef);
+    await this.page.getByRole('tab', { name: 'Service Request' }).click();
     await expect(this.page.getByText(caseRef).first()).toBeVisible();
     await expect(
       this.page.getByText(makePaymentConfig.paymentStatus)
@@ -1081,7 +1084,7 @@ export class SolCreateCasePage extends BasePage {
     await this.verifyPageLoad(this.sotUpdateRequiredYesLocator);
     await expect(this.sotUpdateRequiredYesLocator).toBeVisible();
     await this.sotUpdateRequiredYesLocator.click();
-    await this.waitForNavigationToComplete(commonConfig.continueButton);
+    await this.waitForNavigationToComplete(commonConfig.submitButton);
   }
 
   async selectReenterTask(task) {
@@ -1538,8 +1541,8 @@ export class SolCreateCasePage extends BasePage {
   }
 
   async verifyNoc(caseRef, caseType) {
-    await this.verifyPageLoad(this.page.getByText('Your cases'));
-    await expect(this.page.getByText('Your cases')).toBeVisible();
+    await this.verifyPageLoad(this.caseViewTextLocator);
+    await expect(this.caseViewTextLocator).toBeVisible();
     await this.navigateToCase(caseRef, false, caseType);
     await expect(this.page.getByRole('heading', { name: nocConfig.nocVerifyText })).toBeVisible();
     await expect(this.page.getByText(caseRef)).toBeHidden();
@@ -1561,8 +1564,8 @@ export class SolCreateCasePage extends BasePage {
     await this.verifyPageLoad(this.caseListHeadingLocator);
     await expect(this.caseListHeadingLocator).toBeVisible();
     await this.rejectCookies();
-    await expect(this.page.locator(nocConfig.xuiNocLocator)).toBeEnabled();
-    await this.waitForNavigationToComplete(nocConfig.xuiNocLocator)
+    await expect(this.nocLinkLocator).toBeEnabled();
+    await this.waitForNavigationToComplete(this.nocLinkLocator);
   }
 
   async nocPage1(caseRef) {
@@ -1599,8 +1602,8 @@ export class SolCreateCasePage extends BasePage {
     // await this.verifyPageLoad(this.page.getByText(nocConfig.confirmationPageWaitForText));
     await expect(this.page.getByText(nocConfig.confirmationPageWaitForText)).toBeVisible();
     await expect(this.page.getByText(caseRef)).toBeVisible();
-    await expect(this.page.locator(nocConfig.viewCaseLinkLocator)).toBeEnabled();
-    await this.waitForNavigationToComplete(nocConfig.viewCaseLinkLocator);
+    await expect(this.page.getByRole('link', { name: nocConfig.viewCaseLinkLocator })).toBeEnabled();
+    await this.waitForNavigationToComplete(this.page.getByRole('link', { name: nocConfig.viewCaseLinkLocator }));
   }
 
   async shareCaseSelection(sacCaseRefNumber) {
@@ -1608,14 +1611,14 @@ export class SolCreateCasePage extends BasePage {
     await this.verifyPageLoad(this.caseListLocator);
     await expect(this.caseListLocator).toBeVisible();
     await this.caseListLocator.click();
-    await expect(this.caseViewTextLocator).toBeVisible();
+    // await expect(this.caseViewTextLocator).toBeVisible();
     await this.page.locator('#wb-jurisdiction').selectOption(shareCaseConfig.case_Jurisdiction);
     await this.page.locator('#wb-case-type').selectOption(shareCaseConfig.caseType);
-    await this.page.locator('//button[normalize-space()="Apply"]').click();
+    await this.page.getByRole('button', { name: `${commonConfig.filterApplyButton}` }).click();
     await this.caseReferenceLocator.click();
     await this.page.getByLabel(shareCaseConfig.caseList_sortCase).click();
-    await expect(this.page.locator('//input[@id="select-' + sacCaseRefNumber + '"]')).toBeEnabled();
-    await this.page.locator('//input[@id="select-' + sacCaseRefNumber + '"]').click();
+    await expect(this.page.locator('//input[@id="consumer-select-' + sacCaseRefNumber + '"]')).toBeEnabled();
+    await this.page.locator('//input[@id="consumer-select-' + sacCaseRefNumber + '"]').click();
     await this.shareCaseButtonLocator.click();
     await this.page.waitForLoadState();
     // await this.page.waitForTimeout(10);
@@ -1625,11 +1628,15 @@ export class SolCreateCasePage extends BasePage {
     await this.page.locator(shareCaseConfig.shareCase_comboBoxLocator).fill('a');
     await this.showAllTextLocator.click();
     await this.page.locator(shareCaseConfig.shareCase_comboBoxLocator).click();
-    await this.page.locator(shareCaseConfig.shareCase_comboBoxLocator).fill('Te');
+    // await this.page.waitForTimeout(1000);
+    // await this.page.locator(shareCaseConfig.shareCase_comboBoxLocator).fill('Te');
+    await this.page.locator(shareCaseConfig.shareCase_comboBoxLocator).pressSequentially('Te', { delay: 2000 });
+    const option = this.page.getByRole('option', { name: shareCaseConfig.secondProbatePractitioner_value });
+    await expect(option).toBeVisible({ timeout: 10_000 });
     await this.page.getByRole('option', { name: shareCaseConfig.secondProbatePractitioner_value }).click();
     await expect(this.page.locator('#btn-add-user')).toBeEnabled();
     await this.page.locator('#btn-add-user').click();
-    await expect(this.page.getByText(shareCaseConfig.secondProbatePractitioner_email)).toBeVisible();
+    await expect(this.page.getByText(shareCaseConfig.secondProbatePractitioner_email).first()).toBeVisible();
     await expect(this.page.getByText(shareCaseConfig.caseAdded_Text)).toBeVisible();
     await this.page.getByRole('button', { name: 'Continue' }).click();
     await this.page.getByRole('button', { name: 'Confirm' }).click();
@@ -1641,9 +1648,9 @@ export class SolCreateCasePage extends BasePage {
     await expect(this.caseViewTextLocator).toBeVisible();
     await this.caseReferenceLocator.click();
     await this.page.getByLabel(shareCaseConfig.caseList_sortCase).click();
-    await expect(this.page.locator('//input[@id="select-' + sacCaseRefNumber + '"]')).toBeEnabled();
-    await this.page.locator('//input[@id="select-' + sacCaseRefNumber + '"]').click();
-    await this.waitForNavigationToComplete('#btn-share-button');
+    await expect(this.page.locator('//input[@id="consumer-select-' + sacCaseRefNumber + '"]')).toBeEnabled();
+    await this.page.locator('//input[@id="consumer-select-' + sacCaseRefNumber + '"]').click();
+    await this.waitForNavigationToComplete(this.shareCaseButtonLocator);
     await this.showAllTextLocator.click();
     await this.page.locator(`//tr[contains(.,"${testConfig.TestEnvProfUser}")]`).getByText('Remove').click();
     await expect(this.page.getByText(shareCaseConfig.caseRemoved_Text)).toBeVisible();

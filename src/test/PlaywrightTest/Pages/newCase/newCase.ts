@@ -191,7 +191,7 @@ export class CreateCasePage extends BasePage {
 
             await this.page.locator('#caveatorForenames').fill(createCaveatConfig.page3_caveator_forenames_update);
             await this.page.locator('#caveatorSurname').fill(createCaveatConfig.page3_caveator_surname_update);
-            await this.waitForNavigationToComplete(commonConfig.submitButton);
+            await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
         }
 
     }
@@ -512,7 +512,7 @@ export class CreateCasePage extends BasePage {
         }
     }
 
-    async checkMyAnswers(nextStepName: string) {
+    async checkMyAnswers(nextStepName: string, isWillLodgement?: boolean) {
         let eventSummaryPrefix = nextStepName;
         await expect(this.checkYourAnswersHeadingLocator).toBeVisible();
 
@@ -522,7 +522,11 @@ export class CreateCasePage extends BasePage {
         await this.page.locator('#field-trigger-description').fill(eventSummaryPrefix + eventSummaryConfig.comment);
 
         // await this.page.waitForTimeout(testConfig.CreateCaseDelay);
-        await this.waitForNavigationToComplete(commonConfig.submitButton);
+        if(isWillLodgement) {
+          await this.waitForNavigationToComplete(commonConfig.saveAndContinueButton);
+        } else {
+          await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
+        }
     }
 
     async enterIhtDetails(caseProgressConfig: CaseProgressConfig, optionValue: string) {
