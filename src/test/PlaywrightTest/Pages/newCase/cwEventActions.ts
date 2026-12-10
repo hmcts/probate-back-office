@@ -538,7 +538,7 @@ export class CwEventActionsPage extends BasePage {
     await this.verifyPageLoad(this.page.locator('#registrarEscalateReason'));
     await expect(this.page.locator('#registrarEscalateReason')).toBeEnabled();
     await this.page.locator('#registrarEscalateReason').selectOption('1: referrals');
-    await this.waitForNavigationToComplete(commonConfig.continueButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async caseProgressStopEscalateIssueCaseStopAgainReason() {
@@ -547,7 +547,7 @@ export class CwEventActionsPage extends BasePage {
     await this.page.locator('#boCaseStopReasonList_0_caseStopReason').selectOption('10: DocumentsRequired');
     await expect(this.page.locator('#boCaseStopReasonList_0_caseStopSubReasonDocRequired')).toBeEnabled();
     await this.page.locator('#boCaseStopReasonList_0_caseStopSubReasonDocRequired').selectOption('9: PA11');
-    await this.waitForNavigationToComplete(commonConfig.continueButton);
+    await this.waitForNavigationToComplete(commonConfig.cwSubmitButton);
   }
 
   async addRemissionAndRefund(caseRef) {
