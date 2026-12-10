@@ -354,7 +354,6 @@ export class BasePage {
   }
 
   async caseProgressContinueWithoutChangingAnything(numTimes = 1) {
-    const actualCount = numTimes - 1;
     for (let i = 0; i < numTimes; i++) {
       await expect(
         this.page.locator(commonConfig.submitButton).last(),
