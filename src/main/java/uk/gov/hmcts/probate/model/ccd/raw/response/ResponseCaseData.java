@@ -448,6 +448,7 @@ public class ResponseCaseData extends ResponseCaseDataParent {
     private final LocalDate firstRedecReminderSentDate;
     private String issueEarlySwitch;
     private String hasValidMatches;
+    private String reviewFinalWillSwitch;
     private final List<CollectionMember<UploadDocument>> cwDocumentUploadedList;
     private final String otherWholeBloodSiblings;
     private final String wholeBloodSiblingsDiedBeforeDeceased;
