@@ -424,7 +424,7 @@ else ""</text>
           <text>"description"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1m7yd36">
-          <text>"[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForRegistrarEscalations)"</text>
+          <text>if caseData.waCaseState = "BORegistrarEscalation" then "[Find Matches(Issue Grant)](/cases/case-details/${[CASE_REFERENCE]}/trigger/boFindMatchesForRegistrarEscalations)  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)  [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForRegistrarEscalations)" else "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)  [Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_17c3jqb">
           <text>true</text>

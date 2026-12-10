@@ -231,15 +231,18 @@ public class TaskAttributeConstants {
                     + "/trigger/resolveCWEscalation)  "
                     + "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/boEscalateToRegistrar)";
-    public static final String DESCRIPTION_REVIEW_REGISTRAR_DECISION =
-            "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/boIssueGrantForCaseMatching)  "
-                    + "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/boEscalateToRegistrar)  "
+    public static final String DESCRIPTION_REVIEW_REGISTRAR_DECISION_BO_REGISTRAR_ESCALATION =
+            "[Find Matches(Issue Grant)](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boFindMatchesForRegistrarEscalations)  "
                     + "[SME Referral](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/moveToCWEscalation)  "
                     + "[Stop Case](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/boStopCaseForRegistrarEscalations)";
+    public static final String DESCRIPTION_REVIEW_REGISTRAR_DECISION =
+            "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boEscalateToRegistrar)  "
+                    + "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boIssueGrantForCaseMatching)";
     public static final String DESCRIPTION_RESOLVE_STOPPED_CASE =
             "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/"
                     + "trigger/boIssueGrantForCaseMatching)  [Resolve stop]"

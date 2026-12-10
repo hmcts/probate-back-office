@@ -718,6 +718,19 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                                 .build()
                 ),
                 Arguments.of(
+                        REVIEW_REGISTRAR_DECISION,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(CASE_PRINTED_STATE)
+                                .isUrgent()
+                                .setEscalateToRegistrarUserIdamId(DEFAULT_ASSIGNEE)
+                                .build(),
+                        REVIEW_REGISTRAR_DECISION_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                        Map.of("taskType", REVIEW_REGISTRAR_DECISION,
+                                                "state", CASE_PRINTED_STATE))
+                                .build()
+                ),
+                Arguments.of(
                         REDECLARATION,
                         CaseDataBuilder.defaultWaCase()
                                 .setWaCaseState(BO_CASE_STOPPED_AWAIT_REDEC_STATE)
