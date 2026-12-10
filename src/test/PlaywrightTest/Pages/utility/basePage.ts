@@ -358,7 +358,7 @@ export class BasePage {
       await expect(
         this.page.locator(commonConfig.submitButton).last(),
       ).toBeEnabled();
-      await this.waitForNavigationToComplete(commonConfig.submitButton);
+      await this.waitForNavigationToComplete(this.page.locator(commonConfig.submitButton).last());
     }
   }
 
