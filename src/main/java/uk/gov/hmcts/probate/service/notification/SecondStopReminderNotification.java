@@ -49,6 +49,7 @@ public class SecondStopReminderNotification implements NotificationStrategy {
 
     @Override
     public Document sendNotification(CaseDetails caseDetails) throws NotificationClientException {
+        CaseStopReasonHelper.removeWelshRequiredStopReason(caseDetails);
         return notificationService.sendStopReminderEmail(caseDetails, false);
     }
 
@@ -104,6 +105,7 @@ public class SecondStopReminderNotification implements NotificationStrategy {
                     && firstStopReminderDate != null
                     && firstStopReminderDate.equals(referenceDate)
                     && lastModifiedDateForDormant != null
+                    && !CaseStopReasonHelper.isOnlyWelshRequiredReason(cd)
                     && lastModifiedDateForDormant.isBefore(referenceDate.atStartOfDay());
         };
     }
