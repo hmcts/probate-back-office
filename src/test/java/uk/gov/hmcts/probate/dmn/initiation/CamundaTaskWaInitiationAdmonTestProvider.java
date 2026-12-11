@@ -10,10 +10,13 @@ import java.util.stream.Stream;
 
 import static java.util.Collections.emptyList;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.additionalData;
+import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.additionalDataEvidenceHandledBlank;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.handOffReasonListWithHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.invalidHandOffReason;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADMON_TASK_TYPE_NAME;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADMON_WILL_TASK_TYPE_NAME;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.APPLY_FOR_GRANT_PAPER_APPLICATION_MAN_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.SERVICE_REQUEST_PAYMENT_SUCCESS;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ATTACH_SCANNED_DOCS_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_READY_TO_ISSUE_EVENT;
@@ -36,6 +39,12 @@ public class CamundaTaskWaInitiationAdmonTestProvider implements ArgumentsProvid
                 "taskId", EXAMINE_DIGITAL_CASE_ADMON,
                 "name", ADMON_TASK_TYPE_NAME,
                 "processCategories", "case progression,examineDigitalCaseAdmonWill"
+        );
+
+        Map<String,Object> examineDigitalCaseAdmonServiceRequestTaskAttributes = Map.of(
+                "taskId", EXAMINE_DIGITAL_CASE_ADMON,
+                "name", ADMON_WILL_TASK_TYPE_NAME,
+                "processCategories", "case progression"
         );
 
         Map<String,Object> examineDigitalCaseAdmonReadyToIssueTaskAttributes = Map.of(
@@ -352,6 +361,34 @@ public class CamundaTaskWaInitiationAdmonTestProvider implements ArgumentsProvid
                     additionalData(false, "admonWill", false,
                             emptyList(), true),
                     List.of(examineDigitalCaseAdmonReadyToIssueTaskAttributes)
+            ),
+            Arguments.of(
+                    SERVICE_REQUEST_PAYMENT_SUCCESS,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "admonWill", false,
+                            emptyList(), false),
+                    List.of(examineDigitalCaseAdmonServiceRequestTaskAttributes)
+            ),
+            Arguments.of(
+                    SERVICE_REQUEST_PAYMENT_SUCCESS,
+                    CASE_PRINTED_STATE,
+                    additionalData(true, "admonWill", false,
+                            emptyList(), false),
+                    emptyList()
+            ),
+            Arguments.of(
+                    SERVICE_REQUEST_PAYMENT_SUCCESS,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "other", false,
+                            emptyList(), false),
+                    emptyList()
+            ),
+            Arguments.of(
+                    SERVICE_REQUEST_PAYMENT_SUCCESS,
+                    CASE_PRINTED_STATE,
+                    additionalDataEvidenceHandledBlank("admonWill", false,
+                            emptyList(), false),
+                    emptyList()
             )
         );
     }
