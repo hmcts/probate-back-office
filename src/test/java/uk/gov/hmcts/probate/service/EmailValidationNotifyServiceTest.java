@@ -7,6 +7,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class EmailValidationNotifyServiceTest {
 
@@ -89,8 +90,7 @@ class EmailValidationNotifyServiceTest {
 
     @Test
     void shouldReturnNullWhenFormattingNull() {
-        final String expected = "NULL";
         final String actual = emailValidationNotifyService.formatEmailAddress(null);
-        assertEquals(expected, actual, "if given null input, should return \"NULL\"");
+        assertNull(actual, "if given null input, should return \"NULL\"");
     }
 }

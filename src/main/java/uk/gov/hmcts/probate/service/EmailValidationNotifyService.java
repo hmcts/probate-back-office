@@ -55,7 +55,7 @@ public class EmailValidationNotifyService extends EmailValidationService {
     public boolean validateEmailAddress(String emailAddress) {
         String formattedEmail = formatEmailAddress(emailAddress);
 
-        if ("NULL".equals(formattedEmail) || !isValid(formattedEmail)) {
+        if (formattedEmail == null || !isValid(formattedEmail)) {
             log.info("Invalid email address: {}", getHashedEmail(emailAddress));
             return false;
         }
@@ -119,7 +119,7 @@ public class EmailValidationNotifyService extends EmailValidationService {
 
     public String formatEmailAddress(String emailAddress) {
         if (emailAddress == null) {
-            return "NULL";
+            return null;
         }
 
         return stripAndRemoveObscureWhitespace(emailAddress)
