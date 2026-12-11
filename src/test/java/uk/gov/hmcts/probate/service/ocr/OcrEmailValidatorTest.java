@@ -4,6 +4,7 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import uk.gov.hmcts.probate.model.ocr.OCRField;
+import uk.gov.hmcts.probate.service.EmailValidationNotifyService;
 
 import java.util.HashMap;
 import java.util.List;
@@ -47,7 +48,7 @@ class OcrEmailValidatorTest {
 
     @BeforeEach
     public void setUp() {
-        ocrEmailValidator = new OcrEmailValidator();
+        ocrEmailValidator = new OcrEmailValidator(new EmailValidationNotifyService());
     }
 
 
