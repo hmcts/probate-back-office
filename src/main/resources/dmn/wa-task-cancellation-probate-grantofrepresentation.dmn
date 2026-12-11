@@ -2692,13 +2692,13 @@
       </rule>
       <rule id="DecisionRule_1rpc5cj">
         <inputEntry id="UnaryTests_17lgler">
-          <text></text>
+          <text>"BOCaseStoppedAwaitRedec"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_1ygw51d">
           <text>"boGenerateSOTForAwaitRedec"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_1ltq1ih">
-          <text>"BOCaseStoppedAwaitRedec"</text>
+          <text>"BOSotGenerated"</text>
         </inputEntry>
         <outputEntry id="LiteralExpression_00uaz0j">
           <text>"Reconfigure"</text>
@@ -2710,7 +2710,7 @@
           <text></text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1oe80zy">
-          <text></text>
+          <text>"redeclaration"</text>
         </outputEntry>
       </rule>
     </decisionTable>

@@ -30,6 +30,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPP
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_GENERATE_SOT_FOR_AWAIT_REDEC_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_REGISTRAR_ESCALATION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_SOT_GENERATED_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CANCEL_CHANGE_STATE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_PRINTED_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.HANDLE_EVIDENCE_EVENT;
@@ -62,6 +63,13 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
         List<Map<String, String>> action = List.of(
                 Map.of(
                         "action", "Reconfigure"
+                )
+        );
+
+        List<Map<String, String>> actionRedeclaration = List.of(
+                Map.of(
+                        "action", "Reconfigure",
+                        "processCategories", "redeclaration"
                 )
         );
         return Stream.of(
@@ -108,10 +116,10 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
                         action
                 ),
                 Arguments.of(
-                        null,
-                        BO_GENERATE_SOT_FOR_AWAIT_REDEC_EVENT,
                         BO_CASE_STOPPED_AWAIT_REDEC_STATE,
-                        action
+                        BO_GENERATE_SOT_FOR_AWAIT_REDEC_EVENT,
+                        BO_SOT_GENERATED_STATE,
+                        actionRedeclaration
                 )
         );
     }
