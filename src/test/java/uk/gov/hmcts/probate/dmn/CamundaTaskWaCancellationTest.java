@@ -66,12 +66,6 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
                 )
         );
 
-        List<Map<String, String>> actionRedeclaration = List.of(
-                Map.of(
-                        "action", "Reconfigure",
-                        "processCategories", "redeclaration"
-                )
-        );
         return Stream.of(
                 Arguments.of(
                         null,
@@ -119,7 +113,7 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
                         BO_CASE_STOPPED_AWAIT_REDEC_STATE,
                         BO_GENERATE_SOT_FOR_AWAIT_REDEC_EVENT,
                         BO_SOT_GENERATED_STATE,
-                        actionRedeclaration
+                        action
                 )
         );
     }
