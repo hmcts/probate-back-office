@@ -7606,6 +7606,53 @@ else false</text>
           <text>"case progression"</text>
         </outputEntry>
       </rule>
+      <rule id="DecisionRule_13ef67p">
+        <inputEntry id="UnaryTests_0k9sr8h">
+          <text>"solicitorPaymentSuccessCase","createCase","createCasePaymentSuccess","paymentSuccessApp"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ltlzdc">
+          <text>"CasePrinted"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bvc1do">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0g39lkl">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vevlu4">
+          <text>"admonWill"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1nyo7q3">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0oj83k0">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0sfsjr7">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0id95wy">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1p08h1x">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_01n76ym">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0kalhk9">
+          <text>"ExamineDigitalCaseAdmonCasePrinted"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0vju9it">
+          <text>"Examine Digital Case - Admon"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qjd2ei">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nt4rdx">
+          <text>"case progression"</text>
+        </outputEntry>
+      </rule>
     </decisionTable>
   </decision>
   <dmndi:DMNDI>

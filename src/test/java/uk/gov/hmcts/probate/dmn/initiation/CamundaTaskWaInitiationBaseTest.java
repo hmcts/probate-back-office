@@ -161,7 +161,7 @@ public class CamundaTaskWaInitiationBaseTest extends DmnDecisionTableBaseUnitTes
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
         assertThat(logic.getInputs().size(), is(11));
         assertThat(logic.getOutputs().size(), is(4));
-        assertThat(logic.getRules().size(), is(160));
+        assertThat(logic.getRules().size(), is(161));
     }
 
     @ParameterizedTest(name = "event id: {0} post event state: {1} additionalData: {2} expectation: {3}")
@@ -215,6 +215,7 @@ public class CamundaTaskWaInitiationBaseTest extends DmnDecisionTableBaseUnitTes
     @ArgumentsSource(CamundaTaskWaInitiationProveForeignWillEvidenceHandledTestProvider.class)
     @ArgumentsSource(CamundaTaskWaInitiationForeignDomicileEvidenceHandledTestProvider.class)
     @ArgumentsSource(CamundaTaskWaInitiationProbateCasePrintedTestProvider.class)
+    @ArgumentsSource(CamundaTaskWaInitiationAdmonCasePrintedTestProvider.class)
     void given_multiple_event_ids_should_evaluate_dmn_for_probate_scenarios(String eventId,
                                                                             String postEventState,
                                                                             Map<String, Object> additionalData,
