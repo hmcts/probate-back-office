@@ -92,13 +92,11 @@ public class ExceptionRecordController {
         List<OCRField> ocrFields = ocrPopulatedValueMapper.ocrPopulatedValueMapper(erRequest.getOcrFields());
 
         List<String> warnings = new ArrayList<>();
-        List<String> warningsMandatory = ocrToCCDMandatoryField
-                .ocrToCCDMandatoryFields(ocrFields, formType);
-        List<String> warningsNonMandatory = nonMandatoryFieldsValidator
-                .ocrToCCDNonMandatoryWarnings(ocrFields, formType);
+        warnings.addAll(
+                ocrToCCDMandatoryField.ocrToCCDMandatoryFields(ocrFields, formType));
+        warnings.addAll(
+                nonMandatoryFieldsValidator.ocrToCCDNonMandatoryWarnings(ocrFields, formType));
 
-        warnings.addAll(warningsMandatory);
-        warnings.addAll(warningsNonMandatory);
 
         if (!warnings.isEmpty()) {
             log.warn(warnings.toString());
