@@ -27,8 +27,10 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_CLOSE
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_QA_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_GENERATE_SOT_FOR_AWAIT_REDEC_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_REGISTRAR_ESCALATION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_SOT_GENERATED_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CANCEL_CHANGE_STATE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_PRINTED_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.HANDLE_EVIDENCE_EVENT;
@@ -63,6 +65,7 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
                         "action", "Reconfigure"
                 )
         );
+
         return Stream.of(
                 Arguments.of(
                         null,
@@ -105,6 +108,12 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
                         RESOLVE_SME_REFERRAL_EVENT,
                         READY_TO_ISSUE_STATE,
                         action
+                ),
+                Arguments.of(
+                        BO_CASE_STOPPED_AWAIT_REDEC_STATE,
+                        BO_GENERATE_SOT_FOR_AWAIT_REDEC_EVENT,
+                        BO_SOT_GENERATED_STATE,
+                        action
                 )
         );
     }
@@ -115,7 +124,7 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
         assertThat(logic.getInputs().size(), is(3));
         assertThat(logic.getOutputs().size(), is(4));
-        assertThat(logic.getRules().size(), is(116));
+        assertThat(logic.getRules().size(), is(117));
     }
 
     @ParameterizedTest(name = "[{index}] map data: {0}")

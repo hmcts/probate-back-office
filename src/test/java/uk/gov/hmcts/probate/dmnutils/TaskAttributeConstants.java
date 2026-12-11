@@ -251,7 +251,9 @@ public class TaskAttributeConstants {
                     + "[Assemble letter](/cases/case-details/${[CASE_REFERENCE]}/trigger/assembleLetter)  "
                     + "[Redeclaration Legal Statement](/cases/case-details/${[CASE_REFERENCE]}/trigger/"
                     + "boRedeclarationSoTForCaseStopped)";
-    public static final String DESCRIPTION_BO_REDECLARATION_SOT_FOR_CASE_STOPPED =
+    public static final String DESCRIPTION_BO_REDECLARATION_SOT_FOR_CASE_STOPPED_AWAIT_REDEC =
+            "[Generate Legal Statement](/cases/case-details/${[CASE_REFERENCE]}/trigger/boGenerateSOTForAwaitRedec)";
+    public static final String DESCRIPTION_BO_REDECLARATION_SOT_FOR_BO_SOT_GENERATED =
             "[Send Redec Notification](/cases/case-details/${[CASE_REFERENCE]}/trigger/boNotifyRedeclarationSOT)";
     public static final String DESCRIPTION_REVIEW_QA_CASE =
             "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}"
@@ -374,6 +376,7 @@ public class TaskAttributeConstants {
     public static final String BO_SELECT_FOR_QA_EVENT = "boSelectForQA";
     public static final String AUTO_SELECT_FOR_QA_CREATE_TASK_EVENT = "autoSelectForQACreateTask";
     public static final String SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT = "serviceRequestPaymentSuccess";
+    public static final String BO_GENERATE_SOT_FOR_AWAIT_REDEC_EVENT = "boGenerateSOTForAwaitRedec";
     public static final String SECTION_116_SKILL_CODE = "SKILL:ABA6:Section116";
     public static final String POWER_OF_ATTORNEY_SKILL_CODE = "SKILL:ABA6:PowerOfAttorney";
     public static final String RESEAL_FOREIGN_GRANT_SKILL_CODE = "SKILL:ABA6:ResealForeignGrant";
