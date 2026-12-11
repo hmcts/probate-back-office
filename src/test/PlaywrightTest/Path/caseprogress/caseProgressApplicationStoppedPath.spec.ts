@@ -5,6 +5,7 @@ import createCaseConfig from "../../Pages/createCase/createCaseConfig.json" with
 import caseProgressConfig from "../../Pages/caseProgressStandard/caseProgressConfig.json" with { type: "json" };
 import deceasedDetailsConfig from "../../Pages/solicitorApplyProbate/deceasedDetails/deceasedDetailsConfig.json" with { type: "json" };
 
+// comment to make a pr
 test.describe("01 BO Case Progress E2E - application stopped: complete", () => {
   test("01 BO Case Progress E2E - application stopped: complete @webkit", async ({
       basePage,
