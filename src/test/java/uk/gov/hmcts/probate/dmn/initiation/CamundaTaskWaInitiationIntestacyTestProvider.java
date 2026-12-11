@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 
 import static java.util.Collections.emptyList;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.additionalData;
+import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.additionalDataEvidenceHandledBlank;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.handOffReasonListWithHandOffReason;
 import static uk.gov.hmcts.probate.dmn.initiation.CamundaTaskWaInitiationBaseTest.invalidHandOffReason;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
@@ -18,6 +19,8 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_PRINTED_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CREATE_CHANGE_STATE_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DEATH_RECORD_VERIFICATION_FAILED_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DEATH_RECORD_VERIFIED_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_DIGITAL_CASE_INTESTACY;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_DIGITAL_CASE_INTESTACY_READY_TO_ISSUE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.INTESTACY_TASK_TYPE_NAME;
@@ -41,7 +44,6 @@ public class CamundaTaskWaInitiationIntestacyTestProvider implements ArgumentsPr
                 "name", INTESTACY_TASK_TYPE_NAME,
                 "processCategories", "case progression,examineDigitalCaseIntestacyReadyToIssue"
         );
-
 
         return Stream.of(
             Arguments.of(
@@ -548,6 +550,97 @@ public class CamundaTaskWaInitiationIntestacyTestProvider implements ArgumentsPr
                     additionalData(false, "intestacy", false,
                             emptyList(), true),
                     List.of(examineDigitalCaseIntestacyReadyToIssueTaskAttributes)
+            ),
+            // deathRecordVerified / deathRecordVerificationFailed share the handleEvidence / attachScannedDocs rule
+            Arguments.of(
+                    DEATH_RECORD_VERIFIED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "intestacy", false,
+                            emptyList(), true),
+                    List.of(examineDigitalCaseIntestacyTaskAttributes)
+            ),
+            // createTask false: a task already exists, so no duplicate
+            Arguments.of(
+                    DEATH_RECORD_VERIFIED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "intestacy", false,
+                            emptyList(), false),
+                    Collections.emptyList()
+            ),
+            Arguments.of(
+                    DEATH_RECORD_VERIFIED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(true, "intestacy", false,
+                            emptyList(), true),
+                    Collections.emptyList()
+            ),
+            // evidenceHandled blank
+            Arguments.of(
+                    DEATH_RECORD_VERIFIED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalDataEvidenceHandledBlank("intestacy", false,
+                            emptyList(), true),
+                    Collections.emptyList()
+            ),
+            Arguments.of(
+                    DEATH_RECORD_VERIFIED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "other", false,
+                            emptyList(), true),
+                    Collections.emptyList()
+            ),
+            // handoff reason present
+            Arguments.of(
+                    DEATH_RECORD_VERIFIED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "intestacy", false,
+                            handOffReasonListWithHandOffReason(invalidHandOffReason), true),
+                    Collections.emptyList()
+            ),
+            Arguments.of(
+                    DEATH_RECORD_VERIFICATION_FAILED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "intestacy", false,
+                            emptyList(), true),
+                    List.of(examineDigitalCaseIntestacyTaskAttributes)
+            ),
+            // createTask false: a task already exists, so no duplicate
+            Arguments.of(
+                    DEATH_RECORD_VERIFICATION_FAILED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "intestacy", false,
+                            emptyList(), false),
+                    Collections.emptyList()
+            ),
+            Arguments.of(
+                    DEATH_RECORD_VERIFICATION_FAILED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(true, "intestacy", false,
+                            emptyList(), true),
+                    Collections.emptyList()
+            ),
+            // evidenceHandled blank
+            Arguments.of(
+                    DEATH_RECORD_VERIFICATION_FAILED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalDataEvidenceHandledBlank("intestacy", false,
+                            emptyList(), true),
+                    Collections.emptyList()
+            ),
+            Arguments.of(
+                    DEATH_RECORD_VERIFICATION_FAILED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "other", false,
+                            emptyList(), true),
+                    Collections.emptyList()
+            ),
+            // handoff reason present
+            Arguments.of(
+                    DEATH_RECORD_VERIFICATION_FAILED_EVENT,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "intestacy", false,
+                            handOffReasonListWithHandOffReason(invalidHandOffReason), true),
+                    Collections.emptyList()
             )
         );
     }

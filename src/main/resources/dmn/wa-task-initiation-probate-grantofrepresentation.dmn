@@ -229,7 +229,7 @@ else false</text>
       </rule>
       <rule id="DecisionRule_0o5itpr">
         <inputEntry id="UnaryTests_1s2vxl8">
-          <text>"handleEvidence","attachScannedDocs"</text>
+          <text>"handleEvidence","attachScannedDocs","deathRecordVerified","deathRecordVerificationFailed"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_0g5ta0f">
           <text>"CasePrinted"</text>
