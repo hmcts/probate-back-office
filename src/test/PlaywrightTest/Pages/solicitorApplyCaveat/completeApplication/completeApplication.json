@@ -1,6 +1,6 @@
 {
   "page1_payment_type": "Fee account",
-  "page1_pBAANumber": "PBA0082126",
+  "page1_pBAANumber": "PBA9263510",
   "page1_paymentReference": "E2E PBA Caveat Payment Reference",
   "page1_submitButton": "Submit",
 
@@ -15,7 +15,7 @@
   "page3_app_ref": "SOL-123-456",
   "page3_application_fee": "Application fee £3.00",
   "page3_pay_method": "Payment method fee account",
-  "page3_pBA_Account": "Selected PBA account PBA0082126",
+  "page3_pBA_Account": "Selected PBA account PBA9263510",
   "page3_customer_Reference": "Customer reference E2E PBA Caveat Payment Reference",
   "caveat_expiry_date": "XX XXX XXXX",
 
