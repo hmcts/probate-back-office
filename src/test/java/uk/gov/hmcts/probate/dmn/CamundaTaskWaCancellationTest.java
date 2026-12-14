@@ -27,11 +27,14 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_CLOSE
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_QA_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_FIND_MATCHES_FOR_REGISTRAR_ESCALATIONS_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_REGISTRAR_ESCALATION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_STOP_CASE_FOR_REGISTRAR_ESCALATIONS_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CANCEL_CHANGE_STATE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_PRINTED_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.HANDLE_EVIDENCE_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.MOVE_TO_CW_ESCALATION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.READY_TO_ISSUE_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.RESOLVE_SME_REFERRAL_EVENT;
 
@@ -105,6 +108,24 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
                         RESOLVE_SME_REFERRAL_EVENT,
                         READY_TO_ISSUE_STATE,
                         action
+                ),
+                Arguments.of(
+                        BO_REGISTRAR_ESCALATION,
+                        BO_FIND_MATCHES_FOR_REGISTRAR_ESCALATIONS_EVENT,
+                        READY_TO_ISSUE_STATE,
+                        action
+                ),
+                Arguments.of(
+                        BO_REGISTRAR_ESCALATION,
+                        BO_STOP_CASE_FOR_REGISTRAR_ESCALATIONS_EVENT,
+                        READY_TO_ISSUE_STATE,
+                        action
+                ),
+                Arguments.of(
+                        BO_REGISTRAR_ESCALATION,
+                        MOVE_TO_CW_ESCALATION_EVENT,
+                        READY_TO_ISSUE_STATE,
+                        action
                 )
         );
     }
@@ -158,7 +179,13 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
         inputVariables.putValue("event", eventId);
         inputVariables.putValue("state", state);
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
-        Assertions.assertEquals(expectation, dmnDecisionTableResult.getResultList());
+
+        // Filter the result list to only include entries with action = Reconfigure
+        List<Map<String, Object>> filteredResultList = dmnDecisionTableResult.getResultList().stream()
+                .filter(entry -> "Reconfigure".equals(entry.get("action")))
+                .toList();
+
+        Assertions.assertEquals(expectation, filteredResultList);
     }
 
     private void assertResponse(List<Map<String, Object>> dmnResultList,

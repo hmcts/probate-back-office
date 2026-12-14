@@ -965,6 +965,15 @@ public class CancellationScenarioBuilder implements ArgumentsProvider {
                 ),
                 Arguments.of(
                         cancelWithProperties(
+                                "moveToCWEscalation",
+                                null,
+                                null,
+                                "handOffs",
+                                "Cancel"
+                        )
+                ),
+                Arguments.of(
+                        cancelWithProperties(
                                 "boIssueGrantForCaseMatching",
                                 null,
                                 null,
