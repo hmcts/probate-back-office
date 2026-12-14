@@ -201,11 +201,11 @@ public class ConfigurationExpectationBuilder {
             builder.expectedValue(ROLE_CATEGORY, ROLE_CATEGORY_LO, null);
         } else if (conditions.containsValue(BO_REGISTRAR_ESCALATION) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(REVIEW_REGISTRAR_DECISION)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_REGISTRAR_DECISION_BO_REGISTRAR_ESCALATION, null);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_REGISTRAR_DECISION_BO_REGISTRAR_ESCALATION, true);
             builder.expectedValue(WORK_TYPE, APPLICATIONS_WORK_TYPE_PROBATE, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsKey("taskType") && conditions.get("taskType").equals(REVIEW_REGISTRAR_DECISION)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_REGISTRAR_DECISION, null);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_REGISTRAR_DECISION, true);
             builder.expectedValue(WORK_TYPE, APPLICATIONS_WORK_TYPE_PROBATE, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_CASE_STOPPED_AWAIT_REDEC_STATE) && conditions.containsKey("taskType")
