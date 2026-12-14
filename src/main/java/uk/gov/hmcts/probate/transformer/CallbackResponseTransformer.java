@@ -1081,6 +1081,8 @@ public class CallbackResponseTransformer {
 
     private void clearHalfSiblingRelatedFields(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder) {
         responseCaseDataBuilder.anyLivingWholeBloodSiblings(null);
+        responseCaseDataBuilder.anyPredeceasedWholeBloodSiblings(null);
+        responseCaseDataBuilder.anyPredeceasedWholeBloodNiecesNephews(null);
         responseCaseDataBuilder.otherHalfBloodSiblings(null);
         responseCaseDataBuilder.halfBloodSiblingsDiedBeforeDeceased(null);
         responseCaseDataBuilder.halfBloodNiecesAndNephewsSurvived(null);
@@ -1130,6 +1132,8 @@ public class CallbackResponseTransformer {
                 caseDataAfter.getApplicantSameParentsAsDeceased())) {
             if (HALF_SIBLING.equalsIgnoreCase(caseDataBefore.getApplicantSameParentsAsDeceased())) {
                 responseCaseDataBuilder.anyLivingWholeBloodSiblings(null);
+                responseCaseDataBuilder.anyPredeceasedWholeBloodSiblings(null);
+                responseCaseDataBuilder.anyPredeceasedWholeBloodNiecesNephews(null);
             }
         }
         if (notEqual(caseDataBefore.getPrimaryApplicantAdoptedIn(), caseDataAfter.getPrimaryApplicantAdoptedIn())) {
@@ -1208,6 +1212,8 @@ public class CallbackResponseTransformer {
         responseCaseDataBuilder.deceasedAnyLivingParents(null);
         responseCaseDataBuilder.applicantSameParentsAsDeceased(null);
         responseCaseDataBuilder.anyLivingWholeBloodSiblings(null);
+        responseCaseDataBuilder.anyPredeceasedWholeBloodSiblings(null);
+        responseCaseDataBuilder.anyPredeceasedWholeBloodNiecesNephews(null);
     }
 
     private static void clearPPOrPAGrandchildRelatedFields(ResponseCaseDataBuilder<?, ?> responseCaseDataBuilder,
@@ -1821,6 +1827,8 @@ public class CallbackResponseTransformer {
             .applicantSameParentsAsDeceased(caseData.getApplicantSameParentsAsDeceased())
             .solsIntestacyExecutorList(caseData.getSolsIntestacyExecutorList())
             .anyLivingWholeBloodSiblings(getAnyLivingWholeBloodSiblingsForResponse(caseData))
+            .anyPredeceasedWholeBloodSiblings(caseData.getAnyPredeceasedWholeBloodSiblings())
+            .anyPredeceasedWholeBloodNiecesNephews(caseData.getAnyPredeceasedWholeBloodNiecesNephews())
             .createTask(caseData.getCreateTask())
             .selectForQAUserIdamId(caseData.getSelectForQAUserIdamId())
             .moveToCWEscalationUserIdamId(caseData.getMoveToCWEscalationUserIdamId())
