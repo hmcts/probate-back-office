@@ -12,6 +12,7 @@ import uk.gov.hmcts.probate.model.ccd.raw.request.CaseDetails;
 import uk.gov.hmcts.probate.model.ccd.raw.response.ResponseCaseData;
 import uk.gov.hmcts.probate.model.wa.TaskData;
 import uk.gov.hmcts.probate.model.wa.TaskTypes;
+import uk.gov.hmcts.probate.model.wa.UserTask;
 import uk.gov.hmcts.probate.security.SecurityUtils;
 import uk.gov.hmcts.probate.service.ccd.CcdClientApi;
 import uk.gov.hmcts.probate.utils.TaskUtils;
@@ -100,7 +101,8 @@ public class WaTaskService {
         return (callbackRequest, clientContext) -> {
             Set<HandoffReason> handOffReasonAfter = getGetHandOffReasons(callbackRequest.getCaseDetails());
 
-            Optional<TaskData> taskData = taskUtils.getTaskData(clientContext);
+            Optional<UserTask> userTaskData = taskUtils.getUserTaskData(clientContext);
+            Optional<TaskData> taskData = userTaskData.map(UserTask::getTaskData);
             String currentWaTaskHandOff = taskData.map(TaskData::getType)
                     .orElse("");
 
@@ -121,7 +123,8 @@ public class WaTaskService {
 
                 return !isTaskHandOffReasonRetained;
             }
-            return true;
+            return userTaskData.map(UserTask::isCompleteTask)
+                    .orElse(true);
         };
     }
 
