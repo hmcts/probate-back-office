@@ -2692,7 +2692,7 @@
       </rule>
       <rule id="DecisionRule_0y96j8g">
         <inputEntry id="UnaryTests_1sc5ej4">
-          <text>BORegistrarEscalation</text>
+          <text>"BORegistrarEscalation"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_0ky81nu">
           <text>"boFindMatchesForRegistrarEscalations","moveToCWEscalation","boStopCaseForRegistrarEscalations"</text>
