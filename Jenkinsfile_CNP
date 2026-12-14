@@ -135,8 +135,8 @@ static LinkedHashMap<String, Object> secret(String secretName, String envVar) {
 env.PACT_BROKER_FULL_URL = 'https://pact-broker.platform.hmcts.net'
 
 // Configure branches to sync with master branch
-// disable sync branch to all lower envs
-def branchesToSync = []
+// only disable sync branch to demo
+def branchesToSync = ['perftest', 'ithc']
 def githubApi = new GithubAPI(this) as Object
 
 def checkForEnableNightlyLabel(branch_name) {
