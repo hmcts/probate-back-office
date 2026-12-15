@@ -260,10 +260,13 @@ withPipeline("java", product, component) {
   syncBranchesWithMaster(branchesToSync)
   afterSuccess('checkout') {
       echo "environment: ${env.ENV}"
-      def subscription = 'nonprod'
-      if (env.ENV == 'demo') {
-          withSubscription(subscription) {
-              echo "Uploading dmn and bpmn diagrams"
+      if (env.ENV == 'ithc' || env.ENV == 'demo' || env.ENV == 'perftest') {
+          def subscriptions = [
+                  demo  : env.DEMO_SUBSCRIPTION_NAME ?: 'nonprod',
+                  perftest: env.PERFTEST_SUBSCRIPTION_NAME ?: 'qa',
+                  ithc    : env.ITHC_SUBSCRIPTION_NAME ?: 'qa'
+          ]
+          withSubscription(subscriptions[env.ENV], product, env.ENV) {
               uploadDmnDiagrams()
               uploadBpmnDiagram()
           }
@@ -364,6 +367,21 @@ withPipeline("java", product, component) {
     ]
     env.ENV = 'prod'
     // all the AAT tasks in the master pipeline finished, so we update the env variable to promote to prod tasks
+    env.S2S_URL_BASE = "http://rpe-service-auth-provider-prod.service.core-compute-prod.internal"
+    env.CAMUNDA_BASE_URL = "http://camunda-api-prod.service.core-compute-prod.internal"
+    withSubscription('prod', product, 'prod') {
+      withAzureKeyvault(
+              azureKeyVaultSecrets: [
+                      secret('s2sAuthTotpSecret', 'S2S_SECRET_PROD')
+              ],
+              keyVaultURLOverride: 'https://probate-prod.vault.azure.net/'
+      ) {
+          env.S2S_SECRET_PROD = env.S2S_SECRET_PROD
+      }
+    }
+
+    uploadDmnDiagrams()
+    uploadBpmnDiagram()
   }
 
   afterSuccess('highleveldatasetup') {
@@ -385,6 +403,8 @@ withPipeline("java", product, component) {
     env.ENV='aat'
     env.PROBATE_WA_ENABLED = false
     env.PROBATE_GS_ENABLED = true
+    setCommonEnvVariables()
+    env.CAMUNDA_BASE_URL = "http://camunda-api-aat.service.core-compute-aat.internal"
     enablePactAs([AppPipelineDsl.PactRoles.CONSUMER])
   }
 
@@ -466,6 +486,8 @@ withPipeline("java", product, component) {
 
   before('functionalTest:aat') {
     env.SERVICES_CORECASEDATA_BASEURL = "http://ccd-data-store-api-aat.service.core-compute-aat.internal"
+    uploadDmnDiagrams()
+    uploadBpmnDiagram()
   }
 }
 
