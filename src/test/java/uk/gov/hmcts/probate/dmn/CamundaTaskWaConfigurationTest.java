@@ -25,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static uk.gov.hmcts.probate.DmnDecisionTable.WA_TASK_CONFIGURATION_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.CamundaVerifier.resultsMatchUsingNameKey;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_MATCHING_ISSUE_GRANT_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_QA_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
@@ -102,6 +103,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CAS
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CASE_INTESTACY;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CASE_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_REGISTRAR_DECISION;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_REGISTRAR_DECISION_CASE_MATCHING_ISSUE_GRANT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_REGISTRAR_DECISION_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_ADMIN;
@@ -731,6 +733,19 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                                 .build()
                 ),
                 Arguments.of(
+                        REVIEW_REGISTRAR_DECISION_CASE_MATCHING_ISSUE_GRANT,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .setEscalateToRegistrarUserIdamId(DEFAULT_ASSIGNEE)
+                                .build(),
+                        REVIEW_REGISTRAR_DECISION_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                        Map.of("taskType", REVIEW_REGISTRAR_DECISION_CASE_MATCHING_ISSUE_GRANT,
+                                                "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE))
+                                .build()
+                ),
+                Arguments.of(
                         REDECLARATION,
                         CaseDataBuilder.defaultWaCase()
                                 .setWaCaseState(BO_CASE_STOPPED_AWAIT_REDEC_STATE)
@@ -858,7 +873,7 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
         assertThat(logic.getInputs().size(), is(2));
         assertThat(logic.getOutputs().size(), is(3));
-        assertEquals(40, logic.getRules().size());
+        assertEquals(41, logic.getRules().size());
     }
 
     @ParameterizedTest(name = ParameterizedTest.DEFAULT_DISPLAY_NAME)

@@ -95,6 +95,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CAS
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CASE_INTESTACY;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CASE_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_REGISTRAR_DECISION;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_REGISTRAR_DECISION_CASE_MATCHING_ISSUE_GRANT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_ADMIN;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_CTSC;
@@ -205,6 +206,11 @@ public class ConfigurationExpectationBuilder {
             builder.expectedValue(WORK_TYPE, APPLICATIONS_WORK_TYPE_PROBATE, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsKey("taskType") && conditions.get("taskType").equals(REVIEW_REGISTRAR_DECISION)) {
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_REGISTRAR_DECISION, true);
+            builder.expectedValue(WORK_TYPE, APPLICATIONS_WORK_TYPE_PROBATE, null);
+            builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
+        } else if (conditions.containsKey("taskType")
+                && conditions.get("taskType").equals(REVIEW_REGISTRAR_DECISION_CASE_MATCHING_ISSUE_GRANT)) {
             builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_REGISTRAR_DECISION, true);
             builder.expectedValue(WORK_TYPE, APPLICATIONS_WORK_TYPE_PROBATE, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);

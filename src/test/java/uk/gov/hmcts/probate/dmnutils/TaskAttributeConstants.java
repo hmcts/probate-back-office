@@ -427,6 +427,8 @@ public class TaskAttributeConstants {
 
     public static final String REVIEW_REGISTRAR_DECISION_EVENT = "registrarsDecision";
     public static final String REVIEW_REGISTRAR_DECISION = "ReviewRegistrarDecision";
+    public static final String REVIEW_REGISTRAR_DECISION_CASE_MATCHING_ISSUE_GRANT =
+            "ReviewRegistrarDecisionCaseMatchingIssueGrant";
     public static final String REVIEW_REGISTRAR_DECISION_TASK_TYPE_NAME = "Review Registrar's Decision";
 
     public static final String RESOLVE_STOPPED_CASE = "ResolveStoppedCase";

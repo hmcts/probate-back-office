@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="wa-initiation-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.32.0">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="wa-initiation-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.33.1">
   <decision id="wa-task-initiation-probate-grantofrepresentation" name="Task initiation DMN" camunda:historyTimeToLive="P90D">
     <decisionTable id="DecisionTable_0jtevuc" hitPolicy="COLLECT">
       <input id="Input_1" label="Event Id" camunda:inputVariable="eventId">
@@ -3561,6 +3561,53 @@ else false</text>
           <text></text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1mm8p9e">
+          <text>"case progression"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0009j5p">
+        <inputEntry id="UnaryTests_0nju4wp">
+          <text>"registrarsDecision","createChangeState"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_06nriy7">
+          <text>"BOCaseMatchingIssueGrant"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0v0q2h1">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1b42dys">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_030llrk">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ypego1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0jx80b9">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0a2ucn8">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19qlk3g">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19er6og">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1p9g9t5">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0x90uy2">
+          <text>"ReviewRegistrarDecisionCaseMatchingIssueGrant"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1xyl8a5">
+          <text>"Review Registrar's Decision"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0n40ar6">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0d20w90">
           <text>"case progression"</text>
         </outputEntry>
       </rule>
