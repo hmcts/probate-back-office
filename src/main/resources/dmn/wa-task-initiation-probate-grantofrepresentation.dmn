@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="wa-initiation-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.32.0">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="wa-initiation-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.49.0">
   <decision id="wa-task-initiation-probate-grantofrepresentation" name="Task initiation DMN" camunda:historyTimeToLive="P90D">
     <decisionTable id="DecisionTable_0jtevuc" hitPolicy="COLLECT">
       <input id="Input_1" label="Event Id" camunda:inputVariable="eventId">
@@ -3296,7 +3296,7 @@ else false</text>
           <text></text>
         </inputEntry>
         <inputEntry id="UnaryTests_1wxihwl">
-          <text>-</text>
+          <text>"gop"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_1k0i9ji">
           <text>-</text>
@@ -3317,7 +3317,7 @@ else false</text>
           <text></text>
         </inputEntry>
         <outputEntry id="LiteralExpression_1l7w8c3">
-          <text>"ReviewSMEReferral"</text>
+          <text>"ReviewSMEReferralProbate"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1124qge">
           <text>"Review SME Referral"</text>
@@ -3326,6 +3326,147 @@ else false</text>
           <text></text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0shv3z4">
+          <text>"case progression"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0b5he4z">
+        <inputEntry id="UnaryTests_1n7ccik">
+          <text>"moveToCWEscalation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0uwdkf9">
+          <text>"BOCaseWorkerEscalation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1w21ij4">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_13khhaz">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0skhw8o">
+          <text>"intestacy"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0g4b8nj">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_17ql37l">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1o2adj4">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ne4yjj">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0396spz">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1g32hu9">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1wy1tgv">
+          <text>"ReviewSMEReferralIntestacy"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0sa1opp">
+          <text>"Review SME Referral"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1mox8wc">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1szmk24">
+          <text>"case progression"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_148w78i">
+        <inputEntry id="UnaryTests_1sj84pf">
+          <text>"moveToCWEscalation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0zewlpf">
+          <text>"BOCaseWorkerEscalation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_16xb4wf">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1v27vhe">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_00zs7wa">
+          <text>"admonWill"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0wkp45m">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19atwe9">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0wcuovn">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0makz0x">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1nxhd4t">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0qcmbg3">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1yqajv0">
+          <text>"ReviewSMEReferralAdmonWill"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1cg12aw">
+          <text>"Review SME Referral"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0jrcyw0">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0mcpwgq">
+          <text>"case progression"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1u0c42c">
+        <inputEntry id="UnaryTests_083oq7e">
+          <text>"moveToCWEscalation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0q9j9wg">
+          <text>"BOCaseWorkerEscalation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_05zlper">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0cp45f1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_13n84ie">
+          <text>"adColligendaBona"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_12pqkxs">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0t30tsj">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ytjgly">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ag4ozx">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ioscoq">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_11whwmd">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1718hd1">
+          <text>"ReviewSMEReferralAdColligendaBona"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1kpur7e">
+          <text>"Review SME Referral"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0y5v4kk">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1qejy4o">
           <text>"case progression"</text>
         </outputEntry>
       </rule>

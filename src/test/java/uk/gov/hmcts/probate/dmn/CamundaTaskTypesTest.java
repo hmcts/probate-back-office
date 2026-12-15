@@ -123,7 +123,10 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CAS
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_QA_CASE_PROBATE_TASK_TYPE_NAME;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_REGISTRAR_DECISION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_REGISTRAR_DECISION_TASK_TYPE_NAME;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_PROBATE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_INTESTACY;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_ADMON_WILL;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_AD_COLLIGENDA_BONA;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_TASK_TYPE_NAME;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_JUDICIARY;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SPECIFIC_ACCESS_REQUEST_JUDICIARY_TASK_TYPE_NAME;
@@ -353,7 +356,19 @@ class CamundaTaskTypesTest extends DmnDecisionTableBaseUnitTest {
                 ),
                 Map.of(
                         "taskTypeName", REVIEW_SME_REFERRAL_TASK_TYPE_NAME,
-                        "taskTypeId", REVIEW_SME_REFERRAL
+                        "taskTypeId", REVIEW_SME_REFERRAL_PROBATE
+                ),
+                Map.of(
+                        "taskTypeName", REVIEW_SME_REFERRAL_TASK_TYPE_NAME,
+                        "taskTypeId", REVIEW_SME_REFERRAL_INTESTACY
+                ),
+                Map.of(
+                        "taskTypeName", REVIEW_SME_REFERRAL_TASK_TYPE_NAME,
+                        "taskTypeId", REVIEW_SME_REFERRAL_ADMON_WILL
+                ),
+                Map.of(
+                        "taskTypeName", REVIEW_SME_REFERRAL_TASK_TYPE_NAME,
+                        "taskTypeId", REVIEW_SME_REFERRAL_AD_COLLIGENDA_BONA
                 ),
                 Map.of(
                         "taskTypeName", RESOLVE_REGISTRAR_ESCALATION_REFERRALS_TASK_TYPE_NAME,
@@ -433,7 +448,7 @@ class CamundaTaskTypesTest extends DmnDecisionTableBaseUnitTest {
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
         assertThat(logic.getInputs().size(), is(1));
         assertThat(logic.getOutputs().size(), is(2));
-        assertThat(logic.getRules().size(), is(69));
+        assertThat(logic.getRules().size(), is(72));
     }
 
     @ParameterizedTest(name = "retrieve all task type data")

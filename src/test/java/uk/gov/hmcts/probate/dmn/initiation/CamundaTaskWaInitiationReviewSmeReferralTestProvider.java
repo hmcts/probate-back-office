@@ -16,14 +16,35 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADMON_WILL_CA
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.AD_COLLIGENDA_BONA_CASE_TYPE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.GOP_CASE_TYPE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.INTESTACY_CASE_TYPE;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_PROBATE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_INTESTACY;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_ADMON_WILL;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.REVIEW_SME_REFERRAL_AD_COLLIGENDA_BONA;
 
 public class CamundaTaskWaInitiationReviewSmeReferralTestProvider implements ArgumentsProvider {
 
     @Override
     public Stream<? extends Arguments> provideArguments(ExtensionContext context) throws Exception {
-        Map<String,Object> reviewSMEReferralTaskAttributes = Map.of(
-                "taskId", REVIEW_SME_REFERRAL,
+        Map<String,Object> reviewSMEReferralProbateTaskAttributes = Map.of(
+                "taskId", REVIEW_SME_REFERRAL_PROBATE,
+                "name", "Review SME Referral",
+                "processCategories", "case progression"
+        );
+
+        Map<String,Object> reviewSMEReferralIntestacyTaskAttributes = Map.of(
+                "taskId", REVIEW_SME_REFERRAL_INTESTACY,
+                "name", "Review SME Referral",
+                "processCategories", "case progression"
+        );
+
+        Map<String,Object> reviewSMEReferralAdmonWillTaskAttributes = Map.of(
+                "taskId", REVIEW_SME_REFERRAL_ADMON_WILL,
+                "name", "Review SME Referral",
+                "processCategories", "case progression"
+        );
+
+        Map<String,Object> reviewSMEReferralAdColligendaBonaTaskAttributes = Map.of(
+                "taskId", REVIEW_SME_REFERRAL_AD_COLLIGENDA_BONA,
                 "name", "Review SME Referral",
                 "processCategories", "case progression"
         );
@@ -47,14 +68,14 @@ public class CamundaTaskWaInitiationReviewSmeReferralTestProvider implements Arg
                         "BOCaseWorkerEscalation",
                         additionalData(true, "",true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
-                        List.of(reviewSMEReferralTaskAttributes)
+                        Collections.emptyList()
                 ),
                 Arguments.of(
                         "moveToCWEscalation",
                         "BOCaseWorkerEscalation",
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
-                        List.of(reviewSMEReferralTaskAttributes)
+                        Collections.emptyList()
                 ),
                 Arguments.of(
                         "moveToCWEscalation",
@@ -89,14 +110,14 @@ public class CamundaTaskWaInitiationReviewSmeReferralTestProvider implements Arg
                         "BOCaseWorkerEscalation",
                         additionalData(true, GOP_CASE_TYPE,true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
-                        List.of(reviewSMEReferralTaskAttributes)
+                        List.of(reviewSMEReferralProbateTaskAttributes)
                 ),
                 Arguments.of(
                         "moveToCWEscalation",
                         "BOCaseWorkerEscalation",
                         additionalData(false, GOP_CASE_TYPE,true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
-                        List.of(reviewSMEReferralTaskAttributes)
+                        List.of(reviewSMEReferralProbateTaskAttributes)
                 ),
                 Arguments.of(
                         "moveToCWEscalation",
@@ -131,14 +152,14 @@ public class CamundaTaskWaInitiationReviewSmeReferralTestProvider implements Arg
                         "BOCaseWorkerEscalation",
                         additionalData(true, ADMON_WILL_CASE_TYPE,true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
-                        List.of(reviewSMEReferralTaskAttributes)
+                        List.of(reviewSMEReferralAdmonWillTaskAttributes)
                 ),
                 Arguments.of(
                         "moveToCWEscalation",
                         "BOCaseWorkerEscalation",
                         additionalData(false, ADMON_WILL_CASE_TYPE,true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
-                        List.of(reviewSMEReferralTaskAttributes)
+                        List.of(reviewSMEReferralAdmonWillTaskAttributes)
                 ),
                 Arguments.of(
                         "moveToCWEscalation",
@@ -173,14 +194,14 @@ public class CamundaTaskWaInitiationReviewSmeReferralTestProvider implements Arg
                         "BOCaseWorkerEscalation",
                         additionalData(true, INTESTACY_CASE_TYPE,true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
-                        List.of(reviewSMEReferralTaskAttributes)
+                        List.of(reviewSMEReferralIntestacyTaskAttributes)
                 ),
                 Arguments.of(
                         "moveToCWEscalation",
                         "BOCaseWorkerEscalation",
                         additionalData(false, INTESTACY_CASE_TYPE,true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
-                        List.of(reviewSMEReferralTaskAttributes)
+                        List.of(reviewSMEReferralIntestacyTaskAttributes)
                 ),
                 Arguments.of(
                         "moveToCWEscalation",
@@ -215,14 +236,14 @@ public class CamundaTaskWaInitiationReviewSmeReferralTestProvider implements Arg
                         "BOCaseWorkerEscalation",
                         additionalData(true, AD_COLLIGENDA_BONA_CASE_TYPE,true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
-                        List.of(reviewSMEReferralTaskAttributes)
+                        List.of(reviewSMEReferralAdColligendaBonaTaskAttributes)
                 ),
                 Arguments.of(
                         "moveToCWEscalation",
                         "BOCaseWorkerEscalation",
                         additionalData(false, AD_COLLIGENDA_BONA_CASE_TYPE,true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
-                        List.of(reviewSMEReferralTaskAttributes)
+                        List.of(reviewSMEReferralAdColligendaBonaTaskAttributes)
                 ),
                 Arguments.of(
                         "moveToCWEscalation",

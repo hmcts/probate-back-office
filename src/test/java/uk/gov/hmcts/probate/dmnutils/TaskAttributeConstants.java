@@ -118,7 +118,10 @@ public class TaskAttributeConstants {
     public static final String EXAMINE_SECTION_116_CASE_PRINTED = "ExamineSection116CasePrinted";
     public static final String EXAMINE_FOREIGN_WILL = "ExamineForeignWill";
     public static final String EXAMINE_TRUST_CORPORATION = "ExamineTrustCorporation";
-    public static final String REVIEW_SME_REFERRAL = "ReviewSMEReferral";
+    public static final String REVIEW_SME_REFERRAL_PROBATE = "ReviewSMEReferralProbate";
+    public static final String REVIEW_SME_REFERRAL_INTESTACY = "ReviewSMEReferralIntestacy";
+    public static final String REVIEW_SME_REFERRAL_ADMON_WILL = "ReviewSMEReferralAdmonWill";
+    public static final String REVIEW_SME_REFERRAL_AD_COLLIGENDA_BONA = "ReviewSMEReferralAdColligendaBona";
     public static final String EXAMINE_SME_REFERRAL = "ExamineSMEReferral";
     public static final String REVIEW_QA_CASE_PROBATE = "ReviewQACaseProbate";
     public static final String REVIEW_QA_CASE_INTESTACY = "ReviewQACaseIntestacy";
@@ -403,6 +406,9 @@ public class TaskAttributeConstants {
     public static final String EXAMINE_INCAPACITY_RULE_35_CASE_PRINTED
             = "ExamineIncapacityRule35CasePrinted";
     public static final String PROBATE_SME_SKILL_CODE = "SKILL:ABA6:ProbateSME";
+    public static final String INTESTACY_SME_SKILL_CODE = "SKILL:ABA6:IntestacySME";
+    public static final String ADMON_SME_SKILL_CODE = "SKILL:ABA6:AdmonSME";
+    public static final String AD_COLLIGENDA_BONA_SME_SKILL_CODE = "SKILL:ABA6:AdColligendaBonaSME";
 
     public static final String DECISION_MAKING_WORK_TYPE_PROBATE = "decision_making_work";
     public static final String RESOLVE_REGISTRAR_ESCALATION_EVENT = "boEscalateToRegistrar";

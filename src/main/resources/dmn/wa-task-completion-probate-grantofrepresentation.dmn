@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="wa-completion-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.32.0">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="wa-completion-definition" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.49.0">
   <decision id="wa-task-completion-probate-grantofrepresentation" name="Task completion DMN" camunda:historyTimeToLive="P90D">
     <decisionTable id="DecisionTable_01re27m" hitPolicy="COLLECT">
       <input id="eventId" label="Event ID" biodi:width="614">
@@ -586,9 +586,42 @@
           <text>"handleEvidence"</text>
         </inputEntry>
         <outputEntry id="LiteralExpression_1kqokkl">
-          <text>"ReviewSMEReferral"</text>
+          <text>"ReviewSMEReferralProbate"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0ldnynn">
+          <text>"Auto"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0e60xxz">
+        <inputEntry id="UnaryTests_1oqrky6">
+          <text>"handleEvidence"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1li2on1">
+          <text>"ReviewSMEReferralIntestacy"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_01lsr0c">
+          <text>"Auto"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0e7lhcq">
+        <inputEntry id="UnaryTests_14onal0">
+          <text>"handleEvidence"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_12pqxqr">
+          <text>"ReviewSMEReferralAdmonWill"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_01rembl">
+          <text>"Auto"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0kfg1r1">
+        <inputEntry id="UnaryTests_17td8xn">
+          <text>"handleEvidence"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1x6fowu">
+          <text>"ReviewSMEReferralAdColligendaBona"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0x8yzio">
           <text>"Auto"</text>
         </outputEntry>
       </rule>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_1kep5qz" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.50.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.0.0">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_1kep5qz" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.0.0">
   <decision id="wa-task-types-probate-grantofrepresentation" name="Task Types DMN" camunda:historyTimeToLive="P90D">
     <decisionTable id="DecisionTable_17knzal" hitPolicy="COLLECT">
       <input id="Input_1">
@@ -634,14 +634,50 @@
         </outputEntry>
       </rule>
       <rule id="DecisionRule_1t3otn1">
-        <description>RSMER</description>
+        <description>RSMERP</description>
         <inputEntry id="UnaryTests_162tcfo">
           <text></text>
         </inputEntry>
         <outputEntry id="LiteralExpression_1qha2nz">
-          <text>"ReviewSMEReferral"</text>
+          <text>"ReviewSMEReferralProbate"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0e905fp">
+          <text>"Review SME Referral"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0b3e4yx">
+        <description>RSMERI</description>
+        <inputEntry id="UnaryTests_007vrbr">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_187qe8w">
+          <text>"ReviewSMEReferralIntestacy"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06x10mc">
+          <text>"Review SME Referral"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0vqxvl9">
+        <description>RSMERAW</description>
+        <inputEntry id="UnaryTests_074wsnf">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1s3sr2q">
+          <text>"ReviewSMEReferralAdmonWill"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_16xvsmf">
+          <text>"Review SME Referral"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1x0hc4b">
+        <description>RSMERACB</description>
+        <inputEntry id="UnaryTests_1el1irh">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_11kx44q">
+          <text>"ReviewSMEReferralAdColligendaBona"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0oecp16">
           <text>"Review SME Referral"</text>
         </outputEntry>
       </rule>
