@@ -315,6 +315,7 @@ public class TaskAttributeConstants {
 
     public static final String PROBATE_TASK_TYPE_NAME = "Examine Digital Case - Probate";
     public static final String ADMON_TASK_TYPE_NAME = "Examine Digital Case - Admon";
+    public static final String ADMON_WILL_TASK_TYPE_NAME = "Examine Digital Case - Admon Will";
     public static final String INTESTACY_TASK_TYPE_NAME = "Examine Digital Case - Intestacy";
     public static final String DE_BONIS_NON_TASK_TYPE_NAME = "Examine - De Bonis Non";
     public static final String FIAT_WILL_TASK_TYPE_NAME = "Examine - Fiat Will";
