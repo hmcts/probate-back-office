@@ -1880,16 +1880,8 @@ public class CallbackResponseTransformer {
     }
 
     private String getAnyPredeceasedWholeBloodSiblingsForResponse(CaseData caseData) {
-        if (!isDigitalSolicitorIntestacyCase(caseData)) {
-            return caseData.getAnyPredeceasedWholeBloodSiblings();
-        }
-
-        boolean isSiblingRelationship = SIBLING.equalsIgnoreCase(caseData.getSolsApplicantRelationshipToDeceased());
-        boolean hasOneParentSame = HALF_SIBLING.equalsIgnoreCase(caseData.getApplicantSameParentsAsDeceased());
-        boolean noLivingWholeBloodSiblings = NO.equalsIgnoreCase(getAnyLivingWholeBloodSiblingsForResponse(caseData));
-        boolean isNoLivingWholeBloodSiblings = isSiblingRelationship && hasOneParentSame && noLivingWholeBloodSiblings;
-
-        if (isNoLivingWholeBloodSiblings) {
+        if (!isDigitalSolicitorIntestacyCase(caseData)
+                || NO.equalsIgnoreCase(getAnyLivingWholeBloodSiblingsForResponse(caseData))) {
             return caseData.getAnyPredeceasedWholeBloodSiblings();
         }
 
@@ -1897,19 +1889,8 @@ public class CallbackResponseTransformer {
     }
 
     private String getAnyPredeceasedWholeBloodNiecesNephewsForResponse(CaseData caseData) {
-        if (!isDigitalSolicitorIntestacyCase(caseData)) {
-            return caseData.getAnyPredeceasedWholeBloodNiecesNephews();
-        }
-
-        boolean isSiblingRelationship = SIBLING.equalsIgnoreCase(caseData.getSolsApplicantRelationshipToDeceased());
-        boolean hasOneParentSame = HALF_SIBLING.equalsIgnoreCase(caseData.getApplicantSameParentsAsDeceased());
-        boolean noLivingWholeBloodSiblings = NO.equalsIgnoreCase(getAnyLivingWholeBloodSiblingsForResponse(caseData));
-        boolean hasPredeceasedWholeBloodSiblings =
-                YES.equalsIgnoreCase(getAnyPredeceasedWholeBloodSiblingsForResponse(caseData));
-        boolean isPredeceasedWholeNiecesNephews = isSiblingRelationship && hasOneParentSame
-                && noLivingWholeBloodSiblings && hasPredeceasedWholeBloodSiblings;
-
-        if (isPredeceasedWholeNiecesNephews) {
+        if (!isDigitalSolicitorIntestacyCase(caseData)
+                || YES.equalsIgnoreCase(getAnyPredeceasedWholeBloodSiblingsForResponse(caseData))) {
             return caseData.getAnyPredeceasedWholeBloodNiecesNephews();
         }
 
