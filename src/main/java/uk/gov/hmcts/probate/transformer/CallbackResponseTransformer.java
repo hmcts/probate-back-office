@@ -1827,8 +1827,8 @@ public class CallbackResponseTransformer {
             .applicantSameParentsAsDeceased(caseData.getApplicantSameParentsAsDeceased())
             .solsIntestacyExecutorList(caseData.getSolsIntestacyExecutorList())
             .anyLivingWholeBloodSiblings(getAnyLivingWholeBloodSiblingsForResponse(caseData))
-            .anyPredeceasedWholeBloodSiblings(caseData.getAnyPredeceasedWholeBloodSiblings())
-            .anyPredeceasedWholeBloodNiecesNephews(caseData.getAnyPredeceasedWholeBloodNiecesNephews())
+            .anyPredeceasedWholeBloodSiblings(getAnyPredeceasedWholeBloodSiblingsForResponse(caseData))
+            .anyPredeceasedWholeBloodNiecesNephews(getAnyPredeceasedWholeBloodNiecesNephewsForResponse(caseData))
             .createTask(caseData.getCreateTask())
             .selectForQAUserIdamId(caseData.getSelectForQAUserIdamId())
             .moveToCWEscalationUserIdamId(caseData.getMoveToCWEscalationUserIdamId())
@@ -1874,6 +1874,43 @@ public class CallbackResponseTransformer {
         boolean isHalfBloodSibling = isSiblingRelationship && hasOneParentSame;
         if (isHalfBloodSibling) {
             return caseData.getAnyLivingWholeBloodSiblings();
+        }
+
+        return null;
+    }
+
+    private String getAnyPredeceasedWholeBloodSiblingsForResponse(CaseData caseData) {
+        if (!isDigitalSolicitorIntestacyCase(caseData)) {
+            return caseData.getAnyPredeceasedWholeBloodSiblings();
+        }
+
+        boolean isSiblingRelationship = SIBLING.equalsIgnoreCase(caseData.getSolsApplicantRelationshipToDeceased());
+        boolean hasOneParentSame = HALF_SIBLING.equalsIgnoreCase(caseData.getApplicantSameParentsAsDeceased());
+        boolean noLivingWholeBloodSiblings = NO.equalsIgnoreCase(getAnyLivingWholeBloodSiblingsForResponse(caseData));
+        boolean isNoLivingWholeBloodSiblings = isSiblingRelationship && hasOneParentSame && noLivingWholeBloodSiblings;
+
+        if (isNoLivingWholeBloodSiblings) {
+            return caseData.getAnyPredeceasedWholeBloodSiblings();
+        }
+
+        return null;
+    }
+
+    private String getAnyPredeceasedWholeBloodNiecesNephewsForResponse(CaseData caseData) {
+        if (!isDigitalSolicitorIntestacyCase(caseData)) {
+            return caseData.getAnyPredeceasedWholeBloodNiecesNephews();
+        }
+
+        boolean isSiblingRelationship = SIBLING.equalsIgnoreCase(caseData.getSolsApplicantRelationshipToDeceased());
+        boolean hasOneParentSame = HALF_SIBLING.equalsIgnoreCase(caseData.getApplicantSameParentsAsDeceased());
+        boolean noLivingWholeBloodSiblings = NO.equalsIgnoreCase(getAnyLivingWholeBloodSiblingsForResponse(caseData));
+        boolean hasPredeceasedWholeBloodSiblings =
+                YES.equalsIgnoreCase(getAnyPredeceasedWholeBloodSiblingsForResponse(caseData));
+        boolean isPredeceasedWholeNiecesNephews = isSiblingRelationship && hasOneParentSame
+                && noLivingWholeBloodSiblings && hasPredeceasedWholeBloodSiblings;
+
+        if (isPredeceasedWholeNiecesNephews) {
+            return caseData.getAnyPredeceasedWholeBloodNiecesNephews();
         }
 
         return null;

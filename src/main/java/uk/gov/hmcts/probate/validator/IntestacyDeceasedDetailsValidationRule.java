@@ -29,8 +29,8 @@ public class IntestacyDeceasedDetailsValidationRule implements ValidationRule {
     public static final String LIVING_PARENTS_WELSH = "livingParentsWelsh";
     public static final String LIVING_WHOLE_SIBLING = "livingWholeBloodSiblings";
     public static final String LIVING_WHOLE_SIBLING_WELSH = "livingWholeBloodSiblingsWelsh";
-    public static final String LIVING_WHOLE_SIBLING_NIECES_NEPHEWS = "livingwholeBloodSiblingNiecesNephews";
-    public static final String LIVING_WHOLE_SIBLING_NIECES_NEPHEWS_WELSH = "livingwholeBloodSiblingNiecesNephewsWelsh";
+    public static final String LIVING_WHOLE_SIBLING_NIECES_NEPHEWS = "livingWholeBloodSiblingNiecesNephews";
+    public static final String LIVING_WHOLE_SIBLING_NIECES_NEPHEWS_WELSH = "livingWholeBloodSiblingNiecesNephewsWelsh";
     private final BusinessValidationMessageService businessValidationMessageService;
 
     public List<FieldErrorResponse> validate(CCDData ccdData) {

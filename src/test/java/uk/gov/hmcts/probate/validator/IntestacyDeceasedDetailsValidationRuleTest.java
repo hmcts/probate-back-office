@@ -204,7 +204,7 @@ class IntestacyDeceasedDetailsValidationRuleTest {
     }
 
     @Test
-    void shouldValidateFailureIfHalfSiblingHasLivingwholeBloodSiblingNiecesNephewsWelsh() {
+    void shouldValidateFailureIfHalfSiblingHasLivingwholeBloodSiblingNiecesNephews() {
         when(deceasedMock.getApplicantSameParentsAsDeceased()).thenReturn(HALF_SIBLING);
         when(deceasedMock.getAnyLivingWholeBloodSiblings()).thenReturn(NO);
         when(deceasedMock.getAnyPredeceasedWholeBloodSiblings()).thenReturn(YES);
@@ -213,6 +213,7 @@ class IntestacyDeceasedDetailsValidationRuleTest {
         List<FieldErrorResponse> validationErrors = underTest.validate(ccdDataMock);
 
         assertEquals(LIVING_WHOLE_SIBLING_NIECES_NEPHEWS, validationErrors.getFirst().getCode());
+
     }
 
 }
