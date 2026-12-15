@@ -237,7 +237,7 @@ export class SolCreateCasePage extends BasePage {
   readonly solsDiedLocator = this.page.locator(`#solsDiedOrNotApplying_${admonWillDetailsConfig.optionYes}`);
   readonly solsResiduary = this.page.locator(`#solsResiduary_${admonWillDetailsConfig.optionYes}`);
   readonly caseListLocator = this.page.locator('//a[normalize-space()="Case list"]');
-  readonly caseViewTextLocator = this.page.getByText('Your cases');
+  readonly caseViewTextLocator = this.page.getByRole('heading', { name: nocConfig.nocWaitForText });
   readonly caseReferenceLocator = this.page.locator('//button[normalize-space()="Apply"]');
   readonly shareCaseButtonLocator = this.page.locator('#btn-share-button');
   readonly showAllTextLocator = this.page.locator('#accordion-with-summary-sections > div > button > span.govuk-accordion__show-all-text');
@@ -1538,8 +1538,8 @@ export class SolCreateCasePage extends BasePage {
   }
 
   async verifyNoc(caseRef, caseType) {
-    await this.verifyPageLoad(this.page.getByText('Your cases'));
-    await expect(this.page.getByText('Your cases')).toBeVisible();
+    await this.verifyPageLoad(this.page.getByRole('heading', { name: nocConfig.nocWaitForText }));
+    await expect(this.page.getByRole('heading', { name: nocConfig.nocWaitForText })).toBeVisible();
     await this.navigateToCase(caseRef, false, caseType);
     await expect(this.page.getByRole('heading', { name: nocConfig.nocVerifyText })).toBeVisible();
     await expect(this.page.getByText(caseRef)).toBeHidden();
@@ -1614,8 +1614,8 @@ export class SolCreateCasePage extends BasePage {
     await this.page.locator('//button[normalize-space()="Apply"]').click();
     await this.caseReferenceLocator.click();
     await this.page.getByLabel(shareCaseConfig.caseList_sortCase).click();
-    await expect(this.page.locator('//input[@id="select-' + sacCaseRefNumber + '"]')).toBeEnabled();
-    await this.page.locator('//input[@id="select-' + sacCaseRefNumber + '"]').click();
+    await expect(this.page.locator('//input[@id="consumer-select-' + sacCaseRefNumber + '"]')).toBeEnabled();
+    await this.page.locator('//input[@id="consumer-select-' + sacCaseRefNumber + '"]').click();
     await this.shareCaseButtonLocator.click();
     await this.page.waitForLoadState();
     // await this.page.waitForTimeout(10);
@@ -1641,8 +1641,8 @@ export class SolCreateCasePage extends BasePage {
     await expect(this.caseViewTextLocator).toBeVisible();
     await this.caseReferenceLocator.click();
     await this.page.getByLabel(shareCaseConfig.caseList_sortCase).click();
-    await expect(this.page.locator('//input[@id="select-' + sacCaseRefNumber + '"]')).toBeEnabled();
-    await this.page.locator('//input[@id="select-' + sacCaseRefNumber + '"]').click();
+    await expect(this.page.locator('//input[@id="consumer-select-' + sacCaseRefNumber + '"]')).toBeEnabled();
+    await this.page.locator('//input[@id="consumer-select-' + sacCaseRefNumber + '"]').click();
     await this.waitForNavigationToComplete('#btn-share-button');
     await this.showAllTextLocator.click();
     await this.page.locator(`//tr[contains(.,"${testConfig.TestEnvProfUser}")]`).getByText('Remove').click();
