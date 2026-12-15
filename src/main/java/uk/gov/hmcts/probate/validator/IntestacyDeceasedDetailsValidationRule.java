@@ -67,6 +67,8 @@ public class IntestacyDeceasedDetailsValidationRule implements ValidationRule {
                 codes.add(LIVING_WHOLE_SIBLING_WELSH);
             }
             if (isSibling && HALF_SIBLING.equalsIgnoreCase(deceased.getApplicantSameParentsAsDeceased())
+                    && NO.equalsIgnoreCase(deceased.getAnyLivingWholeBloodSiblings())
+                    && YES.equalsIgnoreCase(deceased.getAnyPredeceasedWholeBloodSiblings())
                     && YES.equalsIgnoreCase(deceased.getAnyPredeceasedWholeBloodNiecesNephews())) {
                 codes.add(LIVING_WHOLE_SIBLING_NIECES_NEPHEWS);
                 codes.add(LIVING_WHOLE_SIBLING_NIECES_NEPHEWS_WELSH);
