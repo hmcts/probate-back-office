@@ -17,6 +17,7 @@
   "surviving_parentsText": "Were there any living parents of the deceased at the time of their death?",
   "niece_surviving_parentsText": "Is one of the co-applicant’s parents a predeceased whole-blood sibling of the deceased?",
   "halfNiece_surviving_parentsText": "Is one of the co-applicant’s parents a predeceased half-blood sibling of the deceased?",
+  "wholeNiece_surviving_issueText": "Did the pre-deceased whole blood sibling of the deceased have any issue who survived the deceased?",
   "niece_parent_adoptionText": "Was this parent adopted in to the family?",
   "niece_parent_adoptedOutText": "Was this parent adopted out of the family?",
   "siblingType_Text": "Did the applicant share both the same parents as the deceased?",
