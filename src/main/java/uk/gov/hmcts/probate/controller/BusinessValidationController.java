@@ -103,6 +103,7 @@ import static uk.gov.hmcts.probate.model.DocumentType.LEGAL_STATEMENT_PROBATE_TR
 import static uk.gov.hmcts.probate.model.State.APPLICATION_RECEIVED;
 import static uk.gov.hmcts.probate.model.State.APPLICATION_RECEIVED_NO_DOCS;
 import static uk.gov.hmcts.probate.model.StateConstants.STATE_BO_SOT_GENERATED;
+import static uk.gov.hmcts.reform.probate.model.cases.CaseState.Constants.BO_CASE_MATCHING_ISSUE_GRANT_NAME;
 import static uk.gov.hmcts.reform.probate.model.cases.CaseState.Constants.BO_CASE_STOPPED_AWAIT_REDEC_NAME;
 import static uk.gov.hmcts.reform.probate.model.cases.CaseState.Constants.BO_CASE_STOPPED_NAME;
 import static uk.gov.hmcts.reform.probate.model.cases.CaseState.Constants.BO_REGISTRAR_ESCALATION_NAME;
@@ -647,8 +648,10 @@ public class BusinessValidationController {
             });
         }
         if (CHANGE_STATE_EVENT.equalsIgnoreCase(callbackRequest.getEventId())
-                && BO_REGISTRAR_ESCALATION_NAME.equalsIgnoreCase(callbackRequest.getCaseDetails()
-                .getData().getTransferToState())) {
+                && (BO_REGISTRAR_ESCALATION_NAME.equalsIgnoreCase(callbackRequest.getCaseDetails()
+                .getData().getTransferToState())
+                || BO_CASE_MATCHING_ISSUE_GRANT_NAME.equalsIgnoreCase(callbackRequest.getCaseDetails()
+                .getData().getTransferToState()))) {
             setEscalateToRegistrarUserFromCaseworker(callbackRequest, caseworkerInfo);
         }
         CallbackResponse response = callbackResponseTransformer.transferToState(callbackRequest, caseworkerInfo);
