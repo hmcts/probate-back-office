@@ -10,7 +10,7 @@
 
   "page6_paymentType": "Fee account",
   "page6_payAccountNum": "1234",
-  "page6_pBAANumber": "PBA0082126",
+  "page6_pBAANumber": "PBA9263510",
   "page6_paymentReference": "E2E PBA Payment Reference",
 
   "page7_waitForText":"Complete application",
@@ -21,7 +21,7 @@
   "page8_feeForCertifiedCopies": "Fee for certified copies £4.00",
   "page8_totalFeeAmount": "Fee amount £532.00",
   "page8_paymentMethod": "Payment method fee account",
-  "page8_pBAAccount": "Selected PBA account PBA0082126",
+  "page8_pBAAccount": "Selected PBA account PBA9263510",
   "page8_customerReference": "Customer application reference E2E PBA Payment Reference",
 
   "optionYes": "Yes",
