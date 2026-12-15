@@ -36,6 +36,7 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: -Xms128m -Xmx256m
       SERVER_PORT: 8080
+      # dummy jwt key for local development, this is not used in production
       JWT_KEY: wThK0f0/lh3FlxFcL4xUWDMI5C1J9KyQBgXV4wseh1e5J1uYJIjvTvArHxQDrYoHJ23xFxjHkOnvNbR5dXRoxA==
       MICROSERVICEKEYS_CCD_DATA: "AAAAAAAAAAAAAAAA"
       MICROSERVICEKEYS_CCD_GW: "AAAAAAAAAAAAAAAA"
@@ -149,10 +150,10 @@ services:
       - BAR_PAYMENTS_EMAIL_SUBJECT=Docker Env Bar Payments Reconciliation Report
       - FEATURE_PAYMENTS_SEARCH=true
       - FEES_REGISTER_URL=https://fees-api:8080
-      - GOV_PAY_AUTH_KEY_CMC=la0ohpqa9er1bub2hddieeesc6sabbbqn4smkkve7s9ailn3n9d3hbnhc3
-      - GOV_PAY_AUTH_KEY_DIVORCE_FRONTEND=la0ohpqa9er1bub2hddieeesc6sabbbqn4smkkve7s9ailn3n9d3hbnhc3
-      - GOV_PAY_AUTH_KEY_PROBATE_FRONTEND=la0ohpqa9er1bub2hddieeesc6sabbbqn4smkkve7s9ailn3n9d3hbnhc3
-      - GOV_PAY_AUTH_KEY_PROBATE_BACKEND=la0ohpqa9er1bub2hddieeesc6sabbbqn4smkkve7s9ailn3n9d3hbnhc3
+      - GOV_PAY_AUTH_KEY_CMC=${GOV_PAY_AUTH_KEY_CMC:-dummy-key}
+      - GOV_PAY_AUTH_KEY_DIVORCE_FRONTEND=${GOV_PAY_AUTH_KEY_DIVORCE_FRONTEND:-dummy-key}
+      - GOV_PAY_AUTH_KEY_PROBATE_FRONTEND=${GOV_PAY_AUTH_KEY_PROBATE_FRONTEND:-dummy-key}
+      - GOV_PAY_AUTH_KEY_PROBATE_BACKEND=${GOV_PAY_AUTH_KEY_PROBATE_BACKEND:-dummy-key}
       - GOV_PAY_OPERATIONAL_SERVICES=ccd_gw
       - GOV_PAY_URL=https://publicapi.payments.service.gov.uk/v1/payments
       - payments.report.file.location=.
@@ -198,7 +199,7 @@ services:
       - ASB_CONNECTION_STRING=some-azure-service-bus-connection-string
       - APPINSIGHTS_INSTRUMENTATIONKEY=DUMMY
       - CORE_CASE_DATA_API_URL=http://ccd-data-store-api:4452
-      - LAUNCH_DARKLY_SDK_KEY=sdk-06456c8b-312c-475c-b154-ca585f5ca063
+      - LAUNCH_DARKLY_SDK_KEY=${LAUNCH_DARKLY_PAY_SDK_KEY:}
       - SPRING_PROFILES_ACTIVE=local,liberataMock
     ports:
       - 8383:8080
