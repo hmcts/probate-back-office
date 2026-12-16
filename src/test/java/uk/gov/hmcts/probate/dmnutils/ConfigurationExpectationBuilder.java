@@ -12,6 +12,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADDITIONAL_PR
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADDITIONAL_PROPERTIES_ROLE_ASSIGNMENT_ID_VALUE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.APPLICATIONS_WORK_TYPE_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ASSIGNEE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_MATCHING_ISSUE_GRANT_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_WORKER_ESCALATION;
@@ -32,6 +33,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_E
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_EXAMINE_SME_REFERRAL;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REGISTRAR_DECISION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_RESOLVE_STOPPED_CASE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_RESOLVE_STOPPED_CASE_CASE_MATCHING_ISSUE_GRANT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_QA_CASE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_REGISTRAR_DECISION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_SME_REFERRAL;
@@ -210,6 +212,11 @@ public class ConfigurationExpectationBuilder {
         } else if (conditions.containsValue(BO_CASE_STOPPED_STATE) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(RESOLVE_STOPPED_CASE)) {
             builder.expectedValue(DESCRIPTION, DESCRIPTION_RESOLVE_STOPPED_CASE, null);
+            builder.expectedValue(WORK_TYPE, RESOLVE_STOPPED_CASE_WORK_TYPE, null);
+            builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
+        } else if (conditions.containsValue(BO_CASE_MATCHING_ISSUE_GRANT_STATE) && conditions.containsKey("taskType")
+                && conditions.get("taskType").equals(RESOLVE_STOPPED_CASE)) {
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_RESOLVE_STOPPED_CASE_CASE_MATCHING_ISSUE_GRANT, null);
             builder.expectedValue(WORK_TYPE, RESOLVE_STOPPED_CASE_WORK_TYPE, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_REDEC_NOTIFICATION_SENT_STATE) && conditions.containsKey("taskType")

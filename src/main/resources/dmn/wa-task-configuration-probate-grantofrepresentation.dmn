@@ -546,7 +546,7 @@ else ""</text>
           <text>"description"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_06fcgns">
-          <text>"[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)  [Resolve stop](/cases/case-details/${[CASE_REFERENCE]}/trigger/boResolveStop)  [Handle supplementary evidence](/cases/case-details/${[CASE_REFERENCE]}/trigger/handleEvidence)  [Request for Information](/cases/case-details/${[CASE_REFERENCE]}/trigger/boRequestInfoForCaseStopped)  [Assemble letter](/cases/case-details/${[CASE_REFERENCE]}/trigger/assembleLetter)  [Redeclaration Legal Statement](/cases/case-details/${[CASE_REFERENCE]}/trigger/boRedeclarationSoTForCaseStopped)"</text>
+          <text>if caseData.waCaseState = "BOCaseMatchingIssueGrant" then "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)" else "[Resolve stop](/cases/case-details/${[CASE_REFERENCE]}/trigger/boResolveStop)  [Handle supplementary evidence](/cases/case-details/${[CASE_REFERENCE]}/trigger/handleEvidence)  [Request for Information](/cases/case-details/${[CASE_REFERENCE]}/trigger/boRequestInfoForCaseStopped)  [Assemble letter](/cases/case-details/${[CASE_REFERENCE]}/trigger/assembleLetter)  [Redeclaration Legal Statement](/cases/case-details/${[CASE_REFERENCE]}/trigger/boRedeclarationSoTForCaseStopped)"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0bxkxty">
           <text></text>
