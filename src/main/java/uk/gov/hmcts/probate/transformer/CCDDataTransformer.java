@@ -156,6 +156,8 @@ public class CCDDataTransformer {
             .deceasedAnyLivingDescendants(caseData.getDeceasedAnyLivingDescendants())
             .applicantSameParentsAsDeceased(caseData.getApplicantSameParentsAsDeceased())
             .anyLivingWholeBloodSiblings(caseData.getAnyLivingWholeBloodSiblings())
+            .anyPredeceasedWholeBloodSiblings(caseData.getAnyPredeceasedWholeBloodSiblings())
+            .anyPredeceasedWholeBloodNiecesNephews(caseData.getAnyPredeceasedWholeBloodNiecesNephews())
             .build();
     }
 
