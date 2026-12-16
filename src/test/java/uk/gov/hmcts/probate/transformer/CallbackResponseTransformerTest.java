@@ -1305,6 +1305,89 @@ class CallbackResponseTransformerTest {
     }
 
     @Test
+    void shouldRetainPredeceasedWholeBloodSiblingsAnswerForHalfSibling() {
+        caseDataBuilder.solsApplicantRelationshipToDeceased(SIBLING)
+                .applicantSameParentsAsDeceased(HALF_SIBLING)
+                .applicationType(SOLICITOR)
+                .caseType(CASE_TYPE_INTESTACY)
+                .channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .anyLivingWholeBloodSiblings(NO)
+                .anyPredeceasedWholeBloodSiblings(YES);
+
+        when(callbackRequestMock.getEventId()).thenReturn(SOLICITOR_UPDATE_INTESTACY_EVENT);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        CallbackResponse callbackResponse =
+                underTest.transformWithConditionalStateChange(
+                        callbackRequestMock, CHANGED_STATE, CASEWORKER_USERINFO);
+
+        assertEquals(YES, callbackResponse.getData().getAnyPredeceasedWholeBloodSiblings());
+    }
+
+    @Test
+    void shouldClearPredeceasedWholeBloodSiblingsAnswerForNonSibling() {
+        caseDataBuilder.solsApplicantRelationshipToDeceased(CHILD)
+                .applicantSameParentsAsDeceased(HALF_SIBLING)
+                .applicationType(SOLICITOR)
+                .caseType(CASE_TYPE_INTESTACY)
+                .channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .anyLivingWholeBloodSiblings(NO)
+                .anyPredeceasedWholeBloodSiblings(YES);
+
+        when(callbackRequestMock.getEventId()).thenReturn(SOLICITOR_UPDATE_INTESTACY_EVENT);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        CallbackResponse callbackResponse =
+                underTest.transformWithConditionalStateChange(
+                        callbackRequestMock, CHANGED_STATE, CASEWORKER_USERINFO);
+
+        assertNull(callbackResponse.getData().getAnyPredeceasedWholeBloodSiblings());
+    }
+
+    @Test
+    void shouldRetainPredeceasedWholeBloodNiecesNephewsAnswerForHalfSibling() {
+        caseDataBuilder.solsApplicantRelationshipToDeceased(SIBLING)
+                .applicantSameParentsAsDeceased(HALF_SIBLING)
+                .applicationType(SOLICITOR)
+                .caseType(CASE_TYPE_INTESTACY)
+                .channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .anyLivingWholeBloodSiblings(NO)
+                .anyPredeceasedWholeBloodSiblings(YES)
+                .anyPredeceasedWholeBloodNiecesNephews(YES);
+
+        when(callbackRequestMock.getEventId()).thenReturn(SOLICITOR_UPDATE_INTESTACY_EVENT);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        CallbackResponse callbackResponse =
+                underTest.transformWithConditionalStateChange(
+                        callbackRequestMock, CHANGED_STATE, CASEWORKER_USERINFO);
+
+        assertEquals(YES,
+                callbackResponse.getData().getAnyPredeceasedWholeBloodNiecesNephews());
+    }
+
+    @Test
+    void shouldClearPredeceasedWholeBloodNiecesNephewsAnswerWhenNoPredeceasedWholeBloodSiblings() {
+        caseDataBuilder.solsApplicantRelationshipToDeceased(SIBLING)
+                .applicantSameParentsAsDeceased(HALF_SIBLING)
+                .applicationType(SOLICITOR)
+                .caseType(CASE_TYPE_INTESTACY)
+                .channelChoice(CHANNEL_CHOICE_DIGITAL)
+                .anyLivingWholeBloodSiblings(NO)
+                .anyPredeceasedWholeBloodSiblings(NO)
+                .anyPredeceasedWholeBloodNiecesNephews(YES);
+
+        when(callbackRequestMock.getEventId()).thenReturn(SOLICITOR_UPDATE_INTESTACY_EVENT);
+        when(caseDetailsMock.getData()).thenReturn(caseDataBuilder.build());
+
+        CallbackResponse callbackResponse =
+                underTest.transformWithConditionalStateChange(
+                        callbackRequestMock, CHANGED_STATE, CASEWORKER_USERINFO);
+
+        assertNull(callbackResponse.getData().getAnyPredeceasedWholeBloodNiecesNephews());
+    }
+
+    @Test
     void shouldConvertRequestToDataBeanForPaymentWithLegalStatementDocNullWhenPdfServiceTemplateIsNull() {
         Document document = Document.builder()
             .documentLink(documentLinkMock)
