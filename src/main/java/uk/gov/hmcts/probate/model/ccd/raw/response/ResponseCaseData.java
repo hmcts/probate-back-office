@@ -462,6 +462,8 @@ public class ResponseCaseData extends ResponseCaseDataParent {
     private final String childAlive;
     private final String isApplicantParentDeceasedChild;
     private final String anyLivingWholeBloodSiblings;
+    private final String anyPredeceasedWholeBloodSiblings;
+    private final String anyPredeceasedWholeBloodNiecesNephews;
     private String createTask;
     private String selectForQAUserIdamId;
     private String moveToCWEscalationUserIdamId;
