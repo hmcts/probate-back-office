@@ -20,8 +20,8 @@ import serviceRequestTabConfig from "../../../Pages/caseDetails/solicitorApplyPr
 import serviceRequestReviewTabConfig from "../../../Pages/caseDetails/solicitorApplyProbate/serviceRequestReviewTabConfig.json" with { type: "json" };
 import caseProgressConfig from "../../../Pages/caseProgressStandard/caseProgressConfig.json" with { type: "json" };
 
-test.describe("Solicitor - Apply Grant of probate - No Will (Intestacy) - Whole Blood Siblings", () => {
-  test("Solicitor - Apply Grant of probate - No Will (Intestacy) - Whole Blood Siblings", async ({
+test.describe("Solicitor - Apply Grant of probate - No Will (Intestacy) - Half Blood Siblings", () => {
+  test("Solicitor - Apply Grant of probate - No Will (Intestacy) - Half Blood Siblings", async ({
     basePage,
     signInPage,
     createCasePage,
