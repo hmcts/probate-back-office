@@ -20,7 +20,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_PRINTED_
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_FOREIGN_WILL_CASE_PRINTED;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_FOREIGN_WILL_CASE_PRINTED_TASK_TYPE_NAME;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.HANDLE_EVIDENCE_EVENT;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.SOLICITOR_PAYMENT_SUCCESS_CASE_EVENT;
 
 public class CamundaTaskWaInitiationProveForeignWillEvidenceHandledTestProvider implements ArgumentsProvider {
@@ -43,21 +43,21 @@ public class CamundaTaskWaInitiationProveForeignWillEvidenceHandledTestProvider 
         return Stream.of(
                 // SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT - HSE No / Yes / Blank
                 Arguments.of(
-                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "", true,
                                 handOffReasonListWithHandOffReason(proveForeignWillHandOffReason), false),
                         List.of(examineProveForeignWillCasePrintedTaskAttributes)
                 ),
                 Arguments.of(
-                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(true, "", true,
                                 handOffReasonListWithHandOffReason(proveForeignWillHandOffReason), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalDataEvidenceHandledBlank("", true,
                                 handOffReasonListWithHandOffReason(proveForeignWillHandOffReason), false),

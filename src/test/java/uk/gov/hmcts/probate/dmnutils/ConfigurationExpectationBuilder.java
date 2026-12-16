@@ -12,6 +12,8 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADDITIONAL_PR
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ADDITIONAL_PROPERTIES_ROLE_ASSIGNMENT_ID_VALUE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.APPLICATIONS_WORK_TYPE_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ASSIGNEE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_MATCHING_ISSUE_GRANT_STATE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_QA_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_WORKER_ESCALATION;
@@ -32,7 +34,8 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_E
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_EXAMINE_SME_REFERRAL;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REGISTRAR_DECISION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_RESOLVE_STOPPED_CASE;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_QA_CASE;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_QA_CASE_BO_CASE_MATCHING_ISSUE_GRANT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_QA_CASE_BO_CASE_QA;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_REGISTRAR_DECISION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_SME_REFERRAL;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_SPECIFIC_ACCESS;
@@ -152,8 +155,13 @@ public class ConfigurationExpectationBuilder {
                 .expectedValue(DUE_DATE_ORIGIN, LocalDate.now(), null);
 
         if (isReviewQaCase) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_QA_CASE, null)
-                    .expectedValue(WORK_TYPE, REVIEW_CASE_WORK_TYPE, null);
+            if (conditions.containsValue(BO_CASE_QA_STATE)) {
+                builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_QA_CASE_BO_CASE_QA, true)
+                        .expectedValue(WORK_TYPE, REVIEW_CASE_WORK_TYPE, null);
+            } else if (conditions.containsValue(BO_CASE_MATCHING_ISSUE_GRANT_STATE)) {
+                builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_QA_CASE_BO_CASE_MATCHING_ISSUE_GRANT, true)
+                        .expectedValue(WORK_TYPE, REVIEW_CASE_WORK_TYPE, null);
+            }
         } else if (conditions.containsValue(READY_TO_ISSUE_STATE)
                 && conditions.containsKey("taskType")
                 && (conditions.get("taskType").equals(EXAMINE_DE_BONIS_NON)

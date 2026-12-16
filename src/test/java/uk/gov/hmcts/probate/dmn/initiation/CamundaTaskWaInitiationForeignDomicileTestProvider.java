@@ -20,7 +20,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CREATE_CHANGE
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.HANDLE_EVIDENCE_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.RESOLVE_SME_REFERRAL_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CREATE_CASE_FROM_BULK_SCAN_EVENT;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.APPLY_FOR_GRANT_PAPER_APPLICATION_MAN_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.ATTACH_SCANNED_DOCS_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.EXAMINE_FOREIGN_DOMICILE_CASE_PRINTED;
@@ -212,35 +212,35 @@ public class CamundaTaskWaInitiationForeignDomicileTestProvider implements Argum
                         emptyList()
                 ),
                 Arguments.of(
-                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false),
                         List.of(examineForeignDomicileCasePrintedHandOffsTaskAttributes)
                 ),
                 Arguments.of(
-                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",false,
                                 handOffReasonListWithHandOffReason(foreignDomicileHandOffReason), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(invalidHandOffReason), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalData(false, "",true,
                                 emptyList(), false),
                         emptyList()
                 ),
                 Arguments.of(
-                        SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT,
+                        SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT,
                         CASE_PRINTED_STATE,
                         additionalDataNoHandOffList(),
                         emptyList()

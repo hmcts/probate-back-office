@@ -253,17 +253,17 @@ public class TaskAttributeConstants {
                     + "boRedeclarationSoTForCaseStopped)";
     public static final String DESCRIPTION_BO_REDECLARATION_SOT_FOR_CASE_STOPPED =
             "[Send Redec Notification](/cases/case-details/${[CASE_REFERENCE]}/trigger/boNotifyRedeclarationSOT)";
-    public static final String DESCRIPTION_REVIEW_QA_CASE =
-            "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/boIssueGrantForCaseMatching)  "
-                    + "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/boEscalateToRegistrar)  "
-                    + "[SME Referral](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/moveToCWEscalation)  "
-                    + "[Fail QA](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/boFailQA)  "
-                    + "[Stop Case](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/boStopCaseForCaseMatching)";
+
+    public static final String DESCRIPTION_REVIEW_QA_CASE_BO_CASE_QA =
+            "[Find matches (Issue grant)](/cases/case-details/${[CASE_REFERENCE]}/trigger/boFindMatchedReadyToIssue)"
+                    + " [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)"
+                    + " [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)"
+                    + " [Fail QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boFailQA)";
+
+    public static final String DESCRIPTION_REVIEW_QA_CASE_BO_CASE_MATCHING_ISSUE_GRANT =
+            "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/trigger/boIssueGrantForCaseMatching)"
+                    + " [Stop Case](/cases/case-details/${[CASE_REFERENCE]}/trigger/boStopCaseForCaseMatching)";
+
     public static final String DESCRIPTION_BO_REDECLARATION_COMPLETE_ESCALATE_TO_REGISTER =
             "[Redeclaration complete](/cases/case-details/${[CASE_REFERENCE]}/trigger/boRedeclarationComplete) "
                     + "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)";
@@ -373,7 +373,8 @@ public class TaskAttributeConstants {
     public static final String BO_REDECLARATION_SOT_FOR_CASE_STOPPED_EVENT = "boRedeclarationSoTForCaseStopped";
     public static final String BO_SELECT_FOR_QA_EVENT = "boSelectForQA";
     public static final String AUTO_SELECT_FOR_QA_CREATE_TASK_EVENT = "autoSelectForQACreateTask";
-    public static final String SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT = "serviceRequestPaymentSuccess";
+    public static final String SERVICE_REQUEST_PAYMENT_SUCCESS_EVENT = "serviceRequestPaymentSuccess";
+    public static final String BO_FIND_MATCHED_READY_TO_ISSUE_EVENT = "boFindMatchedReadyToIssue";
     public static final String SECTION_116_SKILL_CODE = "SKILL:ABA6:Section116";
     public static final String POWER_OF_ATTORNEY_SKILL_CODE = "SKILL:ABA6:PowerOfAttorney";
     public static final String RESEAL_FOREIGN_GRANT_SKILL_CODE = "SKILL:ABA6:ResealForeignGrant";
