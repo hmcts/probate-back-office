@@ -48,9 +48,7 @@ public class CaseStopReasonHelper {
     }
 
     public static void removeWelshRequiredStopReason(CaseDetails caseDetails) {
-        if (hasStopReason(caseDetails, List.of(WELSH_TRANSLATION_REQUIRED))) {
-            removeStopReason(caseDetails, WELSH_TRANSLATION_REQUIRED);
-        }
+        removeStopReason(caseDetails, WELSH_TRANSLATION_REQUIRED);
     }
 
     private static void removeStopReason(CaseDetails caseDetails, String stopReason) {
@@ -66,7 +64,9 @@ public class CaseStopReasonHelper {
             }
         }
 
-        caseDetails.getData().put(CASE_STOP_REASON_LIST, filteredReasons);
+        if (filteredReasons.size() != reasons.size()) {
+            caseDetails.getData().put(CASE_STOP_REASON_LIST, filteredReasons);
+        }
     }
 
 
