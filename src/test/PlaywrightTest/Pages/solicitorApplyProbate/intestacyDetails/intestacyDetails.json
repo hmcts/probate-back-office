@@ -14,6 +14,7 @@
   "grandchild_parent_adoptedOutText": "Did the deceased legally adopt the applicant’s parent out of the family?",
   "surviving_children_grandchildrenText": "Were there any living children, grandchildren or great-grandchildren of the deceased at the time of their death?",
   "surviving_wholeBloodSiblings_Text": "Were there any living whole blood siblings of the deceased at the time of their death?",
+  "predeceasedWholeBloodSiblings_Text": "Did the deceased have any pre-deceased whole blood siblings at the time of their death?",
   "surviving_parentsText": "Were there any living parents of the deceased at the time of their death?",
   "niece_surviving_parentsText": "Is one of the co-applicant’s parents a predeceased whole-blood sibling of the deceased?",
   "halfNiece_surviving_parentsText": "Is one of the co-applicant’s parents a predeceased half-blood sibling of the deceased?",
