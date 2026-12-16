@@ -37,7 +37,7 @@ services:
       JAVA_TOOL_OPTIONS: -Xms128m -Xmx256m
       SERVER_PORT: 8080
       # dummy jwt key for local development, this is not used in production
-      JWT_KEY: wThK0f0/lh3FlxFcL4xUWDMI5C1J9KyQBgXV4wseh1e5J1uYJIjvTvArHxQDrYoHJ23xFxjHkOnvNbR5dXRoxA==
+      JWT_KEY: ${JWT_KEY:-dummy-key}
       MICROSERVICEKEYS_CCD_DATA: "AAAAAAAAAAAAAAAA"
       MICROSERVICEKEYS_CCD_GW: "AAAAAAAAAAAAAAAA"
       MICROSERVICEKEYS_CCD_DEFINITION: "AAAAAAAAAAAAAAAA"

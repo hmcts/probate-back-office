@@ -7,7 +7,7 @@ services:
     #image: back-offices-integration-tests
     image: docker.artifactory.reform.hmcts.net/probate/back-offices-integration-tests:${SOL_CCD_SERVICE_INTEGRATION_TEST_DOCKER_VERSION:-latest}
     environment:
-      - AUTH_PROVIDER_SERVICE_SERVER_JWT_KEY=wThK0f0/lh3FlxFcL4xUWDMI5C1J9KyQBgXV4wseh1e5J1uYJIjvTvArHxQDrYoHJ23xFxjHkOnvNbR5dXRoxA==
+      - AUTH_PROVIDER_SERVICE_SERVER_JWT_KEY=${JWT_KEY:-dummy-key}
       - AUTH_PROVIDER_SERVICE_SERVER_MICROSERVICE_KEYS_TEST=asdddsf
       - AUTH_PROVIDER_SERVICE_TESTING_SUPPORT_ENABLED=true
       - SOL_CCD_SERVICE_BASE_URL=http://sols-ccd-service:4104
@@ -41,7 +41,7 @@ services:
   service-auth-provider-api:
     image: docker.artifactory.reform.hmcts.net/auth/service-auth-provider-api:${SERVICE_AUTH_API_DOCKER_VERSION:-latest}
     environment:
-      - AUTH_PROVIDER_SERVICE_SERVER_JWT_KEY=wThK0f0/lh3FlxFcL4xUWDMI5C1J9KyQBgXV4wseh1e5J1uYJIjvTvArHxQDrYoHJ23xFxjHkOnvNbR5dXRoxA==
+      - AUTH_PROVIDER_SERVICE_SERVER_JWT_KEY=${JWT_KEY:-dummy-key}
       - AUTH_PROVIDER_SERVICE_SERVER_MICROSERVICE_KEYS_TEST=asdddsf
       - AUTH_PROVIDER_SERVICE_TESTING_SUPPORT_ENABLED=true
     ports:
