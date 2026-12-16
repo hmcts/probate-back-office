@@ -32,6 +32,7 @@ import static uk.gov.hmcts.probate.validator.IntestacyDeceasedDetailsValidationR
 import static uk.gov.hmcts.probate.validator.IntestacyDeceasedDetailsValidationRule.LIVING_DESCENDANTS;
 import static uk.gov.hmcts.probate.validator.IntestacyDeceasedDetailsValidationRule.LIVING_PARENTS;
 import static uk.gov.hmcts.probate.validator.IntestacyDeceasedDetailsValidationRule.LIVING_WHOLE_SIBLING;
+import static uk.gov.hmcts.probate.validator.IntestacyDeceasedDetailsValidationRule.LIVING_WHOLE_SIBLING_NIECES_NEPHEWS;
 
 @ExtendWith(MockitoExtension.class)
 class IntestacyDeceasedDetailsValidationRuleTest {
@@ -201,4 +202,18 @@ class IntestacyDeceasedDetailsValidationRuleTest {
 
         assertEquals(LIVING_DESCENDANTS, validationErrors.getFirst().getCode());
     }
+
+    @Test
+    void shouldValidateFailureIfHalfSiblingHasLivingwholeBloodSiblingNiecesNephews() {
+        when(deceasedMock.getApplicantSameParentsAsDeceased()).thenReturn(HALF_SIBLING);
+        when(deceasedMock.getAnyLivingWholeBloodSiblings()).thenReturn(NO);
+        when(deceasedMock.getAnyPredeceasedWholeBloodSiblings()).thenReturn(YES);
+        when(deceasedMock.getAnyPredeceasedWholeBloodNiecesNephews()).thenReturn(YES);
+
+        List<FieldErrorResponse> validationErrors = underTest.validate(ccdDataMock);
+
+        assertEquals(LIVING_WHOLE_SIBLING_NIECES_NEPHEWS, validationErrors.getFirst().getCode());
+
+    }
+
 }
