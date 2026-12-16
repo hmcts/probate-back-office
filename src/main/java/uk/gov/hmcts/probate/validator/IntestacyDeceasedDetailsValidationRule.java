@@ -29,7 +29,8 @@ public class IntestacyDeceasedDetailsValidationRule implements ValidationRule {
     public static final String LIVING_PARENTS_WELSH = "livingParentsWelsh";
     public static final String LIVING_WHOLE_SIBLING = "livingWholeBloodSiblings";
     public static final String LIVING_WHOLE_SIBLING_WELSH = "livingWholeBloodSiblingsWelsh";
-
+    public static final String LIVING_WHOLE_SIBLING_NIECES_NEPHEWS = "livingWholeBloodSiblingNiecesNephews";
+    public static final String LIVING_WHOLE_SIBLING_NIECES_NEPHEWS_WELSH = "livingWholeBloodSiblingNiecesNephewsWelsh";
     private final BusinessValidationMessageService businessValidationMessageService;
 
     public List<FieldErrorResponse> validate(CCDData ccdData) {
@@ -64,6 +65,13 @@ public class IntestacyDeceasedDetailsValidationRule implements ValidationRule {
                     && YES.equalsIgnoreCase(deceased.getAnyLivingWholeBloodSiblings())) {
                 codes.add(LIVING_WHOLE_SIBLING);
                 codes.add(LIVING_WHOLE_SIBLING_WELSH);
+            }
+            if (isSibling && HALF_SIBLING.equalsIgnoreCase(deceased.getApplicantSameParentsAsDeceased())
+                    && NO.equalsIgnoreCase(deceased.getAnyLivingWholeBloodSiblings())
+                    && YES.equalsIgnoreCase(deceased.getAnyPredeceasedWholeBloodSiblings())
+                    && YES.equalsIgnoreCase(deceased.getAnyPredeceasedWholeBloodNiecesNephews())) {
+                codes.add(LIVING_WHOLE_SIBLING_NIECES_NEPHEWS);
+                codes.add(LIVING_WHOLE_SIBLING_NIECES_NEPHEWS_WELSH);
             }
             codes.forEach(code -> errors.add(businessValidationMessageService
                     .generateError(BUSINESS_ERROR, code)));
