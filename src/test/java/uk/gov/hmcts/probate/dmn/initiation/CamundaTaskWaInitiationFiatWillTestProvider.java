@@ -30,11 +30,6 @@ public class CamundaTaskWaInitiationFiatWillTestProvider implements ArgumentsPro
     @Override
     public Stream<? extends Arguments> provideArguments(ExtensionContext context) throws Exception {
 
-        Map<String,Object> examineFiatWillTaskAttributes = Map.of(
-                "taskId", EXAMINE_FIAT_WILL,
-                "name", FIAT_WILL_TASK_TYPE_NAME,
-                "processCategories", "case progression,handOffs,examineFiatWill"
-        );
         Map<String,Object> examineFiatWillReadyToIssueHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_FIAT_WILL,
                 "name", FIAT_WILL_TASK_TYPE_NAME,
