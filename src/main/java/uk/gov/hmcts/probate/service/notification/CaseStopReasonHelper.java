@@ -3,7 +3,6 @@ package uk.gov.hmcts.probate.service.notification;
 import uk.gov.hmcts.probate.model.ccd.raw.StopReason;
 import uk.gov.hmcts.reform.ccd.client.model.CaseDetails;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -48,27 +47,18 @@ public class CaseStopReasonHelper {
     }
 
     public static void removeWelshRequiredStopReason(CaseDetails caseDetails) {
-        removeStopReason(caseDetails, WELSH_TRANSLATION_REQUIRED);
-    }
-
-    private static void removeStopReason(CaseDetails caseDetails, String stopReason) {
         Object raw = caseDetails.getData().get(CASE_STOP_REASON_LIST);
-        if (!(raw instanceof List<?> reasons)) {
-            return;
-        }
 
-        List<Object> filteredReasons = new ArrayList<>();
-        for (Object reasonItem : reasons) {
-            if (!stopReason.equals(extractCaseStopReason(reasonItem))) {
-                filteredReasons.add(reasonItem);
+        if (raw instanceof List<?> reasons) {
+            List<?> filteredReasons = reasons.stream()
+                    .filter(reason -> !WELSH_TRANSLATION_REQUIRED.equals(extractCaseStopReason(reason)))
+                    .toList();
+
+            if (filteredReasons.size() != reasons.size()) {
+                caseDetails.getData().put(CASE_STOP_REASON_LIST, filteredReasons);
             }
         }
-
-        if (filteredReasons.size() != reasons.size()) {
-            caseDetails.getData().put(CASE_STOP_REASON_LIST, filteredReasons);
-        }
     }
-
 
     public static String extractCaseStopReason(Object item) {
         if (item instanceof StopReason stopReason) {
