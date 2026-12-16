@@ -20,7 +20,6 @@ import shareCaseConfig from "../shareCase/shareCaseConfig.json" with { type: "js
 import { BasePage } from "../utility/basePage.ts";
 import nocConfig from "../noticeOfChange/noticeOfChangeConfig.json" with { type: "json" };
 import refundConfig from "../solicitorApplyProbate/makePayment/refundConfig.json" with { type: "json" };
-import {th} from "date-fns/locale";
 
 type ServiceRequestTabConfig = typeof serviceRequestTabConfig;
 
