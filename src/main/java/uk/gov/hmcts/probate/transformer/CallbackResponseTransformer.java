@@ -17,6 +17,7 @@ import uk.gov.hmcts.probate.model.ccd.caveat.response.ResponseCaveatData;
 import uk.gov.hmcts.probate.model.ccd.raw.AdditionalExecutorApplying;
 import uk.gov.hmcts.probate.model.ccd.raw.AliasName;
 import uk.gov.hmcts.probate.model.ccd.raw.BulkPrint;
+import uk.gov.hmcts.probate.model.ccd.raw.CaseManagementLocation;
 import uk.gov.hmcts.probate.model.ccd.raw.ChangeOfRepresentative;
 import uk.gov.hmcts.probate.model.ccd.raw.CollectionMember;
 import uk.gov.hmcts.probate.model.ccd.raw.Document;
@@ -1838,10 +1839,14 @@ public class CallbackResponseTransformer {
             .resolveRedeclarationUserIdamId(caseData.getResolveRedeclarationUserIdamId())
             .waCaseState(caseDetails.getState());
 
-        if (caseData.getRegistryLocation() != null && !caseData.getRegistryLocation().equals("")) {
-            builder.taskLocationEpimmsId(registryDetailsService.getEpimmsId(caseData.getRegistryLocation()));
-            builder.taskLocationName(caseData.getRegistryLocation());
-            builder.taskRegion(registryDetailsService.getTaskRegion(caseData.getRegistryLocation()));
+        if (caseData.getRegistryLocation() != null && !caseData.getRegistryLocation().isEmpty()) {
+            CaseManagementLocation caseManagementLocation = CaseManagementLocation.builder()
+                    .region(registryDetailsService.getTaskRegion(caseData.getRegistryLocation()))
+                    .baseLocation(registryDetailsService.getEpimmsId(caseData.getRegistryLocation()))
+                    .baseLocationName(caseData.getRegistryLocation())
+                    .build();
+
+            builder.caseManagementLocation(caseManagementLocation);
         }
 
         handleDeceasedAliases(

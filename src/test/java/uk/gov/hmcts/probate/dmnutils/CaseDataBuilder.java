@@ -3,6 +3,9 @@ package uk.gov.hmcts.probate.dmnutils;
 import java.util.HashMap;
 import java.util.Map;
 
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BASE_LOCATION;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BASE_LOCATION_NAME;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_MANAGEMENT_LOCATION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_TYPE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_TYPE_VALUE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DECEASED_FORENAMES;
@@ -42,6 +45,11 @@ public class CaseDataBuilder {
         caseData.put(TASK_LOCATION_EPIMMS_ID, LOCATION_VALUE);
         caseData.put(TASK_LOCATION_NAME, LOCATION_NAME_VALUE);
         caseData.put(TASK_REGION, REGION_NATIONAL_VALUE);
+        Map<String,Object> caseManagementLocation = new HashMap<>();
+        caseManagementLocation.put(BASE_LOCATION, LOCATION_VALUE);
+        caseManagementLocation.put(BASE_LOCATION_NAME, LOCATION_NAME_VALUE);
+        caseManagementLocation.put(REGION, REGION_NATIONAL_VALUE);
+        caseData.put(CASE_MANAGEMENT_LOCATION, caseManagementLocation);
         return new CaseDataBuilder(caseData);
     }
 

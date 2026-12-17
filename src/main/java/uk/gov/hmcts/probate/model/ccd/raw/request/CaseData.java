@@ -34,6 +34,7 @@ import uk.gov.hmcts.probate.model.ccd.raw.AliasName;
 import uk.gov.hmcts.probate.model.ccd.raw.AttorneyApplyingOnBehalfOf;
 import uk.gov.hmcts.probate.model.ccd.raw.BulkPrint;
 import uk.gov.hmcts.probate.model.ccd.raw.BulkScanEnvelope;
+import uk.gov.hmcts.probate.model.ccd.raw.CaseManagementLocation;
 import uk.gov.hmcts.probate.model.ccd.raw.Categories;
 import uk.gov.hmcts.probate.model.ccd.raw.ChangeOfRepresentative;
 import uk.gov.hmcts.probate.model.ccd.raw.ChangeOrganisationRequest;
@@ -700,6 +701,7 @@ public class CaseData extends CaseDataParent {
     private final UploadDocument cwDocumentUpload;
     private final List<CollectionMember<UploadDocument>> cwDocumentUploadedList;
     private final String uploadFileCheck;
+    private final CaseManagementLocation caseManagementLocation;
 
     /**
      * This is only intended for use during migrations and should not be persisted into the case record.

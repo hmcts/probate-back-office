@@ -19,6 +19,7 @@ import uk.gov.hmcts.probate.model.ccd.raw.AdoptedRelative;
 import uk.gov.hmcts.probate.model.ccd.raw.AliasName;
 import uk.gov.hmcts.probate.model.ccd.raw.AttorneyApplyingOnBehalfOf;
 import uk.gov.hmcts.probate.model.ccd.raw.BulkPrint;
+import uk.gov.hmcts.probate.model.ccd.raw.CaseManagementLocation;
 import uk.gov.hmcts.probate.model.ccd.raw.Categories;
 import uk.gov.hmcts.probate.model.ccd.raw.ChangeOfRepresentative;
 import uk.gov.hmcts.probate.model.ccd.raw.ChangeOrganisationRequest;
@@ -475,4 +476,5 @@ public class ResponseCaseData extends ResponseCaseDataParent {
     private String taskLocationEpimmsId;
     private String taskLocationName;
     private String taskRegion;
+    private final CaseManagementLocation caseManagementLocation;
 }
