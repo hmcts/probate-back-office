@@ -2690,6 +2690,29 @@
           <text>"handOffs"</text>
         </outputEntry>
       </rule>
+      <rule id="DecisionRule_0ttzcml">
+        <inputEntry id="UnaryTests_1yu6lvt">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1r4p2lr">
+          <text>"boFindMatchesNoQA"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10jqgct">
+          <text>"BOCaseMatchingIssueGrant"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_015pghh">
+          <text>"Reconfigure"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1hxoabj">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1h06pz1">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_060gjap">
+          <text></text>
+        </outputEntry>
+      </rule>
     </decisionTable>
   </decision>
   <dmndi:DMNDI>
