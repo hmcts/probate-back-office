@@ -29,6 +29,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_QA_ST
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_FIND_MATCHED_READY_TO_ISSUE_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_GENERATE_GRANT_PREVIEW_FOR_CASE_QA_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_REGISTRAR_ESCALATION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CANCEL_CHANGE_STATE_EVENT;
@@ -105,6 +106,12 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
                 Arguments.of(
                         null,
                         RESOLVE_SME_REFERRAL_EVENT,
+                        READY_TO_ISSUE_STATE,
+                        action
+                ),
+                Arguments.of(
+                        null,
+                        BO_GENERATE_GRANT_PREVIEW_FOR_CASE_QA_EVENT,
                         READY_TO_ISSUE_STATE,
                         action
                 ),

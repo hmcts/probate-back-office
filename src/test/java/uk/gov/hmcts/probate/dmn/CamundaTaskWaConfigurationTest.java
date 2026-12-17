@@ -768,6 +768,17 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                 Arguments.of(
                         REVIEW_QA_CASE_INTESTACY,
                         CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(READY_TO_ISSUE_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_INTESTACY,
+                                        "state", READY_TO_ISSUE_STATE)).build()
+                ),
+                Arguments.of(
+                        REVIEW_QA_CASE_INTESTACY,
+                        CaseDataBuilder.defaultWaCase()
                                 .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
                                 .isUrgent()
                                 .build(),
@@ -790,6 +801,17 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                 Arguments.of(
                         REVIEW_QA_CASE_ADMON,
                         CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(READY_TO_ISSUE_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_ADMON,
+                                        "state", READY_TO_ISSUE_STATE)).build()
+                ),
+                Arguments.of(
+                        REVIEW_QA_CASE_ADMON,
+                        CaseDataBuilder.defaultWaCase()
                                 .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
                                 .isUrgent()
                                 .build(),
@@ -812,6 +834,17 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                 Arguments.of(
                         REVIEW_QA_CASE_PROBATE,
                         CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(READY_TO_ISSUE_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_PROBATE,
+                                        "state", READY_TO_ISSUE_STATE)).build()
+                ),
+                Arguments.of(
+                        REVIEW_QA_CASE_PROBATE,
+                        CaseDataBuilder.defaultWaCase()
                                 .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
                                 .isUrgent()
                                 .build(),
@@ -830,6 +863,17 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                         ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
                                 Map.of("taskType", REVIEW_QA_CASE_AD_COLLIGENDA_BONA,
                                         "state", BO_CASE_QA_STATE)).build()
+                ),
+                Arguments.of(
+                        REVIEW_QA_CASE_AD_COLLIGENDA_BONA,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(READY_TO_ISSUE_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_AD_COLLIGENDA_BONA,
+                                        "state", READY_TO_ISSUE_STATE)).build()
                 ),
                 Arguments.of(
                         REVIEW_QA_CASE_AD_COLLIGENDA_BONA,

@@ -36,6 +36,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_R
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_RESOLVE_STOPPED_CASE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_QA_CASE_BO_CASE_MATCHING_ISSUE_GRANT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_QA_CASE_BO_CASE_QA;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_QA_CASE_READY_TO_ISSUE_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_REGISTRAR_DECISION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_REVIEW_SME_REFERRAL;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_SPECIFIC_ACCESS;
@@ -157,6 +158,9 @@ public class ConfigurationExpectationBuilder {
         if (isReviewQaCase) {
             if (conditions.containsValue(BO_CASE_QA_STATE)) {
                 builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_QA_CASE_BO_CASE_QA, true)
+                        .expectedValue(WORK_TYPE, REVIEW_CASE_WORK_TYPE, null);
+            } if (conditions.containsValue(READY_TO_ISSUE_STATE)) {
+                builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_QA_CASE_READY_TO_ISSUE_STATE, true)
                         .expectedValue(WORK_TYPE, REVIEW_CASE_WORK_TYPE, null);
             } else if (conditions.containsValue(BO_CASE_MATCHING_ISSUE_GRANT_STATE)) {
                 builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_QA_CASE_BO_CASE_MATCHING_ISSUE_GRANT, true)
