@@ -241,9 +241,8 @@ public class TaskAttributeConstants {
                     + "[Stop Case](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/boStopCaseForRegistrarEscalations)";
     public static final String DESCRIPTION_RESOLVE_STOPPED_CASE =
-            "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/"
-                    + "trigger/boIssueGrantForCaseMatching)  [Resolve stop]"
-                    + "(/cases/case-details/${[CASE_REFERENCE]}/trigger/boResolveStop)  "
+            "[Resolve stop](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boResolveStop)  "
                     + "[Handle supplementary evidence](/cases/case-details/${[CASE_REFERENCE]}/"
                     + "trigger/handleEvidence)  "
                     + "[Request for Information](/cases/case-details/${[CASE_REFERENCE]}/trigger/"
@@ -251,6 +250,9 @@ public class TaskAttributeConstants {
                     + "[Assemble letter](/cases/case-details/${[CASE_REFERENCE]}/trigger/assembleLetter)  "
                     + "[Redeclaration Legal Statement](/cases/case-details/${[CASE_REFERENCE]}/trigger/"
                     + "boRedeclarationSoTForCaseStopped)";
+    public static final String DESCRIPTION_RESOLVE_STOPPED_CASE_CASE_MATCHING_ISSUE_GRANT =
+            "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/"
+                    + "trigger/boIssueGrantForCaseMatching)";
     public static final String DESCRIPTION_BO_REDECLARATION_SOT_FOR_CASE_STOPPED =
             "[Send Redec Notification](/cases/case-details/${[CASE_REFERENCE]}/trigger/boNotifyRedeclarationSOT)";
     public static final String DESCRIPTION_REVIEW_QA_CASE =
@@ -374,6 +376,7 @@ public class TaskAttributeConstants {
     public static final String BO_SELECT_FOR_QA_EVENT = "boSelectForQA";
     public static final String AUTO_SELECT_FOR_QA_CREATE_TASK_EVENT = "autoSelectForQACreateTask";
     public static final String SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT = "serviceRequestPaymentSuccess";
+    public static final String BO_FIND_MATCHED_CASES_FOR_CASE_STOPPED_EVENT = "boFindMatchedCasesForCaseStopped";
     public static final String SECTION_116_SKILL_CODE = "SKILL:ABA6:Section116";
     public static final String POWER_OF_ATTORNEY_SKILL_CODE = "SKILL:ABA6:PowerOfAttorney";
     public static final String RESEAL_FOREIGN_GRANT_SKILL_CODE = "SKILL:ABA6:ResealForeignGrant";

@@ -25,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static uk.gov.hmcts.probate.DmnDecisionTable.WA_TASK_CONFIGURATION_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.CamundaVerifier.resultsMatchUsingNameKey;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_MATCHING_ISSUE_GRANT_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_QA_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
@@ -752,6 +753,18 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                         ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
                                 Map.of("taskType", RESOLVE_STOPPED_CASE,
                                         "state", BO_CASE_STOPPED_STATE)).build()
+                ),
+                Arguments.of(
+                        RESOLVE_STOPPED_CASE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .setResolveStoppedCaseUserIdamId(DEFAULT_ASSIGNEE)
+                                .build(),
+                        HANDLE_EVIDENCE_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", RESOLVE_STOPPED_CASE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
                 ),
                 Arguments.of(
                         REVIEW_QA_CASE_INTESTACY,

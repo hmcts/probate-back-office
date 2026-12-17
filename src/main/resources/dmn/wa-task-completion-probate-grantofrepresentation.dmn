@@ -660,7 +660,7 @@
       </rule>
       <rule id="DecisionRule_0mmgtop">
         <inputEntry id="UnaryTests_08amysl">
-          <text>"boIssueGrantForCaseMatching","boResolveStop","handleEvidence","boRequestInfoForCaseStopped","assembleLetter","boRedeclarationSoTForCaseStopped"</text>
+          <text>"boIssueGrantForCaseMatching","boResolveStop","handleEvidence","boRequestInfoForCaseStopped","assembleLetter","boRedeclarationSoTForCaseStopped","boStopCaseForCaseMatching"</text>
         </inputEntry>
         <outputEntry id="LiteralExpression_02qi3xx">
           <text>"ResolveStoppedCase"</text>
