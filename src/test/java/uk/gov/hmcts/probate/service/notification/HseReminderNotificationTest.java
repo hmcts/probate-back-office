@@ -22,6 +22,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static uk.gov.hmcts.probate.model.NotificationType.HSE_REMINDER;
+import static uk.gov.hmcts.probate.model.StateConstants.STATE_BO_QA;
+import static uk.gov.hmcts.probate.model.StateConstants.STATE_CASE_PRINTED;
 
 class HseReminderNotificationTest {
 
@@ -167,10 +169,10 @@ class HseReminderNotificationTest {
     }
 
     @Test
-    void returnsFalseWhenStateIsCaseClosed() {
+    void returnsFalseWhenStateIsBOCaseQA() {
         underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
-        when(caseDetails.getState()).thenReturn("BOCaseClosed");
+        when(caseDetails.getState()).thenReturn(STATE_BO_QA);
 
         boolean result = underTest.accepts().test(caseDetails);
 
@@ -181,23 +183,13 @@ class HseReminderNotificationTest {
     void returnsTrueWhenStateIsCasePrinted() {
         underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
-        when(caseDetails.getState()).thenReturn("CasePrinted");
+        when(caseDetails.getState()).thenReturn(STATE_CASE_PRINTED);
 
         boolean result = underTest.accepts().test(caseDetails);
 
         assertTrue(result);
     }
 
-    @Test
-    void returnsFalseWhenStateIsNotCasePrinted() {
-        underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
-        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
-        when(caseDetails.getState()).thenReturn("BOCaseStopped");
-
-        boolean result = underTest.accepts().test(caseDetails);
-
-        assertFalse(result);
-    }
 
     @Test
     void returnsFalseWhenStateIsevidenceHandled() {

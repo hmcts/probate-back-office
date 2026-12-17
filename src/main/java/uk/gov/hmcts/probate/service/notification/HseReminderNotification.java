@@ -10,11 +10,12 @@ import uk.gov.hmcts.reform.ccd.client.model.CaseDetails;
 import uk.gov.service.notify.NotificationClientException;
 
 import java.time.LocalDate;
-import java.util.Optional;
+import java.time.format.DateTimeParseException;
 import java.util.function.Predicate;
 
 import static uk.gov.hmcts.probate.model.Constants.NO;
 import static uk.gov.hmcts.probate.model.NotificationType.HSE_REMINDER;
+import static uk.gov.hmcts.probate.model.StateConstants.STATE_CASE_PRINTED;
 
 @Service
 public class HseReminderNotification implements NotificationStrategy {
@@ -24,7 +25,7 @@ public class HseReminderNotification implements NotificationStrategy {
     private static final String HSE_REMINDER_FAILURE_EVENT_SUMMARY = "Failed to send HSE reminder";
     private static final String HSE_ES_QUERY_PATH = "templates/elasticsearch/caseMatching/hse_reminder_query.json";
     private static final String EVIDENCE_HANDLED_DATE = "evidenceHandledDate";
-    private static final String CASE_PRINTED_STATE = "CasePrinted";
+    private static final String EVIDENCE_HANDLED = "evidenceHandled";
     private final NotificationService notificationService;
 
     @Setter
@@ -81,22 +82,25 @@ public class HseReminderNotification implements NotificationStrategy {
 
     @Override
     public Predicate<CaseDetails> accepts() {
-        return cd -> {
-            if (cd == null || cd.getData() == null || referenceDate == null) {
-                return false;
-            }
+        return cd -> cd != null
+                && cd.getData() != null
+                && referenceDate != null
+                && STATE_CASE_PRINTED.equals(cd.getState())
+                && !NO.equals(cd.getData().get(EVIDENCE_HANDLED))
+                && hasEvidenceHandledOnReferenceDate(cd)
+                && !CaseStopReasonHelper.isCaveatStop(cd);
+    }
 
-            Object evidenceHandled = cd.getData().get("evidenceHandled");
-            LocalDate evidenceHandledDate = Optional.ofNullable(cd.getData().get(EVIDENCE_HANDLED_DATE))
-                    .map(Object::toString)
-                    .map(LocalDate::parse)
-                    .orElse(null);
-            return CASE_PRINTED_STATE.equals(cd.getState())
-                    && !NO.equals(evidenceHandled)
-                    && evidenceHandledDate != null
-                    && evidenceHandledDate.equals(referenceDate)
-                    && !CaseStopReasonHelper.isCaveatStop(cd);
-        };
+    private boolean hasEvidenceHandledOnReferenceDate(CaseDetails cd) {
+        Object date = cd.getData().get(EVIDENCE_HANDLED_DATE);
+        if (date == null) {
+            return false;
+        }
+        try {
+            return referenceDate.equals(LocalDate.parse(date.toString()));
+        } catch (DateTimeParseException e) {
+            return false;
+        }
     }
 
 }
