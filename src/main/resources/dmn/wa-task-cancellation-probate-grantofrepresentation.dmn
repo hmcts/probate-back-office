@@ -2626,7 +2626,7 @@
           <text></text>
         </inputEntry>
         <inputEntry id="UnaryTests_1vghqil">
-          <text>"boAmendCaseDetailsForReadyToIssue","handleEvidence","boResolveStop","resolveCWEscalation"</text>
+          <text>"boAmendCaseDetailsForReadyToIssue","handleEvidence","boResolveStop","resolveCWEscalation","boGenerateGrantPreviewForExamining"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_1iv1g4h">
           <text>"BOReadyToIssue"</text>
