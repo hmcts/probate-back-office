@@ -211,12 +211,12 @@ public class ConfigurationExpectationBuilder {
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_CASE_STOPPED_STATE) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(RESOLVE_STOPPED_CASE)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_RESOLVE_STOPPED_CASE, null);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_RESOLVE_STOPPED_CASE, true);
             builder.expectedValue(WORK_TYPE, RESOLVE_STOPPED_CASE_WORK_TYPE, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_CASE_MATCHING_ISSUE_GRANT_STATE) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(RESOLVE_STOPPED_CASE)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_RESOLVE_STOPPED_CASE_CASE_MATCHING_ISSUE_GRANT, null);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_RESOLVE_STOPPED_CASE_CASE_MATCHING_ISSUE_GRANT, true);
             builder.expectedValue(WORK_TYPE, RESOLVE_STOPPED_CASE_WORK_TYPE, null);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_REDEC_NOTIFICATION_SENT_STATE) && conditions.containsKey("taskType")
