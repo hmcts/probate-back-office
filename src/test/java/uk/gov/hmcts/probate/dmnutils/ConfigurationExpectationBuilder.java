@@ -17,6 +17,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPP
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_WORKER_ESCALATION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_REDEC_NOTIFICATION_SENT_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_REGISTRAR_ESCALATION;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_SOT_GENERATED_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_MANAGEMENT_CATEGORY;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.CASE_NAME;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DECISION_MAKING_WORK_TYPE_PROBATE;
@@ -24,7 +25,8 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DECISION_MAKI
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DEFAULT_ASSIGNEE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_BO_REDECLARATION_COMPLETE_ESCALATE_TO_REGISTER;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_BO_REDECLARATION_SOT_FOR_CASE_STOPPED;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_BO_REDECLARATION_SOT_FOR_BO_SOT_GENERATED;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_BO_REDECLARATION_SOT_FOR_CASE_STOPPED_AWAIT_REDEC;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_BO_RESOLVE_STOP;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_EXAMINE_DIGITAL_CASE_PROBATE_DEFAULT_VALUE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.DESCRIPTION_EXAMINE_DIGITAL_CASE_PROBATE_READY_TO_ISSUE_VALUE;
@@ -205,7 +207,11 @@ public class ConfigurationExpectationBuilder {
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_CASE_STOPPED_AWAIT_REDEC_STATE) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(REDECLARATION)) {
-            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_REDECLARATION_SOT_FOR_CASE_STOPPED, null);
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_REDECLARATION_SOT_FOR_CASE_STOPPED_AWAIT_REDEC, true);
+            builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
+        } else if (conditions.containsValue(BO_SOT_GENERATED_STATE) && conditions.containsKey("taskType")
+                && conditions.get("taskType").equals(REDECLARATION)) {
+            builder.expectedValue(DESCRIPTION, DESCRIPTION_BO_REDECLARATION_SOT_FOR_BO_SOT_GENERATED, true);
             builder.expectedValue(ASSIGNEE, DEFAULT_ASSIGNEE, true);
         } else if (conditions.containsValue(BO_CASE_STOPPED_STATE) && conditions.containsKey("taskType")
                 && conditions.get("taskType").equals(RESOLVE_STOPPED_CASE)) {
