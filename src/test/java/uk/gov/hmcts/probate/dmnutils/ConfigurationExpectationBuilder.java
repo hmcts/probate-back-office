@@ -159,7 +159,7 @@ public class ConfigurationExpectationBuilder {
             if (conditions.containsValue(BO_CASE_QA_STATE)) {
                 builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_QA_CASE_BO_CASE_QA, true)
                         .expectedValue(WORK_TYPE, REVIEW_CASE_WORK_TYPE, null);
-            } if (conditions.containsValue(READY_TO_ISSUE_STATE)) {
+            } else if (conditions.containsValue(READY_TO_ISSUE_STATE)) {
                 builder.expectedValue(DESCRIPTION, DESCRIPTION_REVIEW_QA_CASE_READY_TO_ISSUE_STATE, true)
                         .expectedValue(WORK_TYPE, REVIEW_CASE_WORK_TYPE, null);
             } else if (conditions.containsValue(BO_CASE_MATCHING_ISSUE_GRANT_STATE)) {
