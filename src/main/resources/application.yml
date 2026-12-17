@@ -862,7 +862,7 @@ automated_notification:
     first_notification_days: 56
     second_notification_days: 28
   hse_reminder:
-    awaiting_documentation_days: 30
+    awaiting_documentation_days: 28
   dormant_warning_days: 150
   dormant_reminder_days: 365
   unsubmitted_application_days: 28

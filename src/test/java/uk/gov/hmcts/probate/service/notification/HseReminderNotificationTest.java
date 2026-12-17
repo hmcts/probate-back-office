@@ -178,13 +178,34 @@ class HseReminderNotificationTest {
     }
 
     @Test
-    void returnsTrueWhenStateIsBOCaseStopped() {
+    void returnsTrueWhenStateIsCasePrinted() {
+        underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
+        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
+        when(caseDetails.getState()).thenReturn("CasePrinted");
+
+        boolean result = underTest.accepts().test(caseDetails);
+
+        assertTrue(result);
+    }
+
+    @Test
+    void returnsFalseWhenStateIsNotCasePrinted() {
         underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
         when(caseDetails.getState()).thenReturn("BOCaseStopped");
 
         boolean result = underTest.accepts().test(caseDetails);
 
-        assertTrue(result);
+        assertFalse(result);
+    }
+
+    @Test
+    void returnsFalseWhenStateIsevidenceHandled() {
+        underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
+        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "No", "evidenceHandledDate", "2023-10-01"));
+
+        boolean result = underTest.accepts().test(caseDetails);
+
+        assertFalse(result);
     }
 }
