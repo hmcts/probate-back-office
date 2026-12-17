@@ -189,7 +189,7 @@ def versions = [
         probateCommonsVersion           : '2.5.1',
         restAssured                     : '6.3.0',
         sendLetterClientVersion         : '6.0.0',
-        serenity                        : '5.4.3',
+        serenity                        : '5.4.2',
         serviceAuthVersion              : '6.1.2',
         springBootVersion               : '4.1.2',
         springDocOpenUi                 : '3.3.0',
