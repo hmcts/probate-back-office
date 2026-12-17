@@ -2981,6 +2981,35 @@
           <text>false</text>
         </outputEntry>
       </rule>
+      <rule id="DecisionRule_10jy82c">
+        <inputEntry id="UnaryTests_06lxtgs">
+          <text>"ResolveRegistrarEscalationOrders"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1br7085">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0ir6lon">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_01fp2fk">
+          <text>"tribunal-caseworker"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_02lhv7b">
+          <text>"Read,Own,Claim,Unclaim,Manage,Complete,Cancel,Assign,Unassign"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0c40kug">
+          <text>"LEGAL_OPERATIONS"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1rxkv46">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0m8abkb">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1qpziks">
+          <text>false</text>
+        </outputEntry>
+      </rule>
       <rule id="DecisionRule_0yp0j5n">
         <inputEntry id="UnaryTests_04w1t74">
           <text>"ResolveRegistrarEscalationOrders"</text>

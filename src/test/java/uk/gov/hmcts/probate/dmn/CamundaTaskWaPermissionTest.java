@@ -457,6 +457,13 @@ class CamundaTaskWaPermissionTest extends DmnDecisionTableBaseUnitTest {
                         DUMMY_CASE_DATA,
                         List.of(
                                 Map.of(
+                                        "name", "tribunal-caseworker",
+                                        "value", "Read,Own,Claim,Unclaim,Manage,Complete,Cancel,Assign,Unassign",
+                                        "roleCategory", ROLE_CATEGORY_LO,
+                                        "assignmentPriority", 1,
+                                        "autoAssignable", false
+                                ),
+                                Map.of(
                                         "name", "senior-tribunal-caseworker",
                                         "value", "Read,Own,Claim,Unclaim,Manage,Complete,Cancel,Assign,Unassign",
                                         "roleCategory", ROLE_CATEGORY_LO,
@@ -560,7 +567,7 @@ class CamundaTaskWaPermissionTest extends DmnDecisionTableBaseUnitTest {
         assertThat(logic.getOutputs().size(), is(7));
         assertThatOutputContainInOrder(outputColumnIds, logic.getOutputs());
         //Rules
-        assertThat(logic.getRules().size(), is(127));
+        assertThat(logic.getRules().size(), is(128));
     }
 
     @ParameterizedTest(name = "task type: {0} case data: {1}")
