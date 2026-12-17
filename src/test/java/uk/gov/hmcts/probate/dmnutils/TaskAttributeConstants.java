@@ -231,15 +231,18 @@ public class TaskAttributeConstants {
                     + "/trigger/resolveCWEscalation)  "
                     + "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/boEscalateToRegistrar)";
-    public static final String DESCRIPTION_REVIEW_REGISTRAR_DECISION =
-            "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/boIssueGrantForCaseMatching)  "
-                    + "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}"
-                    + "/trigger/boEscalateToRegistrar)  "
+    public static final String DESCRIPTION_REVIEW_REGISTRAR_DECISION_BO_REGISTRAR_ESCALATION =
+            "[Find Matches(Issue Grant)](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boFindMatchesForRegistrarEscalations)  "
                     + "[SME Referral](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/moveToCWEscalation)  "
                     + "[Stop Case](/cases/case-details/${[CASE_REFERENCE]}"
                     + "/trigger/boStopCaseForRegistrarEscalations)";
+    public static final String DESCRIPTION_REVIEW_REGISTRAR_DECISION =
+            "[Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boEscalateToRegistrar)  "
+                    + "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}"
+                    + "/trigger/boIssueGrantForCaseMatching)";
     public static final String DESCRIPTION_RESOLVE_STOPPED_CASE =
             "[Issue Grant](/cases/case-details/${[CASE_REFERENCE]}/"
                     + "trigger/boIssueGrantForCaseMatching)  [Resolve stop]"
@@ -374,6 +377,9 @@ public class TaskAttributeConstants {
     public static final String BO_SELECT_FOR_QA_EVENT = "boSelectForQA";
     public static final String AUTO_SELECT_FOR_QA_CREATE_TASK_EVENT = "autoSelectForQACreateTask";
     public static final String SERVIVE_REQUEST_PAYMENT_SUCCESS_EVENT = "serviceRequestPaymentSuccess";
+    public static final String BO_FIND_MATCHES_FOR_REGISTRAR_ESCALATIONS_EVENT = "boFindMatchesForRegistrarEscalations";
+    public static final String MOVE_TO_CW_ESCALATION_EVENT = "moveToCWEscalation";
+    public static final String BO_STOP_CASE_FOR_REGISTRAR_ESCALATIONS_EVENT = "boStopCaseForRegistrarEscalations";
     public static final String SECTION_116_SKILL_CODE = "SKILL:ABA6:Section116";
     public static final String POWER_OF_ATTORNEY_SKILL_CODE = "SKILL:ABA6:PowerOfAttorney";
     public static final String RESEAL_FOREIGN_GRANT_SKILL_CODE = "SKILL:ABA6:ResealForeignGrant";
@@ -421,6 +427,8 @@ public class TaskAttributeConstants {
 
     public static final String REVIEW_REGISTRAR_DECISION_EVENT = "registrarsDecision";
     public static final String REVIEW_REGISTRAR_DECISION = "ReviewRegistrarDecision";
+    public static final String REVIEW_REGISTRAR_DECISION_CASE_MATCHING_ISSUE_GRANT =
+            "ReviewRegistrarDecisionCaseMatchingIssueGrant";
     public static final String REVIEW_REGISTRAR_DECISION_TASK_TYPE_NAME = "Review Registrar's Decision";
 
     public static final String RESOLVE_STOPPED_CASE = "ResolveStoppedCase";

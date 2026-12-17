@@ -2690,6 +2690,29 @@
           <text>"handOffs"</text>
         </outputEntry>
       </rule>
+      <rule id="DecisionRule_0y96j8g">
+        <inputEntry id="UnaryTests_1sc5ej4">
+          <text>"BORegistrarEscalation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ky81nu">
+          <text>"boFindMatchesForRegistrarEscalations","moveToCWEscalation","boStopCaseForRegistrarEscalations"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1rdvy5q">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1gnbfam">
+          <text>"Reconfigure"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0l0ly7q">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nz6j0z">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0cqlfv7">
+          <text></text>
+        </outputEntry>
+      </rule>
     </decisionTable>
   </decision>
   <dmndi:DMNDI>

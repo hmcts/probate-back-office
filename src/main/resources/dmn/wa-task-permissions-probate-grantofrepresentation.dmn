@@ -3184,6 +3184,64 @@
           <text>true</text>
         </outputEntry>
       </rule>
+      <rule id="DecisionRule_1cpeokq">
+        <inputEntry id="UnaryTests_1cz3ydf">
+          <text>"ReviewRegistrarDecisionCaseMatchingIssueGrant"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bi1glg">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1no3q2p">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1gp89f3">
+          <text>"ctsc"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_16rrx3n">
+          <text>"Read,Own,Claim,Unclaim,Assign,Unassign"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_12hr069">
+          <text>"CTSC"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1luc2xp">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_15df6da">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_16ovapr">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1dcps87">
+        <inputEntry id="UnaryTests_14k0mmk">
+          <text>"ReviewRegistrarDecisionCaseMatchingIssueGrant"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vwbx2r">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0zxnn7s">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1hfak80">
+          <text>"ctsc-team-leader"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_02gsuhs">
+          <text>"Read,Own,Claim,Unclaim,Manage,Complete,Cancel,Assign,Unassign"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1s8tn8h">
+          <text>"CTSC"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1skmf65">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1cce6ba">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1hjoaju">
+          <text>true</text>
+        </outputEntry>
+      </rule>
       <rule id="DecisionRule_1b36g80">
         <inputEntry id="UnaryTests_00hci1o">
           <text>"Redeclaration"</text>
