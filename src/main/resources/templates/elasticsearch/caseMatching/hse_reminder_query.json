@@ -12,17 +12,14 @@
         },
         {
           "match": {
-            "data.evidenceHandled": "Yes"
+            "state": "CasePrinted"
           }
         }
       ],
       "must_not": [
         {
-          "terms": {
-            "state.keyword": [
-              "BOGrantIssued",
-              "BOCaseClosed"
-            ]
+          "match": {
+            "data.evidenceHandled": "No"
           }
         },
         {
