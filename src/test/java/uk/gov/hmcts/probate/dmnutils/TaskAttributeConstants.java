@@ -261,7 +261,7 @@ public class TaskAttributeConstants {
                     + "  [Fail QA](/cases/case-details/${[CASE_REFERENCE]}/trigger/boFailQA)";
 
     public static final String DESCRIPTION_REVIEW_QA_CASE_READY_TO_ISSUE_STATE =
-            "[Find matches (Issue grant)](/cases/case-details/${[CASE_REFERENCE]}/trigger/boFindMatchedReadyToIssue)"
+            "[Find matches (Issue grant)](/cases/case-details/${[CASE_REFERENCE]}/trigger/boFindMatchesNoQA)"
                     + "  [Escalate to Registrar](/cases/case-details/${[CASE_REFERENCE]}/trigger/boEscalateToRegistrar)"
                     + "  [SME Referral](/cases/case-details/${[CASE_REFERENCE]}/trigger/moveToCWEscalation)";
 
