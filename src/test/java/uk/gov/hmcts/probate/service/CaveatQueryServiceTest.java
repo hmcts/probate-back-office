@@ -202,7 +202,7 @@ class CaveatQueryServiceTest {
         final List<Object> jsonList = jsonArray.toList();
 
         assertAll(
-                () -> assertThat(jsonList, Matchers.containsInAnyOrder(EXPIRABLE_STATES)),
+                () -> assertThat(jsonList, Matchers.containsInAnyOrder((Object[]) EXPIRABLE_STATES)),
                 () -> assertThat(jsonList, Matchers.hasSize(6)));
     }
 }

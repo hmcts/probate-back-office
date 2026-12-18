@@ -34,12 +34,6 @@ public class CamundaTaskWaInitiationHorizonSchemePrintedTestProvider implements 
     @Override
     public Stream<? extends Arguments> provideArguments(ExtensionContext context) {
 
-        Map<String,Object> horizonSchemeTaskAttributes = Map.of(
-                "taskId", EXAMINE_HORIZON_SCHEME_CASE_PRINTED,
-                "name", EXAMINE_HORIZON_SCHEME_TASK_TYPE_NAME,
-                "processCategories", "case progression,handOffs"
-        );
-
         Map<String,Object> horizonSchemeHandOffsTaskAttributes = Map.of(
                 "taskId", EXAMINE_HORIZON_SCHEME_CASE_PRINTED,
                 "name", EXAMINE_HORIZON_SCHEME_TASK_TYPE_NAME,
@@ -55,7 +49,7 @@ public class CamundaTaskWaInitiationHorizonSchemePrintedTestProvider implements 
         Map<String,Object> examineHorizonSchemeCaseMatchingIssueGrantTaskAttributes = Map.of(
                 "taskId", EXAMINE_HORIZON_SCHEME_CHANGE_STATE,
                 "name", "Examine - Horizon Scheme",
-                "processCategories", "case progression,handOffs"
+                "processCategories", "case progression,handOffs,examineHorizonScheme"
         );
 
         return Stream.of(
@@ -108,7 +102,7 @@ public class CamundaTaskWaInitiationHorizonSchemePrintedTestProvider implements 
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(horizonSchemeCasePrintedHandOffReason),
                                 false),
-                        List.of(horizonSchemeTaskAttributes)
+                        List.of(horizonSchemeHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         BO_RESOLVE_STOP_EVENT,
@@ -144,7 +138,7 @@ public class CamundaTaskWaInitiationHorizonSchemePrintedTestProvider implements 
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(horizonSchemeCasePrintedHandOffReason),
                                 false),
-                        List.of(horizonSchemeTaskAttributes)
+                        List.of(horizonSchemeHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         RESOLVE_SME_REFERRAL_EVENT,
@@ -174,7 +168,7 @@ public class CamundaTaskWaInitiationHorizonSchemePrintedTestProvider implements 
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(horizonSchemeCasePrintedHandOffReason),
                                 false),
-                        List.of(horizonSchemeTaskAttributes)
+                        List.of(horizonSchemeHandOffsTaskAttributes)
                 ),
                 Arguments.of(
                         CREATE_CHANGE_STATE_EVENT,
@@ -240,7 +234,7 @@ public class CamundaTaskWaInitiationHorizonSchemePrintedTestProvider implements 
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(horizonSchemeCasePrintedHandOffReason),  false),
-                        List.of(examineHorizonSchemeCaseMatchingIssueGrantTaskAttributes)
+                        List.of(examineHorizonSchemeTaskAttributes)
                 ),
                 Arguments.of(
                         CREATE_CHANGE_STATE_EVENT,
@@ -268,7 +262,7 @@ public class CamundaTaskWaInitiationHorizonSchemePrintedTestProvider implements 
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(horizonSchemeCasePrintedHandOffReason),  false),
-                        List.of(examineHorizonSchemeCaseMatchingIssueGrantTaskAttributes)
+                        List.of(examineHorizonSchemeTaskAttributes)
                 ),
                 Arguments.of(
                         "resolveCWEscalation",
@@ -296,7 +290,7 @@ public class CamundaTaskWaInitiationHorizonSchemePrintedTestProvider implements 
                         READY_TO_ISSUE_STATE,
                         additionalData(false, "",true,
                                 handOffReasonListWithHandOffReason(horizonSchemeCasePrintedHandOffReason),  false),
-                        List.of(examineHorizonSchemeCaseMatchingIssueGrantTaskAttributes)
+                        List.of(examineHorizonSchemeTaskAttributes)
                 ),
                 Arguments.of(
                         "boResolveStop",

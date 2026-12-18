@@ -84,7 +84,7 @@ docmosis:
     health.uri: ${PDF_SERVICE_HEALTH_URL:https://docmosis.aat.platform.hmcts.net}
   templates:
     caveatRaised:
-      templateName: FL-PRB-GNO-ENG-caveat-confirmation-letter-v00001.doc
+      templateName: FL-PRB-GNO-ENG-caveat-confirmation-letter-v00002.doc
     grantRaised:
       templateName: FL-PRB-GNO-ENG-00235.doc
     caveatCoversheet:
@@ -118,11 +118,11 @@ docmosis:
     sentEmail:
       templateName: FL-PRB-EML-ENG-00086.doc
     statementOfTruth:
-      templateName: FL-PRB-SOT-ENG-00092.doc
+      templateName: FL-PRB-SOT-ENG-statement-of-truth-V0002.doc
     dormantReminder:
       templateName: FL-PRB-GNO-ENG-postal-dormant-reminder-v001.docx
     welshStatementOfTruth:
-      templateName: FL-PRB-SOT-WEL-00236.doc
+      templateName: FL-PRB-SOT-WEL-statement-of-truth-V0002.doc
     assembledLetter:
       templateName: FL-PRB-GNO-ENG-00238.docx
     blankLetter:
