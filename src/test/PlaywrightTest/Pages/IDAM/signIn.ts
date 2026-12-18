@@ -15,6 +15,7 @@ export class SignInPage extends BasePage {
   readonly continueButtonLocator = this.page.getByRole("button", {
     name: "Continue",
   })
+  readonly signoutLocator = this.page.getByRole("button", { name: "Sign out" });
 
   constructor(page) {
     super(page);
@@ -51,10 +52,10 @@ export class SignInPage extends BasePage {
 
   async signOut() {
     await this.verifyPageLoad(
-      this.page.locator("nav.hmcts-header__navigation ul li:last-child a"),
+      this.signoutLocator
     );
     await this.waitForNavigationToComplete(
-      "nav.hmcts-header__navigation ul li:last-child a",
+      this.signoutLocator,
       10_000,
     );
     await this.verifyPageLoad(this.usernameLocator, 10_000);

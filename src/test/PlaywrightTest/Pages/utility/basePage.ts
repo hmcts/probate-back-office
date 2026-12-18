@@ -82,7 +82,9 @@ export class BasePage {
     const currentUrl = this.page.url();
     const button =
       typeof buttonLocator === "string"
-        ? this.page.locator(buttonLocator) // String - convert to Locator
+        ? buttonLocator.includes('button[') || buttonLocator.includes('form ')
+        ? this.page.locator(buttonLocator)
+        : this.page.getByRole('button', { name: buttonLocator })
         : buttonLocator;
     await expect(button).toBeVisible({ timeout });
     await expect(button).toBeEnabled({ timeout });
@@ -138,7 +140,7 @@ export class BasePage {
     }
 
     if (tabConfigFile.waitForText) {
-      const tabLocator = this.page.getByLabel(tabConfigFile.waitForText);
+      const tabLocator = this.page.getByRole("link", { name: `${tabConfigFile.waitForText}` });
       await expect(tabLocator).toBeVisible();
     }
 
@@ -307,7 +309,7 @@ export class BasePage {
 
     if (tabConfigFile.waitForText) {
       await expect(
-        this.page.getByLabel(tabConfigFile.waitForText),
+        this.page.getByRole('link', { name: tabConfigFile.waitForText }),
       ).toBeVisible();
       // await I.waitForText(tabConfigFile.waitForText, testConfig.WaitForTextTimeout || 60);
     }
@@ -354,11 +356,9 @@ export class BasePage {
   async caseProgressContinueWithoutChangingAnything(numTimes = 1) {
     for (let i = 0; i < numTimes; i++) {
       await expect(
-        this.page.locator(commonConfig.continueButton),
+        this.page.locator(commonConfig.submitButton).last(),
       ).toBeEnabled();
-      await this.waitForNavigationToComplete(commonConfig.continueButton);
-      // await I.waitForElement({css: commonConfig.continueButton});
-      // await I.waitForNavigationToComplete(commonConfig.continueButton,testConfig.CaseProgressContinueWithoutChangingDelay);
+      await this.waitForNavigationToComplete(this.page.locator(commonConfig.submitButton).last());
     }
   }
 

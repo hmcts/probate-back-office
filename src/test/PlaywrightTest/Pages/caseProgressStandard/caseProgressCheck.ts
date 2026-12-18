@@ -110,7 +110,7 @@ export class CaseProgressPage extends SignInPage {
 
   async caseProgressSelectPenultimateNextStepAndGo() {
     await this.caseProgressSelectPenultimateNextStep();
-    await this.waitForNavigationToComplete('button[type="submit"].button', 10_000);
+    await this.waitForNavigationToComplete(this.goButtonLocator, 10_000);
   }
 
   async caseProgressSelectPenultimateNextStep(): Promise<void> {
