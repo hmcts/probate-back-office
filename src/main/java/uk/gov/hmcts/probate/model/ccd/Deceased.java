@@ -26,4 +26,6 @@ public class Deceased implements Serializable {
     private final String dateOfDivorcedCPJudicially;
     private final String applicantSameParentsAsDeceased;
     private final String anyLivingWholeBloodSiblings;
+    private final String anyPredeceasedWholeBloodSiblings;
+    private final String anyPredeceasedWholeBloodNiecesNephews;
 }
