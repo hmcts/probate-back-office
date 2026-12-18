@@ -186,4 +186,58 @@ class FirstStopReminderNotificationTest {
         data.put(STOP_REASON_LIST_KEY, stopList);
         return data;
     }
+
+    @Test
+    void acceptsReturnsTrueIfStopListContainsNotOnlyWelshRequiredStopReason() {
+        LocalDateTime before = LocalDateTime.of(2025,5,23,23,59);
+        Map<String, Object> data = new HashMap<>();
+        data.put("boCaseStopReasonList", List.of(
+                Map.of(
+                        "id", "123456",
+                        "value", Map.of(
+                                "caseStopReason", "IHT421Awaiting"
+                        )
+                ),
+                Map.of(
+                        "id", "234567",
+                        "value", Map.of(
+                                "caseStopReason", "WelshTranslationRequired"
+                        )
+                )
+        ));
+
+        data.put(LAST_MODIFIED_DATE_FOR_DORMANT, before);
+
+        CaseDetails caseDetails = CaseDetails.builder()
+                .state(STATE_BO_CASE_STOPPED)
+                .data(data)
+                .lastModified(before)
+                .build();
+
+        assertTrue(underTest.accepts().test(caseDetails));
+    }
+
+    @Test
+    void acceptsReturnsFalseIfStopListContainsOnlyWelshRequiredStopReason() {
+        LocalDateTime before = LocalDateTime.of(2025,5,23,23,59);
+        Map<String, Object> data = new HashMap<>();
+        data.put("boCaseStopReasonList", List.of(
+                Map.of(
+                        "id", "234567",
+                        "value", Map.of(
+                                "caseStopReason", "WelshTranslationRequired"
+                        )
+                )
+        ));
+
+        data.put(LAST_MODIFIED_DATE_FOR_DORMANT, before);
+
+        CaseDetails caseDetails = CaseDetails.builder()
+                .state(STATE_BO_CASE_STOPPED)
+                .data(data)
+                .lastModified(before)
+                .build();
+
+        assertFalse(underTest.accepts().test(caseDetails));
+    }
 }

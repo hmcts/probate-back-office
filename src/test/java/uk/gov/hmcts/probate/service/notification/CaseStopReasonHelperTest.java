@@ -36,6 +36,28 @@ class CaseStopReasonHelperTest {
     }
 
     @Test
+    void assertRemovedWelshRequiredStopReason() {
+        Map<String, Object> data = new HashMap<>();
+        data.put("boCaseStopReasonList", List.of(
+                Map.of("id","123456","value", Map.of("caseStopReason", "MatchingApplication")),
+                Map.of("id","123457","value", Map.of("caseStopReason", "WelshTranslationRequired"))
+
+        ));
+        CaseDetails caseDetails = CaseDetails.builder().data(data).build();
+
+        Map<String, Object> expectedData = new HashMap<>();
+        expectedData.put("boCaseStopReasonList", List.of(
+                Map.of("id","123456","value", Map.of("caseStopReason", "MatchingApplication"))
+        ));
+
+        CaseStopReasonHelper.removeWelshRequiredStopReason(caseDetails);
+
+        assertEquals(1, ((List<?>) caseDetails.getData().get("boCaseStopReasonList")).size());
+        assertEquals(expectedData, caseDetails.getData());
+
+    }
+
+    @Test
     void returnsTrueWhenMatchingApplicationStopReasonDormantWarningPresent() {
         Map<String, Object> data = new HashMap<>();
         data.put("boCaseStopReasonList", List.of(
