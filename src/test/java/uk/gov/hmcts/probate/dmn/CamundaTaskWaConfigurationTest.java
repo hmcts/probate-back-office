@@ -25,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static uk.gov.hmcts.probate.DmnDecisionTable.WA_TASK_CONFIGURATION_PROBATE;
 import static uk.gov.hmcts.probate.dmnutils.CamundaVerifier.resultsMatchUsingNameKey;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_AMEND_CASE_DETAILS_FOR_AWAITING_DOCUMENTATION_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_MATCHING_ISSUE_GRANT_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_QA_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
@@ -765,6 +766,28 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                                         "state", BO_CASE_QA_STATE)).build()
                 ),
                 Arguments.of(
+                        REVIEW_QA_CASE_INTESTACY,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(READY_TO_ISSUE_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_INTESTACY,
+                                        "state", READY_TO_ISSUE_STATE)).build()
+                ),
+                Arguments.of(
+                        REVIEW_QA_CASE_INTESTACY,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_INTESTACY,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
                         REVIEW_QA_CASE_ADMON,
                         CaseDataBuilder.defaultWaCase()
                                 .setWaCaseState(BO_CASE_QA_STATE)
@@ -774,6 +797,28 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                         ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
                                 Map.of("taskType", REVIEW_QA_CASE_ADMON,
                                         "state", BO_CASE_QA_STATE)).build()
+                ),
+                Arguments.of(
+                        REVIEW_QA_CASE_ADMON,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(READY_TO_ISSUE_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_ADMON,
+                                        "state", READY_TO_ISSUE_STATE)).build()
+                ),
+                Arguments.of(
+                        REVIEW_QA_CASE_ADMON,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_ADMON,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
                 ),
                 Arguments.of(
                         REVIEW_QA_CASE_PROBATE,
@@ -787,6 +832,28 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                                         "state", BO_CASE_QA_STATE)).build()
                 ),
                 Arguments.of(
+                        REVIEW_QA_CASE_PROBATE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(READY_TO_ISSUE_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_PROBATE,
+                                        "state", READY_TO_ISSUE_STATE)).build()
+                ),
+                Arguments.of(
+                        REVIEW_QA_CASE_PROBATE,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_PROBATE,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
+                ),
+                Arguments.of(
                         REVIEW_QA_CASE_AD_COLLIGENDA_BONA,
                         CaseDataBuilder.defaultWaCase()
                                 .setWaCaseState(BO_CASE_QA_STATE)
@@ -796,6 +863,28 @@ class CamundaTaskWaConfigurationTest extends DmnDecisionTableBaseUnitTest {
                         ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
                                 Map.of("taskType", REVIEW_QA_CASE_AD_COLLIGENDA_BONA,
                                         "state", BO_CASE_QA_STATE)).build()
+                ),
+                Arguments.of(
+                        REVIEW_QA_CASE_AD_COLLIGENDA_BONA,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(READY_TO_ISSUE_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_AD_COLLIGENDA_BONA,
+                                        "state", READY_TO_ISSUE_STATE)).build()
+                ),
+                Arguments.of(
+                        REVIEW_QA_CASE_AD_COLLIGENDA_BONA,
+                        CaseDataBuilder.defaultWaCase()
+                                .setWaCaseState(BO_CASE_MATCHING_ISSUE_GRANT_STATE)
+                                .isUrgent()
+                                .build(),
+                        BO_SELECT_FOR_QA_EVENT,
+                        ConfigurationExpectationBuilder.examineDigitalCaseExpectationsForConditions(
+                                Map.of("taskType", REVIEW_QA_CASE_AD_COLLIGENDA_BONA,
+                                        "state", BO_CASE_MATCHING_ISSUE_GRANT_STATE)).build()
                 ),
                 Arguments.of(
                         RESOLVE_REDECLARATION,

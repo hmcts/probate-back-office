@@ -2626,7 +2626,7 @@
           <text></text>
         </inputEntry>
         <inputEntry id="UnaryTests_1vghqil">
-          <text>"boAmendCaseDetailsForReadyToIssue","handleEvidence","boResolveStop","resolveCWEscalation"</text>
+          <text>"boAmendCaseDetailsForReadyToIssue","handleEvidence","boResolveStop","resolveCWEscalation","boGenerateGrantPreviewForCaseQA"</text>
         </inputEntry>
         <inputEntry id="UnaryTests_1iv1g4h">
           <text>"BOReadyToIssue"</text>
@@ -2688,6 +2688,29 @@
         </outputEntry>
         <outputEntry id="LiteralExpression_057y2gn">
           <text>"handOffs"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_12ex1jo">
+        <inputEntry id="UnaryTests_16hz08i">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_18m6gah">
+          <text>"boFindMatchedReadyToIssue"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_001a91g">
+          <text>"BOCaseMatchingIssueGrant"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1dtx6hm">
+          <text>"Reconfigure"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ukgetq">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_19pp6oa">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_11sv3vs">
+          <text></text>
         </outputEntry>
       </rule>
     </decisionTable>
