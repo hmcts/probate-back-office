@@ -26,6 +26,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.HANDLE_EVIDEN
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.PROBATE_TASK_TYPE_NAME;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.READY_TO_ISSUE_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.RESOLVE_SME_REFERRAL_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.SERVICE_REQUEST_PAYMENT_SUCCESS;
 
 public class CamundaTaskWaInitiationProbateTestProvider implements ArgumentsProvider {
 
@@ -381,6 +382,41 @@ public class CamundaTaskWaInitiationProbateTestProvider implements ArgumentsProv
                     additionalData(false, "gop", true,
                             emptyList(),  true),
                     List.of(examineDigitalCaseProbateReadyToIssueTaskAttributes)
+            ),
+            Arguments.of(
+                    SERVICE_REQUEST_PAYMENT_SUCCESS,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "gop", false,
+                            emptyList(), false),
+                    List.of(examineDigitalCaseProbateTaskAttributes)
+            ),
+            Arguments.of(
+                    SERVICE_REQUEST_PAYMENT_SUCCESS,
+                    CASE_PRINTED_STATE,
+                    additionalData(true, "gop", false,
+                            emptyList(), false),
+                    emptyList()
+            ),
+            Arguments.of(
+                    SERVICE_REQUEST_PAYMENT_SUCCESS,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "other", false,
+                            emptyList(), false),
+                    emptyList()
+            ),
+            Arguments.of(
+                    SERVICE_REQUEST_PAYMENT_SUCCESS,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "gop", false,
+                            handOffReasonListWithHandOffReason(invalidHandOffReason), false),
+                    emptyList()
+            ),
+            Arguments.of(
+                    SERVICE_REQUEST_PAYMENT_SUCCESS,
+                    CASE_PRINTED_STATE,
+                    additionalData(false, "gop", true,
+                            handOffReasonListWithHandOffReason(invalidHandOffReason), false),
+                    emptyList()
             )
         );
     }
