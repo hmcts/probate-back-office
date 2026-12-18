@@ -14,7 +14,7 @@ properties([
         ])
 ])
 
-@Library("Infrastructure@2.19.0") _
+@Library("Infrastructure@2.19.1") _
 
 String product = "probate"
 String component = "back-office"

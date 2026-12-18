@@ -1264,6 +1264,10 @@ export class SolCreateCasePage extends BasePage {
             await this.page.locator('#applicantSameParentsAsDeceased').selectOption(intestacyDetailsConfig.half_Blood_Sibling_Type);
             await expect(this.page.getByText(intestacyDetailsConfig.surviving_wholeBloodSiblings_Text)).toBeVisible();
             await this.page.locator(`#anyLivingWholeBloodSiblings_${intestacyDetailsConfig.optionNo}`).click();
+            await expect(this.page.getByText(intestacyDetailsConfig.predeceasedWholeBloodSiblings_Text)).toBeVisible();
+            await this.page.locator(`#anyPredeceasedWholeBloodSiblings_${intestacyDetailsConfig.optionYes}`).click();
+            await expect(this.page.getByText(intestacyDetailsConfig.wholeNiece_surviving_issueText)).toBeVisible();
+            await this.page.locator(`#anyPredeceasedWholeBloodNiecesNephews_${intestacyDetailsConfig.optionNo}`).click();
           }
           await expect(this.page.getByText(intestacyDetailsConfig.page2_adoptionText)).toBeVisible();
           await this.page.locator(`#primaryApplicantAdoptedIn_${intestacyDetailsConfig.optionNo}`).click();
@@ -1674,4 +1678,4 @@ export class SolCreateCasePage extends BasePage {
     await expect(this.page.getByText('Case #' + caseIdShareCase + ' has been updated with event: Delete')).toBeVisible();
   }
 
-};
+}
