@@ -28,7 +28,7 @@ import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_MATCH
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_QA_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_AWAIT_REDEC_STATE;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_CASE_STOPPED_STATE;
-import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_FIND_MATCHED_READY_TO_ISSUE_EVENT;
+import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_FIND_MATCHES_NO_QA;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_GENERATE_GRANT_PREVIEW_FOR_CASE_QA_EVENT;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_REGISTRAR_ESCALATION;
 import static uk.gov.hmcts.probate.dmnutils.TaskAttributeConstants.BO_RESOLVE_STOP_EVENT;
@@ -117,7 +117,7 @@ class CamundaTaskWaCancellationTest extends DmnDecisionTableBaseUnitTest {
                 ),
                 Arguments.of(
                         null,
-                        BO_FIND_MATCHED_READY_TO_ISSUE_EVENT,
+                        BO_FIND_MATCHES_NO_QA,
                         BO_CASE_MATCHING_ISSUE_GRANT_STATE,
                         action
                 )
