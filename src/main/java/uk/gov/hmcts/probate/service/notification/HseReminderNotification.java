@@ -91,6 +91,7 @@ public class HseReminderNotification implements NotificationStrategy {
                 && !CaseStopReasonHelper.isCaveatStop(cd);
     }
 
+    @SuppressWarnings("checkstyle:CatchParameterName")
     private boolean hasEvidenceHandledOnReferenceDate(CaseDetails cd) {
         Object date = cd.getData().get(EVIDENCE_HANDLED_DATE);
         if (date == null) {
