@@ -98,7 +98,7 @@ public class HseReminderNotification implements NotificationStrategy {
         }
         try {
             return referenceDate.equals(LocalDate.parse(date.toString()));
-        } catch (DateTimeParseException e) {
+        } catch (DateTimeParseException _) {
             return false;
         }
     }
