@@ -120,6 +120,21 @@ class HseReminderNotificationTest {
     }
 
     @Test
+    void acceptsShouldReturnFalseWhenCaseDetailsIsNull() {
+        boolean result = underTest.accepts().test(null);
+        assertFalse(result);
+    }
+
+    @Test
+    void acceptsShouldReturnFalseWhenDataIsNull() {
+        when(caseDetails.getData()).thenReturn(null);
+
+        boolean result = underTest.accepts().test(caseDetails);
+
+        assertFalse(result);
+    }
+
+    @Test
     void acceptsShouldReturnFalseWhenEvidenceHandledIsNotYes() {
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "No"));
 
@@ -131,6 +146,24 @@ class HseReminderNotificationTest {
     @Test
     void acceptsShouldReturnFalseWhenEvidenceHandledDateIsInvalid() {
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "invalid-date"));
+
+        boolean result = underTest.accepts().test(caseDetails);
+
+        assertFalse(result);
+    }
+
+    @Test
+    void acceptsShouldReturnFalseWhenEvidenceHandledDateIsNull() {
+        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes"));
+
+        boolean result = underTest.accepts().test(caseDetails);
+
+        assertFalse(result);
+    }
+
+    @Test
+    void acceptsShouldReturnFalseWhenEvidenceHandledDateIsInvalidFormat() {
+        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-09-31"));
 
         boolean result = underTest.accepts().test(caseDetails);
 
