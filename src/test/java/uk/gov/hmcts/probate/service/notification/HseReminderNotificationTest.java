@@ -3,6 +3,8 @@ package uk.gov.hmcts.probate.service.notification;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import uk.gov.hmcts.probate.model.NotificationType;
@@ -22,8 +24,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static uk.gov.hmcts.probate.model.NotificationType.HSE_REMINDER;
-import static uk.gov.hmcts.probate.model.StateConstants.STATE_BO_QA;
-import static uk.gov.hmcts.probate.model.StateConstants.STATE_CASE_PRINTED;
 
 class HseReminderNotificationTest {
 
@@ -157,37 +157,20 @@ class HseReminderNotificationTest {
         assertTrue(result);
     }
 
-    @Test
-    void returnsFalseWhenStateIsBOGrantIssued() {
+    @ParameterizedTest(name = "[{index}] state={0} -> expected={1}")
+    @CsvSource({
+        "BOGrantIssued, false",
+        "BOCaseQA,      false",
+        "CasePrinted,   true"
+    })
+    void acceptsShouldEvaluateCaseState(String state, boolean expected) {
         underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
-        when(caseDetails.getState()).thenReturn("BOGrantIssued");
+        when(caseDetails.getState()).thenReturn(state);
 
         boolean result = underTest.accepts().test(caseDetails);
 
-        assertFalse(result);
-    }
-
-    @Test
-    void returnsFalseWhenStateIsBOCaseQA() {
-        underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
-        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
-        when(caseDetails.getState()).thenReturn(STATE_BO_QA);
-
-        boolean result = underTest.accepts().test(caseDetails);
-
-        assertFalse(result);
-    }
-
-    @Test
-    void returnsTrueWhenStateIsCasePrinted() {
-        underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
-        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
-        when(caseDetails.getState()).thenReturn(STATE_CASE_PRINTED);
-
-        boolean result = underTest.accepts().test(caseDetails);
-
-        assertTrue(result);
+        assertEquals(expected, result);
     }
 
 
