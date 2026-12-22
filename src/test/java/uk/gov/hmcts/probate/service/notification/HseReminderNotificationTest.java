@@ -15,6 +15,7 @@ import uk.gov.hmcts.reform.ccd.client.model.CaseDetails;
 import uk.gov.service.notify.NotificationClientException;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -183,6 +184,7 @@ class HseReminderNotificationTest {
     @Test
     void acceptsShouldReturnTrueWhenEvidenceHandledIsYesAndDatesMatch() {
         underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
+        when(caseDetails.getLastStateModifiedDate()).thenReturn(LocalDateTime.of(2023,10,1,11,0));
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
 
         boolean result = underTest.accepts().test(caseDetails);
@@ -198,6 +200,7 @@ class HseReminderNotificationTest {
     })
     void acceptsShouldEvaluateCaseState(String state, boolean expected) {
         underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
+        when(caseDetails.getLastStateModifiedDate()).thenReturn(LocalDateTime.of(2023,10,1,11,0));
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
         when(caseDetails.getState()).thenReturn(state);
 

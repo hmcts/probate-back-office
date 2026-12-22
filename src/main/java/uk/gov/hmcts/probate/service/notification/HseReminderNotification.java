@@ -10,7 +10,7 @@ import uk.gov.hmcts.reform.ccd.client.model.CaseDetails;
 import uk.gov.service.notify.NotificationClientException;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
+import java.time.LocalDateTime;
 import java.util.function.Predicate;
 
 import static uk.gov.hmcts.probate.model.Constants.NO;
@@ -87,21 +87,14 @@ public class HseReminderNotification implements NotificationStrategy {
                 && referenceDate != null
                 && STATE_CASE_PRINTED.equals(cd.getState())
                 && !NO.equals(cd.getData().get(EVIDENCE_HANDLED))
-                && hasEvidenceHandledOnReferenceDate(cd)
+                && hasLastStateModifiedDateOnReferenceDate(cd)
                 && !CaseStopReasonHelper.isCaveatStop(cd);
     }
 
-    @SuppressWarnings("checkstyle:CatchParameterName")
-    private boolean hasEvidenceHandledOnReferenceDate(CaseDetails cd) {
-        Object date = cd.getData().get(EVIDENCE_HANDLED_DATE);
-        if (date == null) {
-            return false;
-        }
-        try {
-            return referenceDate.equals(LocalDate.parse(date.toString()));
-        } catch (DateTimeParseException _) {
-            return false;
-        }
+    private boolean hasLastStateModifiedDateOnReferenceDate(CaseDetails cd) {
+        LocalDateTime lastStateModifiedDate = cd.getLastStateModifiedDate();
+        return lastStateModifiedDate != null
+                && referenceDate.equals(lastStateModifiedDate.toLocalDate());
     }
 
 }

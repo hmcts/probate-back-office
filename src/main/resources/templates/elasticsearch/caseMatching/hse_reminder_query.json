@@ -4,7 +4,7 @@
       "filter": [
         {
           "range": {
-            "data.evidenceHandledDate": {
+            "last_state_modified_date": {
               "gte": "%s",
               "lte": "%s"
             }

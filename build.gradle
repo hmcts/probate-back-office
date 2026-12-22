@@ -170,7 +170,7 @@ gitProperties {
 def versions = [
         applicationInsightsVersion      : '3.7.10',
         authCheckerLib                  : '3.2.3',
-        ccdClient                       : '5.4.0',
+        ccdClient                       : '5.5.0',
         commonsIO                       : '2.22.0',
         commonsValidator                : '1.11.0',
         documentClient                  : '2.0.0',
