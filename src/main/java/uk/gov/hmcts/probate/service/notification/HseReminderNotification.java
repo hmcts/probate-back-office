@@ -24,7 +24,6 @@ public class HseReminderNotification implements NotificationStrategy {
     private static final String HSE_REMINDER_FAILURE_EVENT_DESCRIPTION = "Failed to send HSE reminder";
     private static final String HSE_REMINDER_FAILURE_EVENT_SUMMARY = "Failed to send HSE reminder";
     private static final String HSE_ES_QUERY_PATH = "templates/elasticsearch/caseMatching/hse_reminder_query.json";
-    private static final String EVIDENCE_HANDLED_DATE = "evidenceHandledDate";
     private static final String EVIDENCE_HANDLED = "evidenceHandled";
     private final NotificationService notificationService;
 
