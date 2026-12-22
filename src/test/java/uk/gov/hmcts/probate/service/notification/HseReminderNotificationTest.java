@@ -3,6 +3,8 @@ package uk.gov.hmcts.probate.service.notification;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import uk.gov.hmcts.probate.model.NotificationType;
@@ -13,6 +15,7 @@ import uk.gov.hmcts.reform.ccd.client.model.CaseDetails;
 import uk.gov.service.notify.NotificationClientException;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -118,6 +121,21 @@ class HseReminderNotificationTest {
     }
 
     @Test
+    void acceptsShouldReturnFalseWhenCaseDetailsIsNull() {
+        boolean result = underTest.accepts().test(null);
+        assertFalse(result);
+    }
+
+    @Test
+    void acceptsShouldReturnFalseWhenDataIsNull() {
+        when(caseDetails.getData()).thenReturn(null);
+
+        boolean result = underTest.accepts().test(caseDetails);
+
+        assertFalse(result);
+    }
+
+    @Test
     void acceptsShouldReturnFalseWhenEvidenceHandledIsNotYes() {
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "No"));
 
@@ -129,6 +147,24 @@ class HseReminderNotificationTest {
     @Test
     void acceptsShouldReturnFalseWhenEvidenceHandledDateIsInvalid() {
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "invalid-date"));
+
+        boolean result = underTest.accepts().test(caseDetails);
+
+        assertFalse(result);
+    }
+
+    @Test
+    void acceptsShouldReturnFalseWhenEvidenceHandledDateIsNull() {
+        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes"));
+
+        boolean result = underTest.accepts().test(caseDetails);
+
+        assertFalse(result);
+    }
+
+    @Test
+    void acceptsShouldReturnFalseWhenEvidenceHandledDateIsInvalidFormat() {
+        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-09-31"));
 
         boolean result = underTest.accepts().test(caseDetails);
 
@@ -148,6 +184,7 @@ class HseReminderNotificationTest {
     @Test
     void acceptsShouldReturnTrueWhenEvidenceHandledIsYesAndDatesMatch() {
         underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
+        when(caseDetails.getLastStateModifiedDate()).thenReturn(LocalDateTime.of(2023,10,1,11,0));
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
 
         boolean result = underTest.accepts().test(caseDetails);
@@ -155,36 +192,31 @@ class HseReminderNotificationTest {
         assertTrue(result);
     }
 
-    @Test
-    void returnsFalseWhenStateIsBOGrantIssued() {
+    @ParameterizedTest(name = "[{index}] state={0} -> expected={1}")
+    @CsvSource({
+        "BOGrantIssued, false",
+        "BOCaseQA,      false",
+        "CasePrinted,   true"
+    })
+    void acceptsShouldEvaluateCaseState(String state, boolean expected) {
         underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
+        when(caseDetails.getLastStateModifiedDate()).thenReturn(LocalDateTime.of(2023,10,1,11,0));
         when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
-        when(caseDetails.getState()).thenReturn("BOGrantIssued");
+        when(caseDetails.getState()).thenReturn(state);
+
+        boolean result = underTest.accepts().test(caseDetails);
+
+        assertEquals(expected, result);
+    }
+
+
+    @Test
+    void returnsFalseWhenStateIsevidenceHandled() {
+        underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
+        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "No", "evidenceHandledDate", "2023-10-01"));
 
         boolean result = underTest.accepts().test(caseDetails);
 
         assertFalse(result);
-    }
-
-    @Test
-    void returnsFalseWhenStateIsCaseClosed() {
-        underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
-        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
-        when(caseDetails.getState()).thenReturn("BOCaseClosed");
-
-        boolean result = underTest.accepts().test(caseDetails);
-
-        assertFalse(result);
-    }
-
-    @Test
-    void returnsTrueWhenStateIsBOCaseStopped() {
-        underTest.setReferenceDate(LocalDate.of(2023, 10, 01));
-        when(caseDetails.getData()).thenReturn(Map.of("evidenceHandled", "Yes", "evidenceHandledDate", "2023-10-01"));
-        when(caseDetails.getState()).thenReturn("BOCaseStopped");
-
-        boolean result = underTest.accepts().test(caseDetails);
-
-        assertTrue(result);
     }
 }

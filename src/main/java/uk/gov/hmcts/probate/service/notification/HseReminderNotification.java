@@ -10,14 +10,12 @@ import uk.gov.hmcts.reform.ccd.client.model.CaseDetails;
 import uk.gov.service.notify.NotificationClientException;
 
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
+import java.time.LocalDateTime;
 import java.util.function.Predicate;
 
-import static uk.gov.hmcts.probate.model.Constants.YES;
+import static uk.gov.hmcts.probate.model.Constants.NO;
 import static uk.gov.hmcts.probate.model.NotificationType.HSE_REMINDER;
-import static uk.gov.hmcts.probate.model.StateConstants.STATE_BO_CASE_CLOSED;
-import static uk.gov.hmcts.probate.model.StateConstants.STATE_BO_GRANT_ISSUED;
+import static uk.gov.hmcts.probate.model.StateConstants.STATE_CASE_PRINTED;
 
 @Service
 public class HseReminderNotification implements NotificationStrategy {
@@ -26,8 +24,7 @@ public class HseReminderNotification implements NotificationStrategy {
     private static final String HSE_REMINDER_FAILURE_EVENT_DESCRIPTION = "Failed to send HSE reminder";
     private static final String HSE_REMINDER_FAILURE_EVENT_SUMMARY = "Failed to send HSE reminder";
     private static final String HSE_ES_QUERY_PATH = "templates/elasticsearch/caseMatching/hse_reminder_query.json";
-    private static final String EVIDENCE_HANDLED_DATE = "evidenceHandledDate";
-    private static final List<String> EXCLUDED_STATES = List.of(STATE_BO_GRANT_ISSUED, STATE_BO_CASE_CLOSED);
+    private static final String EVIDENCE_HANDLED = "evidenceHandled";
     private final NotificationService notificationService;
 
     @Setter
@@ -84,26 +81,19 @@ public class HseReminderNotification implements NotificationStrategy {
 
     @Override
     public Predicate<CaseDetails> accepts() {
-        return cd -> {
-            if (cd == null || cd.getData() == null || referenceDate == null) {
-                return false;
-            }
-
-            Object evidenceHandled = cd.getData().get("evidenceHandled");
-            LocalDate evidenceHandledDate = Optional.ofNullable(cd.getData().get(EVIDENCE_HANDLED_DATE))
-                    .map(Object::toString)
-                    .map(LocalDate::parse)
-                    .orElse(null);
-
-            return YES.equals(evidenceHandled)
-                    && isValidState(cd.getState())
-                    && evidenceHandledDate != null
-                    && evidenceHandledDate.equals(referenceDate)
-                    && !CaseStopReasonHelper.isCaveatStop(cd);
-        };
+        return cd -> cd != null
+                && cd.getData() != null
+                && referenceDate != null
+                && STATE_CASE_PRINTED.equals(cd.getState())
+                && !NO.equals(cd.getData().get(EVIDENCE_HANDLED))
+                && hasLastStateModifiedDateOnReferenceDate(cd)
+                && !CaseStopReasonHelper.isCaveatStop(cd);
     }
 
-    private boolean isValidState(String state) {
-        return EXCLUDED_STATES.stream().noneMatch(state::equals);
+    private boolean hasLastStateModifiedDateOnReferenceDate(CaseDetails cd) {
+        LocalDateTime lastStateModifiedDate = cd.getLastStateModifiedDate();
+        return lastStateModifiedDate != null
+                && referenceDate.equals(lastStateModifiedDate.toLocalDate());
     }
+
 }
