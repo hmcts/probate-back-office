@@ -3,6 +3,7 @@ package uk.gov.hmcts.probate.service.payments;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import uk.gov.hmcts.probate.model.DocumentType;
@@ -26,6 +27,7 @@ import uk.gov.hmcts.probate.service.IdamApi;
 import uk.gov.hmcts.probate.service.NotificationService;
 import uk.gov.hmcts.probate.service.ccd.CcdClientApi;
 import uk.gov.hmcts.probate.service.template.pdf.PDFManagementService;
+import uk.gov.hmcts.probate.transformer.CaveatCallbackResponseTransformer;
 import uk.gov.hmcts.probate.transformer.DocumentTransformer;
 import uk.gov.hmcts.reform.probate.model.ProbateDocument;
 import uk.gov.hmcts.reform.probate.model.cases.CasePayment;
@@ -66,6 +68,8 @@ public class PaymentsService {
     private final DocumentTransformer documentTransformer;
     private final CaveatNotificationService caveatNotificationService;
     private final ObjectMapper objectMapper;
+    private final PaymentTransitionResolver paymentTransitionResolver;
+    private final CaveatCallbackResponseTransformer caveatCallbackResponseTransformer;
 
     public String createServiceRequest(ServiceRequestDto serviceRequestDto) {
         SecurityDTO securityDTO = securityUtils.getSecurityDTO();
@@ -154,44 +158,51 @@ public class PaymentsService {
 
     private GrantOfRepresentationData buildGrantPaid(CaseDetails caseDetails,
                                                                  ServiceRequestUpdateResponseDto response) {
-        CallbackRequest callbackRequest = new CallbackRequest(caseDetails);
-
+        securityUtils.setSecurityContextUserAsCaseworker();
+        final CallbackRequest callbackRequest = new CallbackRequest(caseDetails);
+        final var caseData = caseDetails.getData();
+        final boolean applicationNotSubmitted = StringUtils.isBlank(caseData.getApplicationSubmittedDate());
+        final boolean initialSubmission = paymentTransitionResolver.resolve(caseDetails.getId(),
+                caseDetails.getState()).initialSubmission();
+        final LocalDate applicationSubmittedDate = applicationNotSubmitted
+                ? (initialSubmission ? LocalDate.now() : null)
+                : LocalDate.parse(caseData.getApplicationSubmittedDate());
         Document sentEmail = null;
-        try {
-            securityUtils.setSecurityContextUserAsCaseworker();
-            if (!NO.equals(caseDetails.getData().getEvidenceHandled())) {
-                notificationService.startAwaitingDocumentationNotificationPeriod(caseDetails);
-                sentEmail = notificationService.sendEmail(APPLICATION_RECEIVED, caseDetails);
-            } else {
-                sentEmail = notificationService.sendEmail(APPLICATION_RECEIVED_NO_DOCS, caseDetails);
+        if (initialSubmission && applicationNotSubmitted) {
+            try {
+                if (!NO.equals(caseData.getEvidenceHandled())) {
+                    notificationService.startAwaitingDocumentationNotificationPeriod(caseDetails);
+                    sentEmail = notificationService.sendEmail(APPLICATION_RECEIVED, caseDetails);
+                } else {
+                    sentEmail = notificationService.sendEmail(APPLICATION_RECEIVED_NO_DOCS, caseDetails);
+                }
+            } catch (NotificationClientException e) {
+                log.warn("Failed to send application received notification for case: {}", caseDetails.getId(), e);
             }
-        } catch (NotificationClientException e) {
-            log.info("Case:" + caseDetails.getId() + "Payment service NotificationClientException: " + e.getMessage());
         }
         if (sentEmail != null) {
             if (null == sentEmail.getDocumentGeneratedBy()
-                    && null != caseDetails.getData().getApplicationSubmittedBy()) {
-                sentEmail.setDocumentGeneratedBy(caseDetails.getData().getApplicationSubmittedBy());
+                    && null != caseData.getApplicationSubmittedBy()) {
+                sentEmail.setDocumentGeneratedBy(caseData.getApplicationSubmittedBy());
             }
             documentTransformer.addDocument(callbackRequest, sentEmail, false);
         }
-        final var applicationSubmittedDate = LocalDate.now();
 
         List<CollectionMember<CasePayment>> allPayments = casePaymentBuilder.addPaymentFromServiceRequestResponse(
-                caseDetails.getData().getPayments(), response);
+                caseData.getPayments(), response);
 
         Document coversheet = pdfManagementService
                 .generateAndUpload(callbackRequest, DocumentType.SOLICITOR_COVERSHEET);
 
         return GrantOfRepresentationData.builder()
-                .grantAwaitingDocumentationNotificationDate(caseDetails.getData()
-                        .getGrantAwaitingDocumentationNotificationDate())
+                .grantAwaitingDocumentationNotificationDate(
+                        caseData.getGrantAwaitingDocumentationNotificationDate())
                 .solsCoversheetDocument(getCoversheet(coversheet))
-                .probateNotificationsGenerated(asNotificationsGenerated(callbackRequest.getCaseDetails().getData()
-                        .getProbateNotificationsGenerated()))
+                .probateNotificationsGenerated(
+                        asNotificationsGenerated(caseData.getProbateNotificationsGenerated()))
                 .payments(allPayments)
-                .paymentTaken(getPaymentTakenStatus(caseDetails.getData().getPaymentTaken(),
-                        response.getServiceRequestStatus()))
+                .paymentTaken(getPaymentTakenStatus(
+                        caseData.getPaymentTaken(), response.getServiceRequestStatus()))
                 .applicationSubmittedDate(applicationSubmittedDate)
                 .build();
     }
@@ -232,17 +243,28 @@ public class PaymentsService {
 
     private CaveatData buildCaveatDataPaid(CaveatDetails caveatDetails, ServiceRequestUpdateResponseDto response) {
         CaveatCallbackRequest caveatCallbackRequest = new CaveatCallbackRequest(caveatDetails);
-        CaveatCallbackResponse caveatCallbackResponse =
-                caveatNotificationService.solsCaveatRaise(caveatCallbackRequest);
-        LocalDate appSubmittedDate =
-                casePaymentBuilder.parseDate(caveatCallbackResponse.getCaveatData().getApplicationSubmittedDate());
-        LocalDate expiryDate =
-                casePaymentBuilder.parseDate(caveatCallbackResponse.getCaveatData().getExpiryDate());
+        final var caveatData = caveatDetails.getData();
+        final boolean applicationNotSubmitted =
+                caveatData.getApplicationSubmittedDate() == null;
+        CaveatCallbackResponse caveatCallbackResponse;
+        if (applicationNotSubmitted) {
+            caveatCallbackResponse = caveatNotificationService
+                .solsCaveatRaise(caveatCallbackRequest);
+        } else {
+            caveatCallbackResponse = caveatCallbackResponseTransformer
+                .transformResponseWithNoChanges(caveatCallbackRequest);
+        }
+        LocalDate appSubmittedDate = applicationNotSubmitted
+                ? casePaymentBuilder.parseDate(caveatCallbackResponse.getCaveatData().getApplicationSubmittedDate())
+                : caveatData.getApplicationSubmittedDate();
+        LocalDate expiryDate = applicationNotSubmitted
+                ? casePaymentBuilder.parseDate(caveatCallbackResponse.getCaveatData().getExpiryDate())
+                : caveatData.getExpiryDate();
         List<CollectionMember<CasePayment>> allPayments = casePaymentBuilder.addPaymentFromServiceRequestResponse(
-                caveatDetails.getData().getPayments(), response);
+                caveatData.getPayments(), response);
         return CaveatData.builder()
                 .payments(allPayments)
-                .paymentTaken(getPaymentTakenStatus(caveatDetails.getData().getPaymentTaken(),
+                .paymentTaken(getPaymentTakenStatus(caveatData.getPaymentTaken(),
                         response.getServiceRequestStatus()))
                 .applicationSubmittedDate(appSubmittedDate)
                 .notificationsGenerated(asNotificationsGenerated(caveatCallbackResponse.getCaveatData()

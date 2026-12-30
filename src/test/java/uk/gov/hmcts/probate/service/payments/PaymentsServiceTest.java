@@ -3,6 +3,7 @@ package uk.gov.hmcts.probate.service.payments;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -44,6 +45,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -75,10 +77,16 @@ class PaymentsServiceTest {
     private CaveatNotificationService caveatNotificationService;
     @Mock
     private ObjectMapper objectMapper;
+    @Mock
+    private PaymentTransitionResolver paymentTransitionResolver;
+    @Mock
+    private uk.gov.hmcts.probate.transformer.CaveatCallbackResponseTransformer caveatCallbackResponseTransformer;
 
     @BeforeEach
     void setup() {
         MockitoAnnotations.openMocks(this);
+        when(paymentTransitionResolver.resolve(0L, "CaseCreated"))
+                .thenReturn(new PaymentTransitionResolver.Transition("CasePrinted", true, false));
     }
 
     @Test
@@ -109,6 +117,7 @@ class PaymentsServiceTest {
         caseData.put("solsSolicitorEmail", "solsSolicitorEmail@probate-test.com");
         uk.gov.hmcts.reform.ccd.client.model.CaseDetails caseDetails = CaseDetails.builder()
                 .id(0L)
+                .state("CaseCreated")
                 .data(caseData)
                 .build();
         when(ccdClientApi.readForCaseWorker(any(), any(), any())).thenReturn(caseDetails);
@@ -155,6 +164,7 @@ class PaymentsServiceTest {
         caseData.put("solsSolicitorEmail", "solsSolicitorEmail@probate-test.com");
         uk.gov.hmcts.reform.ccd.client.model.CaseDetails caseDetails = CaseDetails.builder()
                 .id(0L)
+                .state("CaseCreated")
                 .data(caseData)
                 .build();
         when(ccdClientApi.readForCaseWorker(any(), any(), any())).thenReturn(caseDetails);
@@ -202,6 +212,7 @@ class PaymentsServiceTest {
         caseData.put("evidenceHandled", "Yes");
         uk.gov.hmcts.reform.ccd.client.model.CaseDetails caseDetails = CaseDetails.builder()
                 .id(0L)
+                .state("CaseCreated")
                 .data(caseData)
                 .build();
         when(ccdClientApi.readForCaseWorker(any(), any(), any())).thenReturn(caseDetails);
@@ -235,6 +246,32 @@ class PaymentsServiceTest {
                 any(), any(),
                 any(), any(), any());
         verify(documentTransformer).addDocument(any(), any(), any());
+    }
+
+    @Test
+    void shouldRecordLatePaymentWithoutSubmissionSideEffects() {
+        setupIdamUserResponse();
+        Map<String, Object> data = new HashMap<>();
+        var details = CaseDetails.builder().id(0L).state("BOCaseMatchingExamining").data(data).build();
+        when(ccdClientApi.readForCaseWorker(any(), any(), any())).thenReturn(details);
+        when(objectMapper.convertValue(data, Map.class)).thenReturn(data);
+        when(objectMapper.convertValue(data, CaseData.class)).thenReturn(CaseData.builder()
+                .applicationSubmittedDate("2026-01-01").build());
+        when(paymentTransitionResolver.resolve(0L, "BOCaseMatchingExamining"))
+                .thenReturn(new PaymentTransitionResolver.Transition("BOCaseMatchingExamining", false, true));
+        when(casePaymentBuilder.addPaymentFromServiceRequestResponse(any(), any())).thenReturn(List.of(
+                new CollectionMember<>(null, CasePayment.builder().status(PaymentStatus.SUCCESS).build())));
+
+        paymentsService.updateCaseFromServiceRequest(getServiceRequestUpdateResponseDtoSuccessPayment(),
+                GRANT_OF_REPRESENTATION);
+
+        org.mockito.Mockito.verifyNoInteractions(notificationService, documentTransformer);
+        verify(pdfManagementService).generateAndUpload(ArgumentMatchers.<CallbackRequest>any(),
+                eq(DocumentType.SOLICITOR_COVERSHEET));
+        var captor = org.mockito.ArgumentCaptor.forClass(
+                uk.gov.hmcts.reform.probate.model.cases.grantofrepresentation.GrantOfRepresentationData.class);
+        verify(ccdClientApi).updateCaseAsCaseworker(any(), any(), any(), captor.capture(), any(), any(), any(), any());
+        assertEquals(LocalDate.of(2026, 1, 1), captor.getValue().getApplicationSubmittedDate());
     }
 
     @Test

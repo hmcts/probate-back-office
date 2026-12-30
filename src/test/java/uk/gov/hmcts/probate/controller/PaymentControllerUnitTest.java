@@ -15,14 +15,16 @@ import uk.gov.hmcts.probate.model.payments.PaymentStatusReponse;
 import uk.gov.hmcts.probate.model.payments.servicerequest.ServiceRequestUpdateResponseDto;
 import uk.gov.hmcts.probate.security.SecurityUtils;
 import uk.gov.hmcts.probate.service.payments.PaymentsService;
+import uk.gov.hmcts.probate.service.payments.PaymentTransitionResolver;
+import uk.gov.hmcts.probate.model.ccd.raw.request.CaseDetails;
 import uk.gov.hmcts.probate.transformer.CallbackResponseTransformer;
 import uk.gov.hmcts.probate.transformer.CaseDataTransformer;
 
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class PaymentControllerUnitTest {
@@ -46,6 +48,9 @@ class PaymentControllerUnitTest {
     private CallbackResponse callbackResponse;
     @Mock
     private SecurityUtils authS2sUtil;
+
+    @Mock
+    private PaymentTransitionResolver paymentTransitionResolver;
 
     @InjectMocks
     private PaymentController underTest;
@@ -82,13 +87,63 @@ class PaymentControllerUnitTest {
 
     @Test
     void shouldUpdateTaskList() {
-        when(callbackResponseTransformerMock.updateTaskList(request, Optional.empty())).thenReturn(callbackResponse);
-        doNothing().when(caseDataTransformerMock).transformCaseDataForEvidenceHandled(request);
-        ResponseEntity<CallbackResponse> response = underTest.updateTaskList(request);
+        when(request.getEventId()).thenReturn("anotherEvent");
 
-        verify(caseDataTransformerMock).transformCaseDataForEvidenceHandled(request);
+        when(callbackResponseTransformerMock
+                .updateTaskList(request, Optional.empty()))
+                .thenReturn(callbackResponse);
+
+        ResponseEntity<CallbackResponse> response =
+                underTest.updateTaskList(request);
+
+        verify(callbackResponseTransformerMock).updateTaskList(request, Optional.empty());
+        verifyNoInteractions(caseDataTransformerMock, paymentTransitionResolver);
+
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(callbackResponse, response.getBody());
+    }
+
+    @Test
+    void shouldUseOriginalStateForSuccessfulPayment() {
+        var before = new CaseDetails(null, null, 1L);
+        before.setState("BOCaseMatchingExamining");
+
+        var after = new CaseDetails(null, null, 1L);
+        after.setState("CasePrinted");
+
+        var transition = new PaymentTransitionResolver.Transition(
+                "BOCaseMatchingExamining", false, true);
+
+        when(request.getEventId())
+                .thenReturn("serviceRequestPaymentSuccess");
+
+        when(request.getCaseDetailsBefore()).thenReturn(before);
+        when(request.getCaseDetails()).thenReturn(after);
+
+        when(paymentTransitionResolver.resolve(1L, before.getState()))
+                .thenReturn(transition);
+
+        var result = CallbackResponse.builder().build();
+
+        when(callbackResponseTransformerMock
+                .updateTaskList(request, Optional.empty()))
+                .thenReturn(result);
+
+        var response = underTest.updateTaskList(request);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+
+        assertEquals("BOCaseMatchingExamining", after.getState());
+
+        verify(paymentTransitionResolver)
+                .resolve(1L, "BOCaseMatchingExamining");
+
+        verify(caseDataTransformerMock)
+                .transformCaseDataForServiceRequestCallback(
+                        request, transition);
+
+        verify(callbackResponseTransformerMock)
+                .updateTaskList(request, Optional.empty());
     }
 
     @Test
