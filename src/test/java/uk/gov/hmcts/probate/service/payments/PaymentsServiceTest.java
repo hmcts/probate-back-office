@@ -249,7 +249,7 @@ class PaymentsServiceTest {
     }
 
     @Test
-    void shouldRecordLatePaymentWithoutSubmissionSideEffects(){
+    void shouldRecordLatePaymentWithoutSubmissionSideEffects() {
         setupIdamUserResponse();
         Map<String, Object> data = new HashMap<>();
         var details = CaseDetails.builder().id(0L).state("BOCaseMatchingExamining").data(data).build();
@@ -266,7 +266,8 @@ class PaymentsServiceTest {
                 GRANT_OF_REPRESENTATION);
 
         org.mockito.Mockito.verifyNoInteractions(notificationService, documentTransformer);
-        verify(pdfManagementService).generateAndUpload(ArgumentMatchers.<CallbackRequest>any(), eq(DocumentType.SOLICITOR_COVERSHEET));
+        verify(pdfManagementService).generateAndUpload(ArgumentMatchers.<CallbackRequest>any(),
+                eq(DocumentType.SOLICITOR_COVERSHEET));
         var captor = org.mockito.ArgumentCaptor.forClass(
                 uk.gov.hmcts.reform.probate.model.cases.grantofrepresentation.GrantOfRepresentationData.class);
         verify(ccdClientApi).updateCaseAsCaseworker(any(), any(), any(), captor.capture(), any(), any(), any(), any());
