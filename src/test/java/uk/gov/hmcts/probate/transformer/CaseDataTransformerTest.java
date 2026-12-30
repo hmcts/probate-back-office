@@ -43,6 +43,31 @@ import static uk.gov.hmcts.reform.probate.model.cases.MaritalStatus.Constants.WI
 
 class CaseDataTransformerTest {
 
+    @Test
+    void shouldClearEvidenceForLatePayment() {
+        caseDataTransformer.transformCaseDataForServiceRequestCallback(callbackRequestMock,
+                new uk.gov.hmcts.probate.service.payments.PaymentTransitionResolver.Transition(
+                        "BOCaseMatchingExamining", false, true));
+        verify(evidenceHandledTransformer).updateEvidenceHandledToNo(caseDataMock);
+    }
+
+    @Test
+    void shouldPreserveEvidenceForDraftPayment() {
+        caseDataTransformer.transformCaseDataForServiceRequestCallback(callbackRequestMock,
+                new uk.gov.hmcts.probate.service.payments.PaymentTransitionResolver.Transition(
+                        "SolAppUpdated", false, false));
+        org.mockito.Mockito.verifyNoInteractions(evidenceHandledTransformer);
+    }
+
+    @Test
+    void shouldUseExistingEvidenceLogicForInitialPayment() {
+        caseDataTransformer.transformCaseDataForServiceRequestCallback(callbackRequestMock,
+                new uk.gov.hmcts.probate.service.payments.PaymentTransitionResolver.Transition(
+                        "CasePrinted", true, false));
+        verify(evidenceHandledTransformer).updateEvidenceHandled(caseDataMock);
+    }
+
+
     @Mock
     private EvidenceHandledTransformer evidenceHandledTransformer;
     @Mock

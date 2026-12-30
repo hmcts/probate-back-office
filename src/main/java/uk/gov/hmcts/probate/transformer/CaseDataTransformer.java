@@ -9,6 +9,7 @@ import uk.gov.hmcts.probate.model.ccd.raw.request.CallbackRequest;
 import uk.gov.hmcts.probate.model.ccd.raw.request.CaseData;
 import uk.gov.hmcts.probate.model.ccd.raw.request.CaseDetails;
 import uk.gov.hmcts.probate.service.ExceptedEstateDateOfDeathChecker;
+import uk.gov.hmcts.probate.service.payments.PaymentTransitionResolver;
 import uk.gov.hmcts.probate.transformer.reset.ResetCaseDataTransformer;
 import uk.gov.hmcts.probate.transformer.solicitorexecutors.LegalStatementExecutorTransformer;
 import uk.gov.hmcts.probate.transformer.solicitorexecutors.SolicitorApplicationCompletionTransformer;
@@ -115,6 +116,16 @@ public class CaseDataTransformer {
     public void transformCaseDataForSolicitorExecutorNames(CallbackRequest callbackRequest) {
         final var caseData = callbackRequest.getCaseDetails().getData();
         resetCaseDataTransformer.resetExecutorLists(caseData);
+    }
+
+    public void transformCaseDataForServiceRequestCallback(CallbackRequest callbackRequest,
+                                                           PaymentTransitionResolver.Transition transition) {
+        final CaseData caseData = callbackRequest.getCaseDetails().getData();
+        if (transition.initialSubmission()) {
+            evidenceHandledTransformer.updateEvidenceHandled(caseData);
+        } else if (transition.clearEvidenceHandled()) {
+            evidenceHandledTransformer.updateEvidenceHandledToNo(caseData);
+        }
     }
 
     public void transformCaseDataForEvidenceHandled(CallbackRequest callbackRequest) {
